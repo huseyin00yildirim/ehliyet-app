@@ -3,19 +3,43 @@ package com.brusk.ehliyet
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.*
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.brusk.ehliyet.data.Category
 import com.brusk.ehliyet.data.Exam
 import com.brusk.ehliyet.data.Question
@@ -23,14 +47,18 @@ import com.brusk.ehliyet.data.QuestionBank
 import com.brusk.ehliyet.data.QuestionRepo
 import com.brusk.ehliyet.data.Sections
 import com.brusk.ehliyet.data.Stats
+import com.brusk.ehliyet.ui.EhliyetTheme
+import com.brusk.ehliyet.ui.Palet
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Uygulama hep koyu temalı; durum çubuğu simgeleri açık renk kalsın.
+        val bar = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
+            EhliyetTheme {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     Root()
                 }
@@ -92,78 +120,154 @@ private fun HomeScreen(
     val bank = r.bank
     val wrongCount = bank.questions.count { it.id in wrongIds }
     Column(
-        Modifier.fillMaxSize().padding(24.dp).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .safeDrawingPadding().padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Spacer(Modifier.height(24.dp))
-        Text("Ehliyet Sınav", style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        val srcText = when (r.source) {
-            QuestionRepo.Source.REMOTE -> "🟢 Güncel sorular (çevrimiçi)"
-            QuestionRepo.Source.CACHE -> "🟡 Çevrimdışı — son indirilen sorular"
-            QuestionRepo.Source.SEED -> "⚪ Yerleşik sorular (ilk açılış)"
+        Text("Ehliyet Sınav", fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black)
+        val (dot, srcText) = when (r.source) {
+            QuestionRepo.Source.REMOTE -> Palet.Dogru to "Sorular güncel"
+            QuestionRepo.Source.CACHE -> Palet.SeritSari to "Çevrimdışı, son indirilen sorular"
+            QuestionRepo.Source.SEED -> Palet.MetinSoluk to "Yerleşik sorular"
         }
-        Text(srcText, style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("Toplam ${bank.questions.size} soru", style = MaterialTheme.typography.bodyMedium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(8.dp).background(dot, CircleShape))
+            Spacer(Modifier.width(8.dp))
+            Text("$srcText, toplam ${bank.questions.size} soru",
+                style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+        }
 
         // GERÇEK SINAV — resmi MEB dağılımı (50 soru, 45 dk, 35 doğru geçer)
-        Spacer(Modifier.height(8.dp))
-        InfoCard("🚗 Gerçek Sınav", "${Exam.TOTAL} soru · ${Exam.MINUTES} dk",
-            enabled = bank.questions.size >= 10, highlight = true) {
+        Spacer(Modifier.height(4.dp))
+        ExamHero(enabled = bank.questions.size >= 10) {
             onStart(Screen.Quiz(QuestionRepo.exam(bank), "Gerçek Sınav",
                 timerMinutes = Exam.MINUTES, passCount = Exam.PASS))
         }
-        Text("Resmi yapı: Trafik-Çevre 23 · İlk Yardım 12 · Araç Tekniği 9 · Trafik Adabı 6. " +
-            "Geçmek için 35 doğru (70 puan).",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        DistributionCard()
 
         Spacer(Modifier.height(8.dp))
-        Text("Konu çalışması", style = MaterialTheme.typography.titleMedium)
+        Text("Konu çalışması", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
 
-        for (cat in listOf(Category.ALL, Category.CIKMIS, Category.AI)) {
+        for (cat in Category.entries) {
             val n = bank.questions.count { cat.matches(it) }
-            InfoCard(cat.label, "$n soru", enabled = n > 0) {
+            val (emoji, name, tint) = when (cat) {
+                Category.ALL -> Triple("📚", "Tüm Sorular", Color(0xFF4FA3FF))
+                Category.CIKMIS -> Triple("📋", "Çıkmış Sorular", Color(0xFFFFA63D))
+                Category.AI -> Triple("🤖", "Yapay Zeka", Color(0xFF3ED6B5))
+            }
+            StudyCard(emoji, name, if (n > 0) "$n soru" else "Henüz soru yok", tint, enabled = n > 0) {
                 onStart(Screen.Quiz(QuestionRepo.quiz(bank, cat, count = 20), cat.label))
             }
         }
 
         // Yanlışlarım — Room'dan gelen, son denemede yanlış yapılan sorular
-        InfoCard("❌ Yanlışlarım", if (wrongCount > 0) "$wrongCount soru" else "yok",
-            enabled = wrongCount > 0, highlight = true) {
+        StudyCard("🎯", "Yanlışlarım",
+            if (wrongCount > 0) "$wrongCount soru tekrar bekliyor"
+            else "Yanlış yaptığın sorular burada birikir",
+            Palet.Yanlis, enabled = wrongCount > 0) {
             onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, wrongIds, count = 20), "Yanlışlarım"))
         }
-        if (wrongCount == 0) {
-            Text("Yanlış yaptığın sorular burada birikir; tekrar çözebilirsin.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Ana ekranın vitrini: ufka uzanan yol ve sınavı başlatan düğme. */
+@Composable
+private fun ExamHero(enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(Palet.LevhaMavi, Palet.LevhaKoyu)))
+    ) {
+        RoadArt(Modifier.matchParentSize())
+        Column(Modifier.padding(22.dp)) {
+            Text("Gerçek Sınav", fontSize = 28.sp, lineHeight = 34.sp,
+                fontWeight = FontWeight.Black, color = Color.White)
+            Spacer(Modifier.height(4.dp))
+            Text("${Exam.TOTAL} soru, ${Exam.MINUTES} dakika\nGeçmek için ${Exam.PASS} doğru",
+                style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Spacer(Modifier.height(68.dp))
+            Button(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                Text("Sınava Başla", style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+/** Perspektifli yol; şerit çizgileri izleyiciye doğru akar. */
+@Composable
+private fun RoadArt(modifier: Modifier) {
+    val flow = rememberInfiniteTransition(label = "yol")
+    val phase by flow.animateFloat(0f, 1f,
+        infiniteRepeatable(tween(1600, easing = LinearEasing)), label = "serit")
+    Canvas(modifier) {
+        val horizon = size.height * 0.46f
+        val depth = size.height - horizon
+        val cx = size.width * 0.66f
+        // t: 0 = ufuk, 1 = kartın altı
+        fun quad(half: Float, t0: Float, t1: Float) = Path().apply {
+            val w0 = half * (0.05f + 0.95f * t0); val w1 = half * (0.05f + 0.95f * t1)
+            val y0 = horizon + depth * t0; val y1 = horizon + depth * t1
+            moveTo(cx - w0, y0); lineTo(cx + w0, y0); lineTo(cx + w1, y1); lineTo(cx - w1, y1); close()
+        }
+        drawRect(Color(0xFF0D2F86), Offset(0f, horizon), Size(size.width, depth))
+        drawPath(quad(size.width * 0.50f, 0f, 1f), Color.White)
+        drawPath(quad(size.width * 0.47f, 0f, 1f), Color(0xFF202B42))
+        for (k in 0..4) {
+            val a = (k + phase) / 5f
+            val b = (a + 0.1f).coerceAtMost(1f)
+            drawPath(quad(size.width * 0.022f, a * a, b * b), Palet.SeritSari)
+        }
+    }
+}
+
+/** 50 sorunun konulara dağılımı, oranlı renk şeridi olarak. */
+@Composable
+private fun DistributionCard() {
+    Surface(color = Palet.Kart, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().height(12.dp).clip(CircleShape),
+                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Exam.DISTRIBUTION.forEach { (key, n) ->
+                    Box(Modifier.weight(n.toFloat()).fillMaxHeight().background(Palet.konu(key)))
+                }
+            }
+            Spacer(Modifier.height(2.dp))
+            Exam.DISTRIBUTION.forEach { (key, n) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).background(Palet.konu(key), CircleShape))
+                    Spacer(Modifier.width(10.dp))
+                    Text(Sections.label(key), Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium)
+                    Text("$n soru", style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun InfoCard(
-    label: String, trailing: String, enabled: Boolean,
-    highlight: Boolean = false, onClick: () -> Unit
+private fun StudyCard(
+    emoji: String, title: String, subtitle: String, tint: Color,
+    enabled: Boolean, onClick: () -> Unit
 ) {
-    val color = when {
-        !enabled -> MaterialTheme.colorScheme.surfaceVariant
-        highlight -> MaterialTheme.colorScheme.tertiaryContainer
-        else -> MaterialTheme.colorScheme.secondaryContainer
-    }
     Surface(
-        onClick = onClick, enabled = enabled, color = color,
-        shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()
+        onClick = onClick, enabled = enabled, color = Palet.Kart,
+        shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()
     ) {
-        Row(
-            Modifier.padding(18.dp).fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(label, style = MaterialTheme.typography.titleMedium)
-            Text(trailing, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(52.dp).background(
+                    if (enabled) tint else Palet.KartUst, RoundedCornerShape(16.dp)),
+                contentAlignment = Alignment.Center
+            ) { Text(emoji, fontSize = 26.sp) }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                    color = if (enabled) Palet.Metin else Palet.MetinSoluk)
+                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+            }
+            if (enabled) Text("›", fontSize = 28.sp, color = tint, modifier = Modifier.padding(horizontal = 6.dp))
         }
     }
 }
@@ -186,7 +290,8 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
 
     var index by remember { mutableIntStateOf(0) }
     var score by remember { mutableIntStateOf(0) }
-    var selected by remember { mutableStateOf<Int?>(null) }
+    // Soru sırası -> seçilen şık. Geçiş animasyonunda çıkan soru kendi cevabını korur.
+    val answers = remember { mutableStateMapOf<Int, Int>() }
     var finished by remember { mutableStateOf(false) }
 
     // Gerçek sınav: 45 dk geri sayım; süre dolunca sınav biter.
@@ -204,57 +309,86 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
         ResultScreen(quiz.title, score, questions.size, quiz.passCount, onHome); return
     }
 
-    val q = questions[index]
-    Column(
-        Modifier.fillMaxSize().padding(20.dp).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Spacer(Modifier.height(24.dp))
-        if (quiz.timerMinutes != null) {
-            val mm = remaining / 60; val ss = remaining % 60
-            Text("⏱ %02d:%02d".format(mm, ss),
-                style = MaterialTheme.typography.titleMedium,
-                color = if (remaining <= 60) Color(0xFFE53935) else MaterialTheme.colorScheme.primary)
+    val accent by animateColorAsState(Palet.konu(questions[index].section), label = "konu")
+    val progress by animateFloatAsState((index + 1f) / questions.size, label = "ilerleme")
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Soru ${index + 1}/${questions.size}", Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            if (quiz.timerMinutes != null) {
+                val urgent = remaining <= 60
+                Pill("⏱ %02d:%02d".format(remaining / 60, remaining % 60),
+                    if (urgent) Palet.YanlisZemin else Palet.Kart,
+                    if (urgent) Palet.Yanlis else Palet.Metin)
+                Spacer(Modifier.width(8.dp))
+            }
+            Pill("✓ $score", Palet.DogruZemin, Palet.Dogru)
         }
-        LinearProgressIndicator(
-            progress = { (index + 1f) / questions.size }, modifier = Modifier.fillMaxWidth()
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(Sections.label(q.section), style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary)
-            Text("Soru ${index + 1}/${questions.size}   •   Puan: $score",
-                style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(12.dp))
+        Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(Palet.KartUst)) {
+            Box(Modifier.fillMaxWidth(progress).fillMaxHeight().background(accent, CircleShape))
         }
-        Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
 
-        q.options.forEachIndexed { i, opt ->
-            OptionButton(opt, optionState(i, selected, q.correctIndex), enabled = selected == null) {
-                if (selected == null) {
-                    selected = i
-                    val correct = i == q.correctIndex
+        AnimatedContent(
+            targetState = index, modifier = Modifier.weight(1f).fillMaxWidth(), label = "soru",
+            transitionSpec = {
+                (slideInHorizontally { it / 3 } + fadeIn()) togetherWith
+                    (slideOutHorizontally { -it / 3 } + fadeOut())
+            }
+        ) { i ->
+            val q = questions[i]
+            QuestionContent(q, answers[i]) { choice ->
+                if (i == index && i !in answers) {
+                    answers[i] = choice
+                    val correct = choice == q.correctIndex
                     if (correct) score++
                     scope.launch { Stats.record(context, q.id, correct) }  // ilerleme kaydı
                 }
             }
         }
 
-        if (selected != null && q.explanation.isNotBlank()) {
-            Card(Modifier.fillMaxWidth()) {
-                Text("💡 ${q.explanation}", Modifier.padding(14.dp),
-                    style = MaterialTheme.typography.bodyMedium)
+        Button(
+            onClick = { if (index + 1 < questions.size) index++ else finished = true },
+            enabled = index in answers, shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().height(54.dp)
+        ) {
+            Text(if (index + 1 < questions.size) "Sonraki" else "Bitir",
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun Pill(text: String, container: Color, content: Color) {
+    Text(text, Modifier.background(container, CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = content)
+}
+
+@Composable
+private fun QuestionContent(q: Question, selected: Int?, onSelect: (Int) -> Unit) {
+    val tint = Palet.konu(q.section)
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Pill(Sections.label(q.section), tint, Palet.Asfalt)
+        Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(4.dp))
+
+        q.options.forEachIndexed { i, opt ->
+            OptionButton(i, opt, optionState(i, selected, q.correctIndex), enabled = selected == null) {
+                onSelect(i)
             }
         }
 
-        Spacer(Modifier.height(4.dp))
-        Button(
-            onClick = { if (index + 1 < questions.size) { index++; selected = null } else finished = true },
-            enabled = selected != null,
-            modifier = Modifier.fillMaxWidth().height(52.dp)
-        ) {
-            Text(if (index + 1 < questions.size) "Sonraki" else "Bitir",
-                style = MaterialTheme.typography.titleMedium)
+        AnimatedVisibility(selected != null && q.explanation.isNotBlank(),
+            enter = fadeIn() + expandVertically()) {
+            Surface(color = Palet.LevhaKoyu, shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth()) {
+                Text("💡 ${q.explanation}", Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            }
         }
-        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -267,21 +401,42 @@ private fun optionState(i: Int, selected: Int?, correct: Int): OptState = when {
     else -> OptState.MUTED
 }
 
+// Şıklar veride "A) …" diye gelir; harf ayrı rozette gösterildiği için ayıklanır.
+private val optionPrefix = Regex("""^[A-Ea-e]\)\s*""")
+
 @Composable
-private fun OptionButton(text: String, state: OptState, enabled: Boolean, onClick: () -> Unit) {
-    val container = when (state) {
-        OptState.CORRECT -> Color(0xFF1B5E20)
-        OptState.WRONG -> Color(0xFFB71C1C)
-        OptState.MUTED -> MaterialTheme.colorScheme.surfaceVariant
-        OptState.NEUTRAL -> MaterialTheme.colorScheme.secondaryContainer
+private fun OptionButton(index: Int, text: String, state: OptState, enabled: Boolean, onClick: () -> Unit) {
+    val container by animateColorAsState(when (state) {
+        OptState.CORRECT -> Palet.DogruZemin
+        OptState.WRONG -> Palet.YanlisZemin
+        else -> Palet.Kart
+    }, label = "zemin")
+    val edge by animateColorAsState(when (state) {
+        OptState.CORRECT -> Palet.Dogru
+        OptState.WRONG -> Palet.Yanlis
+        OptState.NEUTRAL -> Palet.KartUst
+        OptState.MUTED -> Palet.Kart
+    }, label = "kenar")
+    val marked = state == OptState.CORRECT || state == OptState.WRONG
+    val badge = when (state) {
+        OptState.CORRECT -> "✓"
+        OptState.WRONG -> "✗"
+        else -> ('A' + index).toString()
     }
-    val mark = when (state) { OptState.CORRECT -> "  ✓"; OptState.WRONG -> "  ✗"; else -> "" }
     Surface(
-        onClick = onClick, enabled = enabled, color = container,
-        shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()
+        onClick = onClick, enabled = enabled, color = container, border = BorderStroke(2.dp, edge),
+        shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()
     ) {
-        Text(text + mark, Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            style = MaterialTheme.typography.bodyLarge, color = Color.White)
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(36.dp).background(if (marked) edge else Palet.KartUst, CircleShape),
+                contentAlignment = Alignment.Center) {
+                Text(badge, fontWeight = FontWeight.Black,
+                    color = if (marked) Palet.Asfalt else Palet.Metin)
+            }
+            Spacer(Modifier.width(12.dp))
+            Text(text.replace(optionPrefix, ""), style = MaterialTheme.typography.bodyLarge,
+                color = if (state == OptState.MUTED) Palet.MetinSoluk else Palet.Metin)
+        }
     }
 }
 
@@ -290,23 +445,38 @@ private fun ResultScreen(title: String, score: Int, total: Int, passCount: Int?,
     val pct = if (total == 0) 0 else score * 100 / total
     val pass = if (passCount != null) score >= passCount else pct >= 70
     val baraj = if (passCount != null) "Baraj: $passCount doğru." else "Baraj %70."
+    val tint = if (pass) Palet.Dogru else Palet.SeritSari
+    val sweep = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { sweep.animateTo(pct / 100f, tween(900, easing = FastOutSlowInEasing)) }
+
     Column(
-        Modifier.fillMaxSize().padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(title, style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(8.dp))
-        Text(if (pass) "🎉 Geçtin!" else "📚 Biraz daha çalış",
-            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(12.dp))
-        Text("$score / $total doğru  (%$pct)", style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(6.dp))
-        Text(if (pass) "$baraj Tebrikler!" else "$baraj Yanlışlarını tekrar çöz!",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(title, style = MaterialTheme.typography.titleMedium, color = Palet.MetinSoluk)
+        Spacer(Modifier.height(24.dp))
+        Box(Modifier.size(210.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize().padding(10.dp)) {
+                val stroke = Stroke(18.dp.toPx(), cap = StrokeCap.Round)
+                drawArc(Palet.KartUst, 0f, 360f, false, style = stroke)
+                if (sweep.value > 0f) drawArc(tint, -90f, 360f * sweep.value, false, style = stroke)
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("%$pct", fontSize = 48.sp, lineHeight = 54.sp, fontWeight = FontWeight.Black)
+                Text("$score / $total doğru", style = MaterialTheme.typography.bodyLarge,
+                    color = Palet.MetinSoluk)
+            }
+        }
         Spacer(Modifier.height(28.dp))
-        Button(onClick = onHome, modifier = Modifier.height(52.dp)) {
-            Text("Ana Ekran", style = MaterialTheme.typography.titleMedium)
+        Text(if (pass) "🎉 Geçtin!" else "Biraz daha çalış", fontSize = 30.sp, lineHeight = 36.sp,
+            fontWeight = FontWeight.Black, color = tint, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(8.dp))
+        Text(if (pass) "$baraj Tebrikler!" else "$baraj Yanlışlarını tekrar çöz!",
+            style = MaterialTheme.typography.bodyLarge, color = Palet.MetinSoluk, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(32.dp))
+        Button(onClick = onHome, shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().height(54.dp)) {
+            Text("Ana Ekran", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         }
     }
 }
