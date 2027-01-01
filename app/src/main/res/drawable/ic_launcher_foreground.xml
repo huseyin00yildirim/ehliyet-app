@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Direksiyon simgesi (beyaz). İçerik güvenli alan ~çekirdek 72dp içinde. -->
+    <!-- Dış halka (donut, evenOdd) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M28,54 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z M38,54 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 Z" />
+    <!-- Göbek -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,54 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
+    <!-- Üst kol -->
+    <path android:fillColor="#FFFFFF" android:pathData="M52,33 h4 v16 h-4 Z" />
+    <!-- Sol alt kol -->
+    <path android:fillColor="#FFFFFF" android:pathData="M51,57 L41,64 L44,67 L54,60 Z" />
+    <!-- Sağ alt kol -->
+    <path android:fillColor="#FFFFFF" android:pathData="M57,57 L67,64 L64,67 L54,60 Z" />
+</vector>
