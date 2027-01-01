@@ -15,6 +15,7 @@ Ortam:
 """
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -100,9 +101,30 @@ def main():
     ap.add_argument("--out", default="tools/ai_draft.json")
     args = ap.parse_args()
 
+    # Kaldığı yerden devam: var olan çıktıyı yükle.
     all_q = []
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as f:
+                all_q = json.load(f)
+            print(f"↻ Mevcut {len(all_q)} soru yüklendi ({args.out}) — tamamlanan bölümler atlanacak.",
+                  flush=True)
+        except Exception:
+            all_q = []
+
+    def save():
+        tmp = args.out + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(all_q, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, args.out)   # atomik yazım
+
     for section, topic in SECTIONS.items():
-        seen, picked = set(), []
+        have = sum(1 for q in all_q if q.get("section") == section)
+        if have >= args.per_section:
+            print(f"  ⏭ {section}: zaten {have} soru var, atlandı")
+            continue
+        seen = {_norm(q["stem"]) for q in all_q if q.get("section") == section}
+        picked = [q for q in all_q if q.get("section") == section]
         attempt = 0
         while len(picked) < args.per_section and attempt < args.max_attempts:
             attempt += 1
@@ -116,10 +138,10 @@ def main():
                     q["id"] = f"ai-{section}-{len(picked)+1:03d}"
                     picked.append(q)
         print(f"  ✓ {section}: {len(picked)} benzersiz soru")
-        all_q.extend(picked)
+        all_q = [q for q in all_q if q.get("section") != section] + picked
+        save()   # her bölüm bitince diske yaz
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(all_q, f, ensure_ascii=False, indent=2)
+    save()
     print(f"\nToplam {len(all_q)} AI soru → {args.out}")
     print("⚠ Yayına almadan önce insan gözden geçirmesi gerekir (ehliyet bilgisi kritik).")
 
