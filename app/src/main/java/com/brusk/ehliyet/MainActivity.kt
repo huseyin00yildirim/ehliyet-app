@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -36,6 +37,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -60,7 +63,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             EhliyetTheme {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    Root()
+                    // İçerik durum çubuğu ve kamera deliğinin altında başlar, kayarken de oraya girmez.
+                    Box(Modifier.fillMaxSize().safeDrawingPadding()) { Root() }
                 }
             }
         }
@@ -82,12 +86,18 @@ private fun Root() {
     val context = LocalContext.current
     var result by remember { mutableStateOf<QuestionRepo.Result?>(null) }
     var wrongIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var favoriteIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var solvedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var reload by remember { mutableIntStateOf(0) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
 
     LaunchedEffect(Unit) { result = QuestionRepo.load(context) }
     LaunchedEffect(reload, result) {
-        if (result != null) wrongIds = Stats.wrongIds(context)
+        if (result != null) {
+            wrongIds = Stats.wrongIds(context)
+            favoriteIds = Stats.favoriteIds(context)
+            solvedIds = Stats.solvedIds(context)
+        }
     }
 
     val r = result
@@ -103,9 +113,9 @@ private fun Root() {
     }
 
     when (val s = screen) {
-        is Screen.Home -> HomeScreen(r, wrongIds) { quiz -> screen = quiz }
+        is Screen.Home -> HomeScreen(r, wrongIds, favoriteIds, solvedIds) { quiz -> screen = quiz }
         is Screen.Quiz -> QuizScreen(s) {
-            reload++                    // dönüşte yanlış sayısı tazelensin
+            reload++                    // dönüşte yanlış/favori/çözüldü sayıları tazelensin
             screen = Screen.Home
         }
     }
@@ -115,13 +125,22 @@ private fun Root() {
 private fun HomeScreen(
     r: QuestionRepo.Result,
     wrongIds: Set<String>,
+    favoriteIds: Set<String>,
+    solvedIds: Set<String>,
     onStart: (Screen.Quiz) -> Unit
 ) {
     val bank = r.bank
     val wrongCount = bank.questions.count { it.id in wrongIds }
+    val favCount = bank.questions.count { it.id in favoriteIds }
+    // "x soru · y çözüldü" alt metni üretir.
+    fun subtitle(qs: List<Question>): String {
+        if (qs.isEmpty()) return "Henüz soru yok"
+        val solved = qs.count { it.id in solvedIds }
+        return "${qs.size} soru · $solved çözüldü"
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-            .safeDrawingPadding().padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Ehliyet Sınav", fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black)
@@ -145,29 +164,62 @@ private fun HomeScreen(
         }
         DistributionCard()
 
+        // KONU TESTLERİ — her konu ayrı ayrı çalışılır
         Spacer(Modifier.height(8.dp))
-        Text("Konu çalışması", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("Konu testleri", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        for (key in Exam.DISTRIBUTION.keys) {
+            val qs = bank.questions.filter { it.section == key }
+            val emoji = sectionEmoji(key)
+            StudyCard(emoji, Sections.label(key), subtitle(qs), Palet.konu(key), enabled = qs.isNotEmpty()) {
+                onStart(Screen.Quiz(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key)))
+            }
+        }
 
+        // Rastgele karışık
+        StudyCard("🎲", "Rastgele", "Tüm konulardan karışık 20 soru",
+            Color(0xFF8E7BFF), enabled = bank.questions.isNotEmpty()) {
+            onStart(Screen.Quiz(QuestionRepo.random(bank, count = 20), "Rastgele"))
+        }
+
+        // KATEGORİLER + kişisel listeler
+        Spacer(Modifier.height(8.dp))
+        Text("Kategoriler", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         for (cat in Category.entries) {
-            val n = bank.questions.count { cat.matches(it) }
+            val qs = bank.questions.filter { cat.matches(it) }
             val (emoji, name, tint) = when (cat) {
                 Category.ALL -> Triple("📚", "Tüm Sorular", Color(0xFF4FA3FF))
                 Category.CIKMIS -> Triple("📋", "Çıkmış Sorular", Color(0xFFFFA63D))
                 Category.AI -> Triple("🤖", "Yapay Zeka", Color(0xFF3ED6B5))
             }
-            StudyCard(emoji, name, if (n > 0) "$n soru" else "Henüz soru yok", tint, enabled = n > 0) {
+            StudyCard(emoji, name, subtitle(qs), tint, enabled = qs.isNotEmpty()) {
                 onStart(Screen.Quiz(QuestionRepo.quiz(bank, cat, count = 20), cat.label))
             }
         }
 
-        // Yanlışlarım — Room'dan gelen, son denemede yanlış yapılan sorular
+        // Favorilerim — yıldızladığın sorular
+        StudyCard("⭐", "Favorilerim",
+            if (favCount > 0) "$favCount soru kayıtlı"
+            else "Soru çözerken ⭐ ile ekle",
+            Palet.SeritSari, enabled = favCount > 0) {
+            onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, favoriteIds, count = 50), "Favorilerim"))
+        }
+
+        // Yanlışlarım — son denemede yanlış yapılan sorular
         StudyCard("🎯", "Yanlışlarım",
             if (wrongCount > 0) "$wrongCount soru tekrar bekliyor"
             else "Yanlış yaptığın sorular burada birikir",
             Palet.Yanlis, enabled = wrongCount > 0) {
-            onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, wrongIds, count = 20), "Yanlışlarım"))
+            onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım"))
         }
     }
+}
+
+private fun sectionEmoji(key: String): String = when (key) {
+    "trafik_ve_cevre" -> "🚦"
+    "ilk_yardim" -> "🚑"
+    "arac_teknigi" -> "🔧"
+    "trafik_adabi" -> "🤝"
+    else -> "📗"
 }
 
 /** Ana ekranın vitrini: ufka uzanan yol ve sınavı başlatan düğme. */
@@ -277,6 +329,7 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val questions = quiz.questions
+    BackHandler(onBack = onHome)   // boş liste ve sonuç ekranında doğrudan ana ekrana
 
     if (questions.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -293,6 +346,9 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
     // Soru sırası -> seçilen şık. Geçiş animasyonunda çıkan soru kendi cevabını korur.
     val answers = remember { mutableStateMapOf<Int, Int>() }
     var finished by remember { mutableStateOf(false) }
+    // Favoriler: soru id -> favori mi. Başlangıçta Room'dan yüklenir.
+    val favorites = remember { mutableStateMapOf<String, Boolean>() }
+    LaunchedEffect(Unit) { Stats.favoriteIds(context).forEach { favorites[it] = true } }
 
     // Gerçek sınav: 45 dk geri sayım; süre dolunca sınav biter.
     var remaining by remember { mutableIntStateOf((quiz.timerMinutes ?: 0) * 60) }
@@ -309,10 +365,26 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
         ResultScreen(quiz.title, score, questions.size, quiz.passCount, onHome); return
     }
 
+    // Süreli sınav yarıda kalırsa kaybolur, önce sor; konu çalışmasında cevaplar zaten kayıtlı.
+    var askExit by remember { mutableStateOf(false) }
+    val goBack = { if (quiz.timerMinutes != null) askExit = true else onHome() }
+    BackHandler(onBack = goBack)
+    if (askExit) {
+        AlertDialog(
+            onDismissRequest = { askExit = false },
+            title = { Text("Sınavdan çıkılsın mı?") },
+            text = { Text("Sınav yarıda kalır ve sonucun hesaplanmaz.") },
+            confirmButton = { TextButton(onClick = onHome) { Text("Çık", color = Palet.Yanlis) } },
+            dismissButton = { TextButton(onClick = { askExit = false }) { Text("Devam Et") } }
+        )
+    }
+
     val accent by animateColorAsState(Palet.konu(questions[index].section), label = "konu")
     val progress by animateFloatAsState((index + 1f) / questions.size, label = "ilerleme")
-    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            BackButton(goBack)
+            Spacer(Modifier.width(12.dp))
             Text("Soru ${index + 1}/${questions.size}", Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             if (quiz.timerMinutes != null) {
@@ -337,7 +409,14 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
             }
         ) { i ->
             val q = questions[i]
-            QuestionContent(q, answers[i]) { choice ->
+            QuestionContent(
+                q = q,
+                selected = answers[i],
+                isFavorite = favorites[q.id] == true,
+                onToggleFavorite = {
+                    scope.launch { favorites[q.id] = Stats.toggleFavorite(context, q.id) }
+                }
+            ) { choice ->
                 if (i == index && i !in answers) {
                     answers[i] = choice
                     val correct = choice == q.correctIndex
@@ -359,19 +438,62 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
 }
 
 @Composable
+private fun BackButton(onClick: () -> Unit) {
+    Surface(onClick = onClick, color = Palet.Kart, shape = CircleShape,
+        modifier = Modifier.size(48.dp).semantics { contentDescription = "Geri" }) {
+        Canvas(Modifier.padding(15.dp)) {
+            val w = 2.5.dp.toPx()
+            val tip = Offset(0f, center.y)
+            drawLine(Palet.Metin, tip, Offset(size.width, center.y), w, StrokeCap.Round)
+            drawLine(Palet.Metin, tip, Offset(size.width * 0.45f, size.height * 0.05f), w, StrokeCap.Round)
+            drawLine(Palet.Metin, tip, Offset(size.width * 0.45f, size.height * 0.95f), w, StrokeCap.Round)
+        }
+    }
+}
+
+@Composable
+private fun FavoriteButton(isFavorite: Boolean, onToggle: () -> Unit) {
+    val label = if (isFavorite) "Favoriden çıkar" else "Favoriye ekle"
+    Surface(
+        onClick = onToggle, color = if (isFavorite) Palet.SeritSari.copy(alpha = 0.18f) else Palet.Kart,
+        shape = CircleShape, modifier = Modifier.size(44.dp).semantics { contentDescription = label }
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(if (isFavorite) "★" else "☆", fontSize = 22.sp, fontWeight = FontWeight.Black,
+                color = if (isFavorite) Palet.SeritSari else Palet.MetinSoluk)
+        }
+    }
+}
+
+@Composable
 private fun Pill(text: String, container: Color, content: Color) {
     Text(text, Modifier.background(container, CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = content)
 }
 
 @Composable
-private fun QuestionContent(q: Question, selected: Int?, onSelect: (Int) -> Unit) {
+private fun QuestionContent(
+    q: Question,
+    selected: Int?,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
+    onSelect: (Int) -> Unit
+) {
     val tint = Palet.konu(q.section)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Pill(Sections.label(q.section), tint, Palet.Asfalt)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Pill(Sections.label(q.section), tint, Palet.Asfalt)
+            // Çıkmış sorunun gerçek sınav tarihi (veride varsa gösterilir)
+            if (q.category == "cikmis" && q.examDate.isNotBlank()) {
+                Spacer(Modifier.width(8.dp))
+                Pill("📅 ${q.examDate}", Palet.Kart, Palet.MetinSoluk)
+            }
+            Spacer(Modifier.weight(1f))
+            FavoriteButton(isFavorite, onToggleFavorite)
+        }
         Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
 
@@ -450,7 +572,7 @@ private fun ResultScreen(title: String, score: Int, total: Int, passCount: Int?,
     LaunchedEffect(Unit) { sweep.animateTo(pct / 100f, tween(900, easing = FastOutSlowInEasing)) }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = Palet.MetinSoluk)

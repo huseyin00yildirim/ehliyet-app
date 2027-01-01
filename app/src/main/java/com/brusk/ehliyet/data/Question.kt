@@ -15,7 +15,8 @@ data class Question(
     val options: List<String>,
     val correctIndex: Int,
     val explanation: String = "",
-    val category: String = "cikmis"   // "ai" (yapay zeka) | "cikmis" (çıkmış-tarzı)
+    val category: String = "cikmis",  // "ai" (yapay zeka) | "cikmis" (çıkmış)
+    @SerialName("exam_date") val examDate: String = ""  // çıkmış sorunun gerçek sınav tarihi, ör. "2023 Temmuz"
 ) {
     val correctLetter: Char get() = ('A' + correctIndex)
 }

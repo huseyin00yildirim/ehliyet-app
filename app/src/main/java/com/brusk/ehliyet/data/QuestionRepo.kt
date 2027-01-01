@@ -71,9 +71,17 @@ object QuestionRepo {
     fun quiz(bank: QuestionBank, category: Category, count: Int = 20): List<Question> =
         bank.questions.filter { category.matches(it) }.shuffled().take(count)
 
-    /** Sadece verilen id'lerdeki (ör. yanlış yapılan) sorulardan sınav. */
+    /** Sadece verilen id'lerdeki (ör. yanlış yapılan / favori) sorulardan sınav. */
     fun quizFromIds(bank: QuestionBank, ids: Set<String>, count: Int = 20): List<Question> =
         bank.questions.filter { it.id in ids }.shuffled().take(count)
+
+    /** Tek bir konunun (bölümün) sorularından test. */
+    fun bySection(bank: QuestionBank, section: String, count: Int = 20): List<Question> =
+        bank.questions.filter { it.section == section }.shuffled().take(count)
+
+    /** Tüm bankadan rastgele karışık [count] soru. */
+    fun random(bank: QuestionBank, count: Int = 20): List<Question> =
+        bank.questions.shuffled().take(count)
 
     /**
      * GERÇEK SINAV: resmi MEB dağılımına göre (trafik 23 / ilk yardım 12 / motor 9 /
