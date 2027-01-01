@@ -1,156 +1,398 @@
-[
-  {
-    "id": "tc-001",
-    "section": "trafik_ve_cevre",
-    "stem": "Aşağıdakilerden hangisi, araç kullanırken çevreye verilen zararı azaltmaya yönelik bir uygulamadır?",
-    "options": [
-      "A) Klima kullanımını sürekli açık bırakmak",
-      "B) Motorun ısınmasını beklemeksizin yüksek devirde hareket etmek",
-      "C) Düzenli bakım yaptırılmış, düşük emisyonlu bir araç kullanmak",
-      "D) Yüksek hızlarda ani fren yapmak"
-    ],
-    "correctIndex": 2,
-    "explanation": "Düzenli bakımlı ve düşük emisyonlu araç, atmosfere daha az zararlı gaz salar."
-  },
-  {
-    "id": "tc-002",
-    "section": "trafik_ve_cevre",
-    "stem": "Aşağıdakilerden hangisi, trafik kaynaklı gürültü kirliliğinin olumsuz etkilerinden biri DEĞİLDİR?",
-    "options": [
-      "A) İnsanların iletişimini zorlaştırması",
-      "B) Uyku bozukluklarına yol açması",
-      "C) Bitki örtüsünün fotosentez hızını artırması",
-      "D) Stres ve gerginliğe neden olması"
-    ],
-    "correctIndex": 2,
-    "explanation": "Gürültü kirliliği bir fayda sağlamaz; fotosentezi artırmak onun etkisi değildir."
-  },
-  {
-    "id": "tc-003",
-    "section": "trafik_ve_cevre",
-    "stem": "Yerleşim yeri içinde otomobiller için genel azami hız sınırı kaç km/saattir?",
-    "options": ["A) 30", "B) 50", "C) 70", "D) 90"],
-    "correctIndex": 1,
-    "explanation": "Yerleşim yeri içinde otomobil için genel azami hız 50 km/saattir."
-  },
-  {
-    "id": "tc-004",
-    "section": "trafik_ve_cevre",
-    "stem": "Trafik ışığında kırmızı ışık yanarken sürücü ne yapmalıdır?",
-    "options": [
-      "A) Dikkatli şekilde geçmeli",
-      "B) Korna çalarak geçmeli",
-      "C) Durmalı ve yeşil ışığı beklemeli",
-      "D) Hızlanarak kavşağı boşaltmalı"
-    ],
-    "correctIndex": 2,
-    "explanation": "Kırmızı ışıkta durulur; geçiş hakkı yeşil yandığında doğar."
-  },
-  {
-    "id": "iy-001",
-    "section": "ilk_yardim",
-    "stem": "Yetişkin bir kişiye yapılan temel yaşam desteğinde kalp masajı (göğüs basısı) dakikada kaç olmalıdır?",
-    "options": ["A) 60-80", "B) 80-100", "C) 100-120", "D) 140-160"],
-    "correctIndex": 2,
-    "explanation": "Güncel kılavuzlara göre yetişkinde göğüs basısı hızı dakikada 100-120'dir."
-  },
-  {
-    "id": "iy-002",
-    "section": "ilk_yardim",
-    "stem": "İlk yardımda 'ABC' sıralamasının 'A'sı neyi ifade eder?",
-    "options": [
-      "A) Hava yolu açıklığı (Airway)",
-      "B) Dolaşım",
-      "C) Kanama kontrolü",
-      "D) Kırık tespiti"
-    ],
-    "correctIndex": 0,
-    "explanation": "A = Airway, yani hava yolunun açık olması. Önce hava yolu değerlendirilir."
-  },
-  {
-    "id": "iy-003",
-    "section": "ilk_yardim",
-    "stem": "Bilinci kapalı ancak solunumu ve nabzı olan bir kazazedeye hangi pozisyon verilir?",
-    "options": [
-      "A) Sırtüstü düz yatış",
-      "B) Koma (yarı yüzükoyun / yan yatış) pozisyonu",
-      "C) Oturur pozisyon",
-      "D) Bacaklar yukarıda şok pozisyonu"
-    ],
-    "correctIndex": 1,
-    "explanation": "Solunumu olan bilinçsiz hastaya, hava yolunu koruyan koma pozisyonu verilir."
-  },
-  {
-    "id": "at-001",
-    "section": "arac_teknigi",
-    "stem": "Fren hidroliği seviyesi gereğinden fazla azalırsa ne olur?",
-    "options": [
-      "A) Motor aşırı ısınır",
-      "B) Fren performansı düşer, fren tutmayabilir",
-      "C) Farlar söner",
-      "D) Direksiyon kilitlenir"
-    ],
-    "correctIndex": 1,
-    "explanation": "Fren hidroliği azalınca fren basıncı düşer; frenler zayıflar veya tutmaz."
-  },
-  {
-    "id": "at-002",
-    "section": "arac_teknigi",
-    "stem": "Akünün (bataryanın) araçtaki temel görevi nedir?",
-    "options": [
-      "A) Yakıtı depolamak",
-      "B) Elektrik enerjisi depolayıp marş ve elektrik sistemine güç vermek",
-      "C) Motoru soğutmak",
-      "D) Lastik basıncını ayarlamak"
-    ],
-    "correctIndex": 1,
-    "explanation": "Akü elektrik enerjisini depolar; marş motoruna ve elektrik sistemine güç verir."
-  },
-  {
-    "id": "at-003",
-    "section": "arac_teknigi",
-    "stem": "Lastik diş derinliğinin yetersiz (aşınmış) olması neye yol açar?",
-    "options": [
-      "A) Yakıt tüketimi tamamen durur",
-      "B) Özellikle ıslak zeminde yol tutuşu azalır, kaza riski artar",
-      "C) Motor gücü artar",
-      "D) Farlar daha parlak yanar"
-    ],
-    "correctIndex": 1,
-    "explanation": "Aşınmış lastik suyu tahliye edemez; ıslak zeminde tutuş düşer, kayma riski artar."
-  },
-  {
-    "id": "ta-001",
-    "section": "trafik_adabi",
-    "stem": "Işıksız bir yaya geçidinde geçiş önceliği (geçiş hakkı) kime aittir?",
-    "options": ["A) Sürücüye", "B) Yayaya", "C) Motosiklete", "D) Toplu taşıma aracına"],
-    "correctIndex": 1,
-    "explanation": "Yaya geçidinde öncelik yayanındır; sürücü yavaşlayıp yayaya yol vermelidir."
-  },
-  {
-    "id": "ta-002",
-    "section": "trafik_adabi",
-    "stem": "Trafikte sinirlenip öfkelenen (yol öfkesi yaşayan) bir sürücü için en doğru davranış hangisidir?",
-    "options": [
-      "A) Korna çalıp diğer sürücünün üzerine gitmek",
-      "B) Sakin kalmak, güvenliği önceliklemek ve gerekirse mola vermek",
-      "C) Yolu kapatarak tepki göstermek",
-      "D) El kol hareketleriyle tartışmak"
-    ],
-    "correctIndex": 1,
-    "explanation": "Trafik adabı; öfkeyi kontrol edip sakin ve güvenli davranmayı gerektirir."
-  },
-  {
-    "id": "ta-003",
-    "section": "trafik_adabi",
-    "stem": "Siren çalarak gelen bir ambulans gördüğünüzde ne yapmalısınız?",
-    "options": [
-      "A) Hızlanıp önünden kaçmak",
-      "B) Güvenli şekilde sağa yanaşıp yol vermek",
-      "C) Olduğunuz yerde aniden durmak",
-      "D) Korna çalarak uyarmak"
-    ],
-    "correctIndex": 1,
-    "explanation": "Öncelikli araçlara (ambulans, itfaiye) güvenli biçimde sağa yanaşıp yol verilir."
-  }
-]
+{
+  "version": 2,
+  "updated_at": "2027-01-01",
+  "questions": [
+    {
+      "id": "tc-001",
+      "section": "trafik_ve_cevre",
+      "category": "ai",
+      "stem": "Aşağıdakilerden hangisi, araç kullanırken çevreye verilen zararı azaltmaya yönelik bir uygulamadır?",
+      "options": [
+        "A) Klima kullanımını sürekli açık bırakmak",
+        "B) Motorun ısınmasını beklemeksizin yüksek devirde hareket etmek",
+        "C) Düzenli bakım yaptırılmış, düşük emisyonlu bir araç kullanmak",
+        "D) Yüksek hızlarda ani fren yapmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Düzenli bakımlı ve düşük emisyonlu araç, atmosfere daha az zararlı gaz salar."
+    },
+    {
+      "id": "tc-002",
+      "section": "trafik_ve_cevre",
+      "category": "ai",
+      "stem": "Aşağıdakilerden hangisi, trafik kaynaklı gürültü kirliliğinin olumsuz etkilerinden biri DEĞİLDİR?",
+      "options": [
+        "A) İnsanların iletişimini zorlaştırması",
+        "B) Uyku bozukluklarına yol açması",
+        "C) Bitki örtüsünün fotosentez hızını artırması",
+        "D) Stres ve gerginliğe neden olması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gürültü kirliliği bir fayda sağlamaz; fotosentezi artırmak onun etkisi değildir."
+    },
+    {
+      "id": "tc-003",
+      "section": "trafik_ve_cevre",
+      "category": "cikmis",
+      "stem": "Yerleşim yeri içinde otomobiller için genel azami hız sınırı kaç km/saattir?",
+      "options": [
+        "A) 30",
+        "B) 50",
+        "C) 70",
+        "D) 90"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yerleşim yeri içinde otomobil için genel azami hız 50 km/saattir."
+    },
+    {
+      "id": "tc-004",
+      "section": "trafik_ve_cevre",
+      "category": "cikmis",
+      "stem": "Trafik ışığında kırmızı ışık yanarken sürücü ne yapmalıdır?",
+      "options": [
+        "A) Dikkatli şekilde geçmeli",
+        "B) Korna çalarak geçmeli",
+        "C) Durmalı ve yeşil ışığı beklemeli",
+        "D) Hızlanarak kavşağı boşaltmalı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kırmızı ışıkta durulur; geçiş hakkı yeşil yandığında doğar."
+    },
+    {
+      "id": "iy-001",
+      "section": "ilk_yardim",
+      "category": "cikmis",
+      "stem": "Yetişkin bir kişiye yapılan temel yaşam desteğinde kalp masajı (göğüs basısı) dakikada kaç olmalıdır?",
+      "options": [
+        "A) 60-80",
+        "B) 80-100",
+        "C) 100-120",
+        "D) 140-160"
+      ],
+      "correctIndex": 2,
+      "explanation": "Güncel kılavuzlara göre yetişkinde göğüs basısı hızı dakikada 100-120'dir."
+    },
+    {
+      "id": "iy-002",
+      "section": "ilk_yardim",
+      "category": "cikmis",
+      "stem": "İlk yardımda 'ABC' sıralamasının 'A'sı neyi ifade eder?",
+      "options": [
+        "A) Hava yolu açıklığı (Airway)",
+        "B) Dolaşım",
+        "C) Kanama kontrolü",
+        "D) Kırık tespiti"
+      ],
+      "correctIndex": 0,
+      "explanation": "A = Airway, yani hava yolunun açık olması. Önce hava yolu değerlendirilir."
+    },
+    {
+      "id": "iy-003",
+      "section": "ilk_yardim",
+      "category": "cikmis",
+      "stem": "Bilinci kapalı ancak solunumu ve nabzı olan bir kazazedeye hangi pozisyon verilir?",
+      "options": [
+        "A) Sırtüstü düz yatış",
+        "B) Koma (yarı yüzükoyun / yan yatış) pozisyonu",
+        "C) Oturur pozisyon",
+        "D) Bacaklar yukarıda şok pozisyonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solunumu olan bilinçsiz hastaya, hava yolunu koruyan koma pozisyonu verilir."
+    },
+    {
+      "id": "at-001",
+      "section": "arac_teknigi",
+      "category": "cikmis",
+      "stem": "Fren hidroliği seviyesi gereğinden fazla azalırsa ne olur?",
+      "options": [
+        "A) Motor aşırı ısınır",
+        "B) Fren performansı düşer, fren tutmayabilir",
+        "C) Farlar söner",
+        "D) Direksiyon kilitlenir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fren hidroliği azalınca fren basıncı düşer; frenler zayıflar veya tutmaz."
+    },
+    {
+      "id": "at-002",
+      "section": "arac_teknigi",
+      "category": "cikmis",
+      "stem": "Akünün (bataryanın) araçtaki temel görevi nedir?",
+      "options": [
+        "A) Yakıtı depolamak",
+        "B) Elektrik enerjisi depolayıp marş ve elektrik sistemine güç vermek",
+        "C) Motoru soğutmak",
+        "D) Lastik basıncını ayarlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Akü elektrik enerjisini depolar; marş motoruna ve elektrik sistemine güç verir."
+    },
+    {
+      "id": "at-003",
+      "section": "arac_teknigi",
+      "category": "cikmis",
+      "stem": "Lastik diş derinliğinin yetersiz (aşınmış) olması neye yol açar?",
+      "options": [
+        "A) Yakıt tüketimi tamamen durur",
+        "B) Özellikle ıslak zeminde yol tutuşu azalır, kaza riski artar",
+        "C) Motor gücü artar",
+        "D) Farlar daha parlak yanar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşınmış lastik suyu tahliye edemez; ıslak zeminde tutuş düşer, kayma riski artar."
+    },
+    {
+      "id": "ta-001",
+      "section": "trafik_adabi",
+      "category": "cikmis",
+      "stem": "Işıksız bir yaya geçidinde geçiş önceliği (geçiş hakkı) kime aittir?",
+      "options": [
+        "A) Sürücüye",
+        "B) Yayaya",
+        "C) Motosiklete",
+        "D) Toplu taşıma aracına"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yaya geçidinde öncelik yayanındır; sürücü yavaşlayıp yayaya yol vermelidir."
+    },
+    {
+      "id": "ta-002",
+      "section": "trafik_adabi",
+      "category": "cikmis",
+      "stem": "Trafikte sinirlenip öfkelenen (yol öfkesi yaşayan) bir sürücü için en doğru davranış hangisidir?",
+      "options": [
+        "A) Korna çalıp diğer sürücünün üzerine gitmek",
+        "B) Sakin kalmak, güvenliği önceliklemek ve gerekirse mola vermek",
+        "C) Yolu kapatarak tepki göstermek",
+        "D) El kol hareketleriyle tartışmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trafik adabı; öfkeyi kontrol edip sakin ve güvenli davranmayı gerektirir."
+    },
+    {
+      "id": "ta-003",
+      "section": "trafik_adabi",
+      "category": "cikmis",
+      "stem": "Siren çalarak gelen bir ambulans gördüğünüzde ne yapmalısınız?",
+      "options": [
+        "A) Hızlanıp önünden kaçmak",
+        "B) Güvenli şekilde sağa yanaşıp yol vermek",
+        "C) Olduğunuz yerde aniden durmak",
+        "D) Korna çalarak uyarmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Öncelikli araçlara (ambulans, itfaiye) güvenli biçimde sağa yanaşıp yol verilir."
+    },
+    {
+      "id": "ai-trafik_ve_cevre-001",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, şehirlerarası karayolları üzerinde otomobiller için hız limitini doğru ifade eder?",
+      "options": [
+        "A) 50 km/saat",
+        "B) 70 km/saat",
+        "C) 110 km/saat",
+        "D) 130 km/saat"
+      ],
+      "correctIndex": 2,
+      "explanation": "Şehirlerarası karayollarında otomobiller için hız limiti genellikle 110 km/saattir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-002",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi, 'Öncelik Kaybı' durumunu gösterir?",
+      "options": [
+        "A) Durma İşareti",
+        "B) Geçit Önceliği Verme İşareti",
+        "C) Yol Üzerinde Yaya Geçidi İşareti",
+        "D) Dönel Kavşak İşareti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geçit Önceliği Verme İşareti, diğer yönden gelen taşıtların geçiş hakkını kaybettiklerini ve durmaları gerektiğini belirtir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-003",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, araç kullanırken çevreye verilen zararı azaltmaya yönelik bir uygulamadır?",
+      "options": [
+        "A) Klima kullanmak",
+        "B) Motoru gereksiz yere sıcak tutmak",
+        "C) Yakıt tasarrufu yapmak",
+        "D) Hızlı ve agresif sürüş yapmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yakıt tasarrufu yapmak, emisyonların azalmasına ve çevre kirliliğinin önlenmesine yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-001",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi temel yaşam desteği (BLS) uygulamasının ilk adımıdır?",
+      "options": [
+        "A) Solunum kontrolü",
+        "B) Göğüs kompresyonları",
+        "C) Hava yolu açıklığı sağlama",
+        "D) Yapay solunum"
+      ],
+      "correctIndex": 2,
+      "explanation": "Temel yaşam desteği, hava yolunun açılmasıyla başlar, böylece solunum ve dolaşım sağlanabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-002",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi doğrudan basınçla kontrol edilebilen bir kanama durumunda yapılması gereken ilk yardım işlemidir?",
+      "options": [
+        "A) Kanayan bölgeyi yüksekte tutmak",
+        "B) Kanayan bölgeyi aşağıda tutmak",
+        "C) Direkt basınç uygulamak",
+        "D) Turnike uygulamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Doğrudan basınç, kanamayı durdurmak için en etkili ve ilk uygulanması gereken yöntemdir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-003",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bilinçsiz bir yaralının güvenliğini sağlamak için uygulanabilecek uygun bir pozisyondur (eğer boyun yaralanması şüphesi yoksa)?",
+      "options": [
+        "A) Yüzüstü pozisyon",
+        "B) Yatarak pozisyon (yan güvenlik pozisyonu)",
+        "C) Oturma pozisyonu",
+        "D) Kemer buruş pozisyonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yan güvenlik pozisyonu, bilinçsiz bir yaralının hava yolunu açık tutar ve boğulma riskini azaltır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-004",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi açık kırık durumunda yapılması gerekenlerden biri DEĞİLDİR?",
+      "options": [
+        "A) Kırık bölgesini sabit tutmak",
+        "B) Kırık bölgesini elemek",
+        "C) Kırık bölgesini doğal pozisyonunda bırakmak",
+        "D) Ağrıyan bölgeye buz uygulamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kırık bölgesini elemek, daha fazla hasara yol açabilir ve kırığın yer değiştirmesine neden olabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-001",
+      "section": "arac_teknigi",
+      "stem": "Akü, bir otomobilin elektrik sisteminde hangi temel görevi üstlenir?",
+      "options": [
+        "A) Motorun soğutulmasını sağlar.",
+        "B) Yakıtın yanmasını kontrol eder.",
+        "C) Elektrik enerjisi depolayarak marş motoru ve diğer elektrikli aksamın çalışmasını sağlar.",
+        "D) Fren sisteminin basıncını düzenler."
+      ],
+      "correctIndex": 2,
+      "explanation": "Akü, kimyasal reaksiyonlarla elektrik enerjisi depolayarak otomobilin elektrikli aksamını besler ve motorun çalışmasına yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-002",
+      "section": "arac_teknigi",
+      "stem": "ABS (Anti-Blokaj Sistemi) fren sisteminin temel amacı nedir?",
+      "options": [
+        "A) Fren mesafesini her zaman kısaltmak.",
+        "B) Frenleme sırasında tekerleklerin kilitlenmesini önleyerek aracın yön kontrolünü sağlamak.",
+        "C) Fren hidroliğinin donmasını engellemek.",
+        "D) Motorun daha fazla güç üretmesini sağlamak."
+      ],
+      "correctIndex": 1,
+      "explanation": "ABS, frenleme anında tekerleklerin kaymasını engelleyerek aracın yön kontrolünü korumaya yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-003",
+      "section": "arac_teknigi",
+      "stem": "Otomobil lastiklerinin diş derinliği, yasal sınırın altına düştüğünde nelere yol açabilir?",
+      "options": [
+        "A) Yakıt tüketimini azaltır.",
+        "B) Fren mesafesini kısaltır.",
+        "C) Islak ve karlı zeminlerde yol tutuşunu azaltır ve frenleme mesafesini uzatır.",
+        "D) Motor performansını artırır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Yetersiz diş derinliğine sahip lastikler, özellikle ıslak ve karlı zeminlerde yol tutuşunu azaltarak güvenlik riskini artırır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-004",
+      "section": "arac_teknigi",
+      "stem": "Motor yağı (motor yağı) hangi temel görevi üstlenir?",
+      "options": [
+        "A) Motorun dış yüzeyini temizler.",
+        "B) Motorun iç aksamını soğutur.",
+        "C) Motor parçaları arasındaki sürtünmeyi azaltır ve aşınmayı önler.",
+        "D) Egzoz emisyonlarını azaltır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Motor yağı, motor parçaları arasında bir bariyer görevi görerek sürtünmeyi azaltır ve motorun ömrünü uzatır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-001",
+      "section": "trafik_adabi",
+      "stem": "Sürücü, trafik akışında diğer sürücülerin haklarını ihlal etmeden, güvenli ve düzenli bir şekilde hareket etme sorumluluğuna ne ad verilir?",
+      "options": [
+        "A) Hızlı Sürüş",
+        "B) Trafik Adabı",
+        "C) Şerit Değiştirme",
+        "D) Korna Kullanımı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trafik adabı, sürücülerin birbirlerine ve diğer yol kullanıcılarına karşı saygılı ve nazik davranarak güvenli bir trafik ortamı yaratmasını ifade eder.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-002",
+      "section": "trafik_adabi",
+      "stem": "Aşağıdakilerden hangisi sürücüde öfke kontrolünün sağlanamaması durumunda trafik kazası riskini artırır?",
+      "options": [
+        "A) Daha dikkatli sürüş",
+        "B) Daha yavaş hızlanma",
+        "C) Ani fren yapma ve şerit değiştirmeler",
+        "D) Daha fazla sinyal kullanma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Öfke kontrolü kaybı, sürücünün karar verme yeteneğini olumsuz etkileyerek ani ve tehlikeli manevralar yapmasına neden olabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-003",
+      "section": "trafik_adabi",
+      "stem": "Yaya geçidinde bekleyen yayaya, araç sürücüsünün hangi davranış sergilemesi beklenir?",
+      "options": [
+        "A) Hızlanarak geçmesini sağlamak",
+        "B) Korna çalarak dikkatini çekmek",
+        "C) Durarak geçişine izin vermek",
+        "D) Geçiş önceliğini gasp etmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yaya geçidinde bekleyen yayaya geçiş önceliği vermek, sürücünün yasal ve ahlaki sorumluluğudur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-004",
+      "section": "trafik_adabi",
+      "stem": "Aşağıdakilerden hangisi, trafik nezaketinin bir göstergesi değildir?",
+      "options": [
+        "A) Diğer sürücülere yol vermek",
+        "B) Kendi hızlanma isteğini ön planda tutmak",
+        "C) Park yeri için diğer sürücülerle yarışmamak",
+        "D) Sinyalizasyon kurallarına uymak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trafik nezaketi, diğer sürücülerin haklarına saygı göstermeyi ve iş birliği içinde olmayı gerektirir, kendi hızlanma isteğini ön planda tutmak bunun tam tersidir.",
+      "category": "ai"
+    }
+  ]
+}

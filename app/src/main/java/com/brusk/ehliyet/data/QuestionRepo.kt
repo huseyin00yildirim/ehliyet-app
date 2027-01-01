@@ -1,30 +1,73 @@
 package com.brusk.ehliyet.data
 
 import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
- * Soru bankasını assets/questions.json'dan yükler (offline). İleride Room/yerel
- * veritabanına taşınabilir; şimdilik paketle birlikte gelen JSON yeterli.
+ * Soru bankası kaynağı (hibrit):
+ *   1) UZAKTAN — GitHub'daki güncel questions.json (çevrimiçiyse, hep güncel)
+ *   2) CACHE   — son başarılı indirme (çevrimdışıyken)
+ *   3) SEED    — pakete gömülü assets/questions.json (ilk açılış / hiç internet yok)
+ * Böylece hem güncel hem çevrimdışı-dayanıklı. Dış servise/ücrete gerek yok.
  */
 object QuestionRepo {
 
+    // Güncel banka burada; push'ladıkça tüm uygulamalar en günceli çeker.
+    private const val REMOTE_URL =
+        "https://raw.githubusercontent.com/huseyin00yildirim/ehliyet-app/master/content/questions.json"
+    private const val CACHE_FILE = "questions_cache.json"
+    private const val TIMEOUT_MS = 6000
+
     private val json = Json { ignoreUnknownKeys = true }
-    private var cache: List<Question>? = null
 
-    fun load(context: Context): List<Question> {
-        cache?.let { return it }
-        val text = context.assets.open("questions.json")
-            .bufferedReader().use { it.readText() }
-        val list = json.decodeFromString<List<Question>>(text)
-        cache = list
-        return list
+    enum class Source { REMOTE, CACHE, SEED }
+    data class Result(val bank: QuestionBank, val source: Source)
+
+    /** Bankayı en güncel erişilebilir kaynaktan yükler (IO iş parçacığında). */
+    suspend fun load(context: Context): Result = withContext(Dispatchers.IO) {
+        // 1) Uzaktan dene
+        fetchRemote()?.let { text ->
+            runCatching { json.decodeFromString<QuestionBank>(text) }.getOrNull()?.let { bank ->
+                if (bank.questions.isNotEmpty()) {
+                    cacheFile(context).writeText(text)   // sonraki çevrimdışı için sakla
+                    return@withContext Result(bank, Source.REMOTE)
+                }
+            }
+        }
+        // 2) Cache
+        val cf = cacheFile(context)
+        if (cf.exists()) {
+            runCatching { json.decodeFromString<QuestionBank>(cf.readText()) }.getOrNull()?.let {
+                if (it.questions.isNotEmpty()) return@withContext Result(it, Source.CACHE)
+            }
+        }
+        // 3) Gömülü seed
+        val seed = context.assets.open("questions.json").bufferedReader().use { it.readText() }
+        Result(json.decodeFromString(seed), Source.SEED)
     }
 
-    /** Karışık sırada, istenirse konuya göre filtreli, en çok [count] soruluk sınav. */
-    fun quiz(context: Context, section: String? = null, count: Int = 20): List<Question> {
-        var pool = load(context)
-        if (section != null) pool = pool.filter { it.section == section }
-        return pool.shuffled().take(count)
-    }
+    private fun fetchRemote(): String? = runCatching {
+        val conn = (URL(REMOTE_URL).openConnection() as HttpURLConnection).apply {
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+            requestMethod = "GET"
+        }
+        try {
+            if (conn.responseCode == 200)
+                conn.inputStream.bufferedReader().use { it.readText() } else null
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    private fun cacheFile(context: Context) = File(context.filesDir, CACHE_FILE)
+
+    /** Karışık sırada, kategoriye göre filtreli, en çok [count] soruluk sınav. */
+    fun quiz(bank: QuestionBank, category: Category, count: Int = 20): List<Question> =
+        bank.questions.filter { category.matches(it) }.shuffled().take(count)
 }

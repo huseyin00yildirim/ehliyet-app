@@ -1,24 +1,33 @@
 package com.brusk.ehliyet.data
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Tek bir ehliyet sınavı sorusu. assets/questions.json'dan kotlinx.serialization ile
- * okunur. Offline çalışır — dış API yok.
+ * Tek bir ehliyet sınavı sorusu. Uzaktan (GitHub) güncellenen JSON'dan okunur;
+ * internet yoksa yerel cache / pakete gömülü tohum kullanılır.
  */
 @Serializable
 data class Question(
     val id: String,
     val section: String,          // ilk_yardim | trafik_ve_cevre | arac_teknigi | trafik_adabi
-    val stem: String,             // soru metni
-    val options: List<String>,    // 4 şık (A..D)
-    val correctIndex: Int,        // doğru şıkkın indeksi (0..3)
-    val explanation: String = ""  // kısa açıklama
+    val stem: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val explanation: String = "",
+    val category: String = "cikmis"   // "ai" (yapay zeka) | "cikmis" (çıkmış-tarzı)
 ) {
     val correctLetter: Char get() = ('A' + correctIndex)
 }
 
-/** Konu anahtarlarının kullanıcıya gösterilen Türkçe adları. */
+/** Sürümlü soru bankası: uzaktan güncelleme için updatedAt/version taşır. */
+@Serializable
+data class QuestionBank(
+    val version: Int = 1,
+    @SerialName("updated_at") val updatedAt: String = "",
+    val questions: List<Question> = emptyList()
+)
+
 object Sections {
     val TR = mapOf(
         "ilk_yardim" to "İlk Yardım",
@@ -28,4 +37,13 @@ object Sections {
     )
 
     fun label(key: String): String = TR[key] ?: key
+}
+
+/** Soru kategorileri (kullanıcıya gösterilen sekmeler). */
+enum class Category(val key: String, val label: String) {
+    ALL("all", "Tümü"),
+    CIKMIS("cikmis", "📋 Çıkmış Sorular"),
+    AI("ai", "🤖 Yapay Zeka");
+
+    fun matches(q: Question): Boolean = this == ALL || q.category == key
 }
