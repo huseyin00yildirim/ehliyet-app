@@ -4,6 +4,8 @@
     <!-- Güncel soruları uzaktan (GitHub) çekmek için. Offline yedek her zaman var. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- AdMob (reklam kimliği) -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
         android:allowBackup="true"
@@ -12,6 +14,12 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ehliyet">
+
+        <!-- AdMob Uygulama Kimliği. ŞU AN GOOGLE TEST ID'Sİ — yayından önce
+             gerçek AdMob App ID'nle değiştir (ca-app-pub-XXXX~YYYY). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

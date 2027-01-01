@@ -52,11 +52,14 @@ import com.brusk.ehliyet.data.Sections
 import com.brusk.ehliyet.data.Stats
 import com.brusk.ehliyet.ui.EhliyetTheme
 import com.brusk.ehliyet.ui.Palet
+import com.brusk.ehliyet.ads.Ads
+import com.brusk.ehliyet.ads.AdBanner
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Ads.init(this)   // AdMob SDK (şimdilik test reklamları)
         // Uygulama hep koyu temalı; durum çubuğu simgeleri açık renk kalsın.
         val bar = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
@@ -211,6 +214,10 @@ private fun HomeScreen(
             Palet.Yanlis, enabled = wrongCount > 0) {
             onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım"))
         }
+
+        // Reklam (şimdilik test reklamı; gerçek birim yayından önce eklenir)
+        Spacer(Modifier.height(4.dp))
+        AdBanner()
     }
 }
 
