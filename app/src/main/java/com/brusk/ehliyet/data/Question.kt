@@ -39,6 +39,20 @@ object Sections {
     fun label(key: String): String = TR[key] ?: key
 }
 
+/** Resmi MEB ehliyet e-sınavı yapısı: 50 soru, 45 dk, geçmek için 35 doğru (70 puan). */
+object Exam {
+    // Konu bazında resmi soru dağılımı (toplam 50).
+    val DISTRIBUTION: Map<String, Int> = linkedMapOf(
+        "trafik_ve_cevre" to 23,
+        "ilk_yardim" to 12,
+        "arac_teknigi" to 9,
+        "trafik_adabi" to 6
+    )
+    const val TOTAL = 50
+    const val PASS = 35      // 35 doğru = 70 puan (her soru 2 puan)
+    const val MINUTES = 45
+}
+
 /** Soru kategorileri (kullanıcıya gösterilen sekmeler). */
 enum class Category(val key: String, val label: String) {
     ALL("all", "Tümü"),

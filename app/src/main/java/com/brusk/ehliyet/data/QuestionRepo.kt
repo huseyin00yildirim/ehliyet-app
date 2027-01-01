@@ -70,4 +70,27 @@ object QuestionRepo {
     /** Karışık sırada, kategoriye göre filtreli, en çok [count] soruluk sınav. */
     fun quiz(bank: QuestionBank, category: Category, count: Int = 20): List<Question> =
         bank.questions.filter { category.matches(it) }.shuffled().take(count)
+
+    /** Sadece verilen id'lerdeki (ör. yanlış yapılan) sorulardan sınav. */
+    fun quizFromIds(bank: QuestionBank, ids: Set<String>, count: Int = 20): List<Question> =
+        bank.questions.filter { it.id in ids }.shuffled().take(count)
+
+    /**
+     * GERÇEK SINAV: resmi MEB dağılımına göre (trafik 23 / ilk yardım 12 / motor 9 /
+     * adap 6) 50 soru seçer. Bir konuda soru yetmezse kalan havuzdan tamamlar.
+     */
+    fun exam(bank: QuestionBank): List<Question> {
+        val picked = mutableListOf<Question>()
+        val used = mutableSetOf<String>()
+        for ((section, n) in Exam.DISTRIBUTION) {
+            val take = bank.questions.filter { it.section == section }.shuffled().take(n)
+            picked += take
+            used += take.map { it.id }
+        }
+        if (picked.size < Exam.TOTAL) {
+            picked += bank.questions.filter { it.id !in used }.shuffled()
+                .take(Exam.TOTAL - picked.size)
+        }
+        return picked.shuffled()
+    }
 }

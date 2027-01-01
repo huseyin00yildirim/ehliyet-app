@@ -87,18 +87,36 @@ def gen(section, topic, n):
     return out
 
 
+def _norm(s):
+    """Tekrar (dedup) için sade normalize: küçük harf, noktalama/boşluk sadeleştir."""
+    return re.sub(r"[^a-zçğıöşü0-9]+", "", s.lower())
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--per-section", type=int, default=5)
+    ap.add_argument("--per-section", type=int, default=22)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--max-attempts", type=int, default=6)
     ap.add_argument("--out", default="tools/ai_draft.json")
     args = ap.parse_args()
 
     all_q = []
     for section, topic in SECTIONS.items():
-        print(f"▶ {section}: {args.per_section} soru üretiliyor…", flush=True)
-        qs = gen(section, topic, args.per_section)
-        print(f"  ✓ {len(qs)} geçerli soru")
-        all_q.extend(qs)
+        seen, picked = set(), []
+        attempt = 0
+        while len(picked) < args.per_section and attempt < args.max_attempts:
+            attempt += 1
+            want = min(args.batch, args.per_section - len(picked) + 2)
+            print(f"▶ {section}: parti {attempt} ({want} soru iste, {len(picked)}/{args.per_section})…",
+                  flush=True)
+            for q in gen(section, topic, want):
+                key = _norm(q["stem"])
+                if key and key not in seen:
+                    seen.add(key)
+                    q["id"] = f"ai-{section}-{len(picked)+1:03d}"
+                    picked.append(q)
+        print(f"  ✓ {section}: {len(picked)} benzersiz soru")
+        all_q.extend(picked)
 
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(all_q, f, ensure_ascii=False, indent=2)
