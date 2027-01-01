@@ -1,35 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "updated_at": "2027-01-01",
   "questions": [
-    {
-      "id": "tc-001",
-      "section": "trafik_ve_cevre",
-      "category": "ai",
-      "stem": "Aşağıdakilerden hangisi, araç kullanırken çevreye verilen zararı azaltmaya yönelik bir uygulamadır?",
-      "options": [
-        "A) Klima kullanımını sürekli açık bırakmak",
-        "B) Motorun ısınmasını beklemeksizin yüksek devirde hareket etmek",
-        "C) Düzenli bakım yaptırılmış, düşük emisyonlu bir araç kullanmak",
-        "D) Yüksek hızlarda ani fren yapmak"
-      ],
-      "correctIndex": 2,
-      "explanation": "Düzenli bakımlı ve düşük emisyonlu araç, atmosfere daha az zararlı gaz salar."
-    },
-    {
-      "id": "tc-002",
-      "section": "trafik_ve_cevre",
-      "category": "ai",
-      "stem": "Aşağıdakilerden hangisi, trafik kaynaklı gürültü kirliliğinin olumsuz etkilerinden biri DEĞİLDİR?",
-      "options": [
-        "A) İnsanların iletişimini zorlaştırması",
-        "B) Uyku bozukluklarına yol açması",
-        "C) Bitki örtüsünün fotosentez hızını artırması",
-        "D) Stres ve gerginliğe neden olması"
-      ],
-      "correctIndex": 2,
-      "explanation": "Gürültü kirliliği bir fayda sağlamaz; fotosentezi artırmak onun etkisi değildir."
-    },
     {
       "id": "tc-003",
       "section": "trafik_ve_cevre",
@@ -187,211 +159,1247 @@
     {
       "id": "ai-trafik_ve_cevre-001",
       "section": "trafik_ve_cevre",
-      "stem": "Aşağıdakilerden hangisi, şehirlerarası karayolları üzerinde otomobiller için hız limitini doğru ifade eder?",
+      "stem": "Aşağıdakilerden hangisi şehirlerarası karayolları hız sınırı ile ilgili aşağıdaki ifadelerden biri DEĞİLDİR?",
       "options": [
-        "A) 50 km/saat",
-        "B) 70 km/saat",
-        "C) 110 km/saat",
-        "D) 130 km/saat"
+        "A) Otobüs ve kamyonlar için hız sınırı genellikle 90 km/saat'tir.",
+        "B) Binek otomobiller için hız sınırı genellikle 110 km/saat'tir.",
+        "C) Hız sınırı tabelaları bulunmadığında 130 km/saat ile seyahat edilebilir.",
+        "D) Özel araçlar için hız sınırı genellikle 100 km/saat'tir."
       ],
       "correctIndex": 2,
-      "explanation": "Şehirlerarası karayollarında otomobiller için hız limiti genellikle 110 km/saattir.",
+      "explanation": "Hız sınırı tabelası bulunmadığında şehirlerarası karayollarında 100 km/saat ile seyahat etmek gereklidir.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_ve_cevre-002",
       "section": "trafik_ve_cevre",
-      "stem": "Aşağıdaki trafik işaretlerinden hangisi, 'Öncelik Kaybı' durumunu gösterir?",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi, yaklaşan bir kasabaya veya köye ait olduğunu belirtir?",
       "options": [
         "A) Durma İşareti",
-        "B) Geçit Önceliği Verme İşareti",
-        "C) Yol Üzerinde Yaya Geçidi İşareti",
-        "D) Dönel Kavşak İşareti"
+        "B) Ok İşareti",
+        "C) Kasaba veya Köy İşareti",
+        "D) Yaya Geçidi İşareti"
       ],
-      "correctIndex": 1,
-      "explanation": "Geçit Önceliği Verme İşareti, diğer yönden gelen taşıtların geçiş hakkını kaybettiklerini ve durmaları gerektiğini belirtir.",
+      "correctIndex": 2,
+      "explanation": "Kasaba veya Köy işareti, yaklaşan yerleşim yerini sürücüye bildirir.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_ve_cevre-003",
       "section": "trafik_ve_cevre",
-      "stem": "Aşağıdakilerden hangisi, araç kullanırken çevreye verilen zararı azaltmaya yönelik bir uygulamadır?",
+      "stem": "Trafikte geçiş hakkı ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
       "options": [
-        "A) Klima kullanmak",
-        "B) Motoru gereksiz yere sıcak tutmak",
-        "C) Yakıt tasarrufu yapmak",
-        "D) Hızlı ve agresif sürüş yapmak"
+        "A) Dört yönlü kavşaklarda ilk gelen her zaman geçiş hakkına sahiptir.",
+        "B) Eşzamanlı geçiş hakkı olan araçlar arasında, sağdaki araç önceliklidir.",
+        "C) Durma işareti olan araç, her zaman diğer araçlara geçiş hakkı tanır.",
+        "D) Yaya geçidinde yaya varsa, sürücü her zaman geçiş hakkına sahiptir."
       ],
       "correctIndex": 2,
-      "explanation": "Yakıt tasarrufu yapmak, emisyonların azalmasına ve çevre kirliliğinin önlenmesine yardımcı olur.",
+      "explanation": "Durma işareti olan araç, diğer araçların geçişine izin verdikten sonra güvenli bir şekilde harekete geçebilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-004",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi araç kullanırken çevreye verilen zararı azaltmak için alınabilecek önlemlerden biri DEĞİLDİR?",
+      "options": [
+        "A) Düzenli bakım yaptırmak",
+        "B) Yakıt tasarrufu yapmak",
+        "C) Klima kullanımını azaltmak",
+        "D) Yüksek hızda seyretmek"
+      ],
+      "correctIndex": 3,
+      "explanation": "Yüksek hızda seyretmek, yakıt tüketimini artırır ve çevre kirliliğine katkıda bulunur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-005",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi, yolun daraldığını veya daralma olacağını gösterir?",
+      "options": [
+        "A) Yaya Geçidi İşareti",
+        "B) Daralan Yol İşareti",
+        "C) Ok İşareti",
+        "D) Dönel Kavşak İşareti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Daralan Yol işareti, yolun daralacağını veya daralma olacağını sürücüye bildirir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-006",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi araç lastiklerinin periyodik kontrolünün faydalarından biri DEĞİLDİR?",
+      "options": [
+        "A) Yakıt verimliliğini artırır",
+        "B) Fren mesafesini kısaltır",
+        "C) Yol tutuşunu iyileştirir",
+        "D) Lastik basıncını artırır"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lastik kontrolü lastik basıncını doğru ayarlanmasını sağlar, basıncı artırmak değil, doğru ayarlamak önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-007",
+      "section": "trafik_ve_cevre",
+      "stem": "Trafikteki bir sürücünün, çevreyi korumak için yapabileceği en etkili davranış aşağıdakilerden hangisidir?",
+      "options": [
+        "A) Müzik dinlemek",
+        "B) Hız sınırlarına uymak",
+        "C) Telefonla konuşmak",
+        "D) Korna çalmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hız sınırlarına uymak, yakıt tasarrufu sağlayarak ve emisyonları azaltarak çevreyi korumaya yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-008",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki ifadelerden hangisi, bir kavşakta geçiş hakkı ile ilgili DOĞRU değildir?",
+      "options": [
+        "A) Kontrollü kavşaklarda trafik ışıklarına uyulmalıdır.",
+        "B) Eşzamanlı geçiş hakkı olan araçlar arasında, yolun uzunluğu dikkate alınır.",
+        "C) Tabela ile yönlendirme yapılan kavşaklarda tabeladaki yönlendirmeye uyulmalıdır.",
+        "D) Kontrolsüz kavşaklarda sağdan gelen araçlara öncelik tanınır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Geçiş hakkı, yolun uzunluğuyla değil, trafik işaretleri ve kuralları ile belirlenir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-009",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi şehirlerarası karayolları hız sınırı (km/saat) ile ilgili doğrudur?",
+      "options": [
+        "A) 80",
+        "B) 90",
+        "C) 110",
+        "D) 130"
+      ],
+      "correctIndex": 2,
+      "explanation": "Şehirlerarası karayollarında hız sınırı genellikle 110 km/saat'tir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-010",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi \"Yaya Geçidi\" olduğunu belirtir?",
+      "options": [
+        "A) Sarı zemin üzerine siyah adam figürü",
+        "B) Mavi zemin üzerine beyaz dal figürü",
+        "C) Kırmızı zemin üzerine beyaz isaretli daire",
+        "D) Yeşil zemin üzerine beyaz araç figürü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sarı zemin üzerine siyah adam figürü, yaya geçidini gösteren bir trafik işaretidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-011",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi \"Okul Geçidi\" olduğunu belirtir?",
+      "options": [
+        "A) Sarı zemin üzerine siyah yaya figürü",
+        "B) Mavi zemin üzerine beyaz bisiklet figürü",
+        "C) Sarı zemin üzerine siyah okul figürü",
+        "D) Kırmızı zemin üzerine beyaz araç figürü"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sarı zemin üzerine siyah okul figürü, okul geçidini gösteren bir trafik işaretidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-012",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, araçların neden olduğu hava kirliliğini azaltmaya yönelik bir uygulamadır?",
+      "options": [
+        "A) Motor yağı değişimini geciktirmek",
+        "B) Egzoz emisyon kontrolü yaptırmak",
+        "C) Lastik basıncını düşürmek",
+        "D) Klima kullanımını sürekli açık bırakmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Egzoz emisyon kontrolü, araçların çevreye saldığı zararlı gaz miktarını azaltır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-013",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, trafik kazalarının en sık görüldüğü nedenlerden biridir?",
+      "options": [
+        "A) Hava durumu",
+        "B) Aşırı hız ve dikkatsizlik",
+        "C) Araç arızası",
+        "D) Yetersiz trafik işaretleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşırı hız ve dikkatsizlik, trafik kazalarının başlıca nedenlerindendir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-014",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, sürdürülebilir ulaşım yöntemlerinden biridir?",
+      "options": [
+        "A) Özel araç kullanımı",
+        "B) Toplu taşıma kullanımı",
+        "C) Yüksek motorlu taşıt kullanımı",
+        "D) Sık sık araç yıkamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplu taşıma kullanımı, bireysel araç kullanımını azaltarak çevresel etkiyi azaltır ve sürdürülebilir bir ulaşım yöntemidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-015",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki trafik işaretlerinden hangisi \"Yaya Geçidi Var\" anlamını ifade eder?",
+      "options": [
+        "A) Yuvarlak bordo zemin üzerine beyaz sembol",
+        "B) Dikdörtgen mavi zemin üzerine beyaz sembol",
+        "C) Üçgen sarı zemin üzerine siyah sembol",
+        "D) Dikdörtgen kırmızı zemin üzerine beyaz sembol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dikdörtgen mavi zemin üzerine beyaz sembol, yaya geçidinin bulunduğu yeri gösterir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-016",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi araç kullanırken çevreye duyarlı davranışlardan biri değildir?",
+      "options": [
+        "A) Yakıt tasarrufu yapmak",
+        "B) Motoru gereksiz yere yüksek devirde tutmak",
+        "C) Klima kullanımını azaltmak",
+        "D) Düzenli bakım yaptırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motoru gereksiz yere yüksek devirde tutmak, yakıt tüketimini artırır ve çevre kirliliğine yol açar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-017",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi araçların neden olduğu hava kirliliğini azaltmak için alınabilecek önlemlerden biri değildir?",
+      "options": [
+        "A) Düzenli araç bakımı yaptırmak",
+        "B) Daha az yakıt tüketen araçları tercih etmek",
+        "C) Lastik basıncını düzenli kontrol etmek",
+        "D) Motor yağı kullanımını azaltmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Motor yağı kullanımını azaltmak, motorun performansını düşürerek daha fazla kirliliğe yol açabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-018",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdaki ifadelerden hangisi hız limitlerini aşmanın olası sonuçlarından biri değildir?",
+      "options": [
+        "A) Trafik kazası riskinin artması",
+        "B) Yakıt tüketiminin azalması",
+        "C) Cezai işlem uygulanması",
+        "D) Sürücü belgesinin geçici olarak elden alınması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hız limitlerini aşmak yakıt tüketimini artırır, azaltmaz.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-019",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi gürültü kirliliğini azaltmak için alınabilecek önlemlerden biridir?",
+      "options": [
+        "A) Araçların egzoz sistemlerini kontrol etmemek",
+        "B) Yüksek sesli müzik dinlemek",
+        "C) Araçların lastik basıncını düşük tutmak",
+        "D) Araçların düzenli bakımını yaptırmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Araçların düzenli bakımı, gürültü kirliliğini azaltmaya yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-020",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, şehirlerarası karayolları üzerinde otomobiller için hız sınırı DEĞİLDİR?",
+      "options": [
+        "A) 100 km/saat",
+        "B) 110 km/saat",
+        "C) 120 km/saat",
+        "D) 130 km/saat"
+      ],
+      "correctIndex": 3,
+      "explanation": "Şehirlerarası karayollarında otomobiller için hız sınırı genellikle 120 km/saat olup, 130 km/saat değeri bu sınıra dahil değildir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_ve_cevre-021",
+      "section": "trafik_ve_cevre",
+      "stem": "Aşağıdakilerden hangisi, araç kullanımının çevreye olan olumsuz etkilerini azaltmak için alınabilecek önlemlerden biri DEĞİLDİR?",
+      "options": [
+        "A) Düzenli araç bakımı yaptırmak",
+        "B) Yakıt tasarrufu yapmak",
+        "C) Klima kullanımını azaltmak",
+        "D) Motoru yüksek devirde kullanmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Motoru yüksek devirde kullanmak, yakıt tüketimini ve emisyonları artırarak çevreye daha fazla zarar verirken, diğer seçenekler olumlu etkilere sahiptir.",
       "category": "ai"
     },
     {
       "id": "ai-ilk_yardim-001",
       "section": "ilk_yardim",
-      "stem": "Aşağıdakilerden hangisi temel yaşam desteği (BLS) uygulamasının ilk adımıdır?",
+      "stem": "Aşağıdakilerden hangisi temel yaşam desteği (TYD) uygulamasına başlanırken yapılması gereken ilk işlemdir?",
       "options": [
-        "A) Solunum kontrolü",
-        "B) Göğüs kompresyonları",
-        "C) Hava yolu açıklığı sağlama",
-        "D) Yapay solunum"
+        "A) Solunum yolunu açmak",
+        "B) Kalp masajı uygulamak",
+        "C) Olay yerini güvenli hale getirmek ve 112'yi aramak",
+        "D) Yapay solunum uygulamak"
       ],
       "correctIndex": 2,
-      "explanation": "Temel yaşam desteği, hava yolunun açılmasıyla başlar, böylece solunum ve dolaşım sağlanabilir.",
+      "explanation": "TYD'ye başlamadan önce olay yerinin güvenliği sağlanmalı ve profesyonel yardım çağırılmalıdır.",
       "category": "ai"
     },
     {
       "id": "ai-ilk_yardim-002",
       "section": "ilk_yardim",
-      "stem": "Aşağıdakilerden hangisi doğrudan basınçla kontrol edilebilen bir kanama durumunda yapılması gereken ilk yardım işlemidir?",
+      "stem": "Aşağıdakilerden hangisi arteriyel kanamada (atardamar kanaması) yapılması gereken ilk yardım işlemidir?",
       "options": [
         "A) Kanayan bölgeyi yüksekte tutmak",
-        "B) Kanayan bölgeyi aşağıda tutmak",
-        "C) Direkt basınç uygulamak",
-        "D) Turnike uygulamak"
+        "B) Kanayan bölgeye doğrudan baskı yapmak",
+        "C) Pamuk veya gazlı bez koyup sarmak",
+        "D) Kanayan bölgeyi aşağıda tutmak"
       ],
-      "correctIndex": 2,
-      "explanation": "Doğrudan basınç, kanamayı durdurmak için en etkili ve ilk uygulanması gereken yöntemdir.",
+      "correctIndex": 1,
+      "explanation": "Arteriyel kanamada kanamayı durdurmak için doğrudan ve güçlü baskı uygulanmalıdır.",
       "category": "ai"
     },
     {
       "id": "ai-ilk_yardim-003",
       "section": "ilk_yardim",
-      "stem": "Aşağıdakilerden hangisi, bilinçsiz bir yaralının güvenliğini sağlamak için uygulanabilecek uygun bir pozisyondur (eğer boyun yaralanması şüphesi yoksa)?",
+      "stem": "Aşağıdakilerden hangisi açık kırıkta (açık kırık) dikkat edilmesi gereken en önemli husustur?",
       "options": [
-        "A) Yüzüstü pozisyon",
-        "B) Yatarak pozisyon (yan güvenlik pozisyonu)",
-        "C) Oturma pozisyonu",
-        "D) Kemer buruş pozisyonu"
+        "A) Kırık bölgesini hareket ettirmek",
+        "B) Kırık bölgesine soğuk uygulamak",
+        "C) Kırık bölgesini alçılamak",
+        "D) Kırık bölgesini temiz tutmak ve enfeksiyon riskini azaltmak"
       ],
-      "correctIndex": 1,
-      "explanation": "Yan güvenlik pozisyonu, bilinçsiz bir yaralının hava yolunu açık tutar ve boğulma riskini azaltır.",
+      "correctIndex": 3,
+      "explanation": "Açık kırıklarda enfeksiyon riski yüksek olduğundan bölgeyi temiz tutmak önceliklidir.",
       "category": "ai"
     },
     {
       "id": "ai-ilk_yardim-004",
       "section": "ilk_yardim",
-      "stem": "Aşağıdakilerden hangisi açık kırık durumunda yapılması gerekenlerden biri DEĞİLDİR?",
+      "stem": "Bilinç kapısı olan bir kişiye ilk yardım uygulanırken aşağıdakilerden hangisi yapılması KESİNLİKLE uygun değildir?",
       "options": [
-        "A) Kırık bölgesini sabit tutmak",
-        "B) Kırık bölgesini elemek",
-        "C) Kırık bölgesini doğal pozisyonunda bırakmak",
-        "D) Ağrıyan bölgeye buz uygulamak"
+        "A) Hava yolunu kontrol etmek",
+        "B) Solunumunu kontrol etmek",
+        "C) Bilincini kontrol etmek",
+        "D) Bilinçli kişiyi yalnız bırakmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bilinçli bir kişiyi yalnız bırakmak, durumunun kötüleşmesine veya başka bir yaralanmaya yol açabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-005",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi bilinçsiz bir kişiyi güvenli bir pozisyona (kurtarma pozisyonu) yerleştirme amacını en iyi şekilde ifade eder?",
+      "options": [
+        "A) Solunum yollarını açık tutmak ve boğulmayı önlemek",
+        "B) Kan basıncını yükseltmek",
+        "C) Vücut ısısını artırmak",
+        "D) Kırıkların iyileşmesini hızlandırmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kurtarma pozisyonu, dilin geri çekilmesini engelleyerek solunum yollarını açık tutmayı amaçlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-006",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bir kişiye temel yaşam desteği (TYD) uygularken dikkat edilmesi gereken en önemli husustur?",
+      "options": [
+        "A) Sadece kalp masajı yapmak",
+        "B) Sadece yapay solunum yapmak",
+        "C) Kalp masajı ve yapay solunumun doğru oranda ve ritimde uygulanması",
+        "D) Kişinin yaşına göre farklı teknikler uygulamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "TYD'de kalp masajı ve yapay solunumun doğru oranda ve ritimde uygulanması, etkinliği artırır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-007",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bir kişiye ilk yardım uygularken dikkat edilmesi gereken temel prensiplerden biridir?",
+      "options": [
+        "A) Durumu abartmak",
+        "B) Kişinin gizliliğini ihlal etmek",
+        "C) Sakin kalmak ve profesyonel yardım istemek",
+        "D) Durumu kendi bilgisiyle çözmeye çalışmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "İlk yardım uygulayan kişinin sakin kalması ve profesyonel yardım istemesi, doğru müdahale için önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-008",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi temel yaşam desteği (TYD) uygulamasının ilk adımıdır?",
+      "options": [
+        "A) Solunum yolunu açmak",
+        "B) Göğüs kompresyonlarına başlamak",
+        "C) Bilincini kontrol etmek",
+        "D) Yapay solunum uygulamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "TYD'de öncelikle bilinç düzeyi kontrol edilerek, hastanın yardım isteyip istemediği değerlendirilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-009",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi doğrudan basınçla oluşan arteriyel kanamada yapılması gereken ilk işlemdir?",
+      "options": [
+        "A) Yara bölgesine bol su ile yıkamak",
+        "B) Kalıcı bir baskı uygulamak",
+        "C) Turnike uygulamak",
+        "D) Yara bölgesini yüksekte tutmak"
       ],
       "correctIndex": 1,
-      "explanation": "Kırık bölgesini elemek, daha fazla hasara yol açabilir ve kırığın yer değiştirmesine neden olabilir.",
+      "explanation": "Doğrudan basınçla kanama kontrolünde, temiz bir bezle yara üzerine doğrudan ve sürekli baskı uygulanmalıdır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-010",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi açık kırıkta dikkat edilmesi gereken durumdur?",
+      "options": [
+        "A) Kırık bölgesini hareket ettirmek",
+        "B) Kırık bölgesine buz uygulamak",
+        "C) Kırık bölgesini sabit tutmak ve açık yarayı korumak",
+        "D) Kırık bölgesini alçılamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Açık kırıklarda, kırık bölgesinin sabitlenmesi ve açık yaraların enfeksiyon riskini azaltacak şekilde korunması önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-011",
+      "section": "ilk_yardim",
+      "stem": "Bilinç kapısı olan bir kişiye ilk yardım uygulanırken aşağıdakilerden hangisine öncelik verilmelidir?",
+      "options": [
+        "A) Solunum yolunu açmak",
+        "B) Kan basıncını ölçmek",
+        "C) Vücut ısısını kontrol etmek",
+        "D) Hastanın geçmiş tıbbi öyküsünü öğrenmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bilinç kapısı olan kişide solunum yolu tıkanmış olabilir, bu nedenle öncelik solunum yolunu açmaktır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-012",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bilinçsiz bir hastaya uygulanacak güvenli bir pozisyondur?",
+      "options": [
+        "A) Yüzüstü pozisyon",
+        "B) Karnı yukarı bakacak şekilde pozisyon",
+        "C) Yan güvenlik pozisyonu (recovery position)",
+        "D) Oturma pozisyonu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yan güvenlik pozisyonu, bilinçsiz bir hastanın solunum yollarının açık kalmasını ve kusma durumunda boğulmasını önler.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-013",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bir yaralanmada 'immobilizasyon' (hareketsizleştirme) amacı ile yapılır?",
+      "options": [
+        "A) Yarayı temizlemek",
+        "B) Ağrıyı azaltmak",
+        "C) Eklem veya kemik hareketini engellemek",
+        "D) Kan akışını hızlandırmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "İmmobilizasyon, yaralanan bölgedeki hareketliliği engelleyerek daha fazla hasarı önlemeyi ve iyileşmeyi desteklemeyi amaçlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-014",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi, bir kişiye ilk yardım yaparken dikkat edilmesi gereken temel prensiplerden biri DEĞİLDİR?",
+      "options": [
+        "A) Kendi güvenliğimizin sağlanması",
+        "B) Hastanın gizliliğinin korunması",
+        "C) Durumu yetkililere bildirmek",
+        "D) Hastaya zarar verebilecek müdahalelerde bulunmak"
+      ],
+      "correctIndex": 3,
+      "explanation": "İlk yardım uygulamasında hastaya zarar verebilecek müdahalelerde bulunmak kesinlikle kabul edilemez; güvenliği ve refahı ön planda tutulmalıdır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-015",
+      "section": "ilk_yardim",
+      "stem": "A kişisi yere düşmüş ve solunum yapmıyor. İlk olarak ne yapmalısınız?",
+      "options": [
+        "A) Hemen oksijen takılmasını sağlamak",
+        "B) Derinlemesine ağız-burun temizliği yapmak",
+        "C) 30 göğüs kompresyonu ve 2 kurtarma nefesi uygulamak",
+        "D) A kişisini hemen toparlayıp ayağa kaldırmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Temel yaşam desteği (TYD) ile başlanmalı; bu durumda göğüs kompresyonları ve kurtarma nefesleri uygulanır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-016",
+      "section": "ilk_yardim",
+      "stem": "Ağır bir kaza sonrası bacağında belirgin bir kanama olan bir yaralının durumuyla karşılaştınız. İlk yapmanız gereken nedir?",
+      "options": [
+        "A) Kanayan bölgeyi yüksekte tutmak",
+        "B) Kanayan bölgeye doğrudan buz uygulamak",
+        "C) Kanayan bölgeye temiz bir bez koyup baskı uygulamak",
+        "D) Kanayan bölgeyi sargı bezi ile sıkıca sarmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kanamanın durdurulması için doğrudan baskı uygulamak en etkili ilk yardım yöntemidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-017",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi açık kırıkla ilgili bir durumdur?",
+      "options": [
+        "A) Kırık bölgesinde şişlik ve morarma olması",
+        "B) Kırık bölgesinin doğal pozisyonunda olması",
+        "C) Kırık bölgesinin cilt altında olması",
+        "D) Kırık bölgesinin ciltle dışarıya açılması"
+      ],
+      "correctIndex": 3,
+      "explanation": "Açık kırıkta kemik parçalarının cilt dışına çıktığı veya cilt altından görülebildiği bir durum söz konusudur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-018",
+      "section": "ilk_yardim",
+      "stem": "Bilinçsiz bir kişiyi güvenli bir pozisyonda yatırmak istiyorsunuz. Hangi pozisyon en uygunudur?",
+      "options": [
+        "A) Yüzüstü pozisyon",
+        "B) Yana güvenlik pozisyonu",
+        "C) Oturma pozisyonu",
+        "D) Kemer pozisyonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yana güvenlik pozisyonu, bilinçsiz bir kişinin solunum yollarının açık kalmasını ve boğulma riskinin azalmasını sağlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-019",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi temel yaşam desteği (TYD) uygularken yapılması GEREKEN bir durumdur?",
+      "options": [
+        "A) Ağızdan ağıza nefes verirken hava yollarını kontrol etmek",
+        "B) Her 10 kompresyondan sonra bir kurtarma nefesi vermek",
+        "C) Kompresyon derinliği, göğüs kafesinin en az 5 cm'sini geçmesi",
+        "D) Kompresyon hızı, dakika başına 100-120 arasında olmalıdır"
+      ],
+      "correctIndex": 3,
+      "explanation": "TYD'de kompresyon hızı dakika başına 100-120 arasında olmalıdır, bu da etkin bir kan dolaşımı sağlamak için önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-020",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi bir kırık şüphesi durumunda yapılması gerekenlerden DEĞİLDİR?",
+      "options": [
+        "A) Kırık bölgesini hareketsiz hale getirmek",
+        "B) Kırık bölgesini kalp seviyesinin altına indirmek",
+        "C) Kırık bölgesini desteklemek",
+        "D) Kırık bölgesine buz uygulamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kırık bölgesini kalp seviyesinin altına indirmek, şişmeyi artırabilir ve iyileşmeyi geciktirebilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-021",
+      "section": "ilk_yardim",
+      "stem": "Bilinç kapısı olan bir kişiye yaklaşırken ilk olarak ne yapmalısınız?",
+      "options": [
+        "A) Hemen yardım çağırmak",
+        "B) Kişinin güvenliğini sağlamak ve yaklaşırken konuşmak",
+        "C) Kişiyi uyandırmak için yüksek sesle bağırmak",
+        "D) Kişiye ilk yardım uygulamaya başlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kişinin güvenliği sağlanmalı ve yaklaşırken konuşarak iletişim kurulmalı, böylece kişiyi rahatlatmak ve durumunu anlamak mümkün olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-ilk_yardim-022",
+      "section": "ilk_yardim",
+      "stem": "Aşağıdakilerden hangisi kanamanın belirtisi DEĞİLDİR?",
+      "options": [
+        "A) Cilt renginin soluk olması",
+        "B) Vücut ısısında düşme",
+        "C) Kanama bölgesinde şişlik",
+        "D) Kanama bölgesinde morarma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kanama bölgesinde şişlik, kırık veya diğer travma belirtisi olabilir, ancak doğrudan bir kanama belirtisi değildir.",
       "category": "ai"
     },
     {
       "id": "ai-arac_teknigi-001",
       "section": "arac_teknigi",
-      "stem": "Akü, bir otomobilin elektrik sisteminde hangi temel görevi üstlenir?",
+      "stem": "Motorun çalışma devrini gösteren gösterge aşağıdakilerden hangisidir?",
       "options": [
-        "A) Motorun soğutulmasını sağlar.",
-        "B) Yakıtın yanmasını kontrol eder.",
-        "C) Elektrik enerjisi depolayarak marş motoru ve diğer elektrikli aksamın çalışmasını sağlar.",
-        "D) Fren sisteminin basıncını düzenler."
+        "A) Hız göstergesi",
+        "B) Devir sayacı",
+        "C) Yakıt göstergesi",
+        "D) Su sıcaklığı göstergesi"
       ],
-      "correctIndex": 2,
-      "explanation": "Akü, kimyasal reaksiyonlarla elektrik enerjisi depolayarak otomobilin elektrikli aksamını besler ve motorun çalışmasına yardımcı olur.",
+      "correctIndex": 1,
+      "explanation": "Devir sayacı (takometre), motorun saniyedeki dönüş sayısını (devrini) gösterir.",
       "category": "ai"
     },
     {
       "id": "ai-arac_teknigi-002",
       "section": "arac_teknigi",
-      "stem": "ABS (Anti-Blokaj Sistemi) fren sisteminin temel amacı nedir?",
+      "stem": "Aşağıdakilerden hangisi akünün temel görevidir?",
       "options": [
-        "A) Fren mesafesini her zaman kısaltmak.",
-        "B) Frenleme sırasında tekerleklerin kilitlenmesini önleyerek aracın yön kontrolünü sağlamak.",
-        "C) Fren hidroliğinin donmasını engellemek.",
-        "D) Motorun daha fazla güç üretmesini sağlamak."
+        "A) Motoru soğutmak",
+        "B) Elektrik sistemini çalıştırmak ve enerji depolamak",
+        "C) Yağ basıncını kontrol etmek",
+        "D) Egzoz emisyonlarını azaltmak"
       ],
       "correctIndex": 1,
-      "explanation": "ABS, frenleme anında tekerleklerin kaymasını engelleyerek aracın yön kontrolünü korumaya yardımcı olur.",
+      "explanation": "Akü, elektrik sistemini çalıştırmak ve motor çalışmadığı zamanlarda elektrik enerjisi depolamak için kullanılır.",
       "category": "ai"
     },
     {
       "id": "ai-arac_teknigi-003",
       "section": "arac_teknigi",
-      "stem": "Otomobil lastiklerinin diş derinliği, yasal sınırın altına düştüğünde nelere yol açabilir?",
+      "stem": "ABS (Anti-Blokaj Sistemi) hangi durumlarda devreye girer?",
       "options": [
-        "A) Yakıt tüketimini azaltır.",
-        "B) Fren mesafesini kısaltır.",
-        "C) Islak ve karlı zeminlerde yol tutuşunu azaltır ve frenleme mesafesini uzatır.",
-        "D) Motor performansını artırır."
+        "A) Hızlanma sırasında",
+        "B) Yavaşlama sırasında",
+        "C) Ani frenleme sırasında",
+        "D) Sadece yağmurlu havalarda"
       ],
       "correctIndex": 2,
-      "explanation": "Yetersiz diş derinliğine sahip lastikler, özellikle ıslak ve karlı zeminlerde yol tutuşunu azaltarak güvenlik riskini artırır.",
+      "explanation": "ABS, tekerleklerin kilitlenmesini önleyerek ani frenleme sırasında aracın kontrolünü sağlamaya yardımcı olur.",
       "category": "ai"
     },
     {
       "id": "ai-arac_teknigi-004",
       "section": "arac_teknigi",
-      "stem": "Motor yağı (motor yağı) hangi temel görevi üstlenir?",
+      "stem": "Aşağıdakilerden hangisi lastik basıncı kontrolünün faydalarından biri değildir?",
       "options": [
-        "A) Motorun dış yüzeyini temizler.",
-        "B) Motorun iç aksamını soğutur.",
-        "C) Motor parçaları arasındaki sürtünmeyi azaltır ve aşınmayı önler.",
-        "D) Egzoz emisyonlarını azaltır."
+        "A) Yakıt tüketimini azaltır",
+        "B) Fren mesafesini kısaltır",
+        "C) Lastik ömrünü uzatır",
+        "D) Gürültüyü artırır"
+      ],
+      "correctIndex": 3,
+      "explanation": "Doğru lastik basıncı, yakıt tüketimini azaltır, fren mesafesini kısaltır ve lastik ömrünü uzatır; basınç hatalıysa gürültü artabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-005",
+      "section": "arac_teknigi",
+      "stem": "Motor yağı hangi aralıklarla değiştirilmelidir?",
+      "options": [
+        "A) Her 10.000 km'de bir",
+        "B) Her 5.000 km'de bir veya üreticinin önerdiği aralıklarla",
+        "C) Her 20.000 km'de bir",
+        "D) Sadece motor arıza ışığı yandığında"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor yağı değişim aralığı, aracın modeline ve kullanım koşullarına göre üreticinin önerdiği aralıklarla belirlenir, genellikle 5.000-10.000 km civarındadır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-006",
+      "section": "arac_teknigi",
+      "stem": "Fren balatalarının temel görevi nedir?",
+      "options": [
+        "A) Fren disklerini soğutmak",
+        "B) Fren hidroliğini depolamak",
+        "C) Frenleme sırasında sürtünme kuvveti oluşturarak aracı yavaşlatmak",
+        "D) Amortisörlerin çalışmasını sağlamak"
       ],
       "correctIndex": 2,
-      "explanation": "Motor yağı, motor parçaları arasında bir bariyer görevi görerek sürtünmeyi azaltır ve motorun ömrünü uzatır.",
+      "explanation": "Fren balataları, frenleme sırasında fren diskleriyle temas ederek sürtünme kuvveti oluşturur ve aracı yavaşlatır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-007",
+      "section": "arac_teknigi",
+      "stem": "Aşağıdakilerden hangisi, araçta bulunan güvenlik sistemlerinden biri değildir?",
+      "options": [
+        "A) ESP (Elektronik Stabilite Programı)",
+        "B) TCS (Çekiş Kontrol Sistemi)",
+        "C) Klima",
+        "D) Hız Sınırlayıcı (Cruise Control)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Klima, konfor artırıcı bir sistemdir; ESP, TCS ve hız sınırlayıcı güvenlik sistemlerindendir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-008",
+      "section": "arac_teknigi",
+      "stem": "Motorun aşırı ısınmasının en yaygın nedeni nedir?",
+      "options": [
+        "A) Motor yağı eksikliği",
+        "B) Soğutma sisteminde arıza",
+        "C) Yakıt kalitesinin düşük olması",
+        "D) Lastik basıncının yüksek olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Soğutma sistemindeki arızalar (örneğin, su pompası arızası, radyatör tıkanıklığı) motorun aşırı ısınmasına yol açabilir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-009",
+      "section": "arac_teknigi",
+      "stem": "Benzinli motorlarda ateşleme zamanlaması neye bağlıdır?",
+      "options": [
+        "A) Motorun soğukluğu",
+        "B) Motorun sıcaklığı",
+        "C) Hava-yakıt karışımı",
+        "D) Krank mili devri"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ateşleme zamanlaması, krank milinin devrine bağlı olarak, pistonun üst ölü noktasına ulaşmasını optimize eder.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-010",
+      "section": "arac_teknigi",
+      "stem": "ABS (Anti-Blokaj Sistemi) frenleme sırasında neyi engellemeye çalışır?",
+      "options": [
+        "A) Fren balatalarının aşınmasını",
+        "B) Tekerleklerin kilitlenmesini",
+        "C) Motorun ısınmasını",
+        "D) Süspansiyon sisteminin bozulmasını"
+      ],
+      "correctIndex": 1,
+      "explanation": "ABS, frenleme anında tekerleklerin kilitlenmesini engelleyerek aracın yön kontrolünü korumayı amaçlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-011",
+      "section": "arac_teknigi",
+      "stem": "Bir akünün kutup başlarında görülen beyaz renkli madde neyin göstergesidir?",
+      "options": [
+        "A) Akünün tam dolu olduğunu",
+        "B) Akünün kısa devre yaptığını",
+        "C) Akünün sülfatlanmış olduğunu",
+        "D) Akünün aşırı ısındığını"
+      ],
+      "correctIndex": 2,
+      "explanation": "Beyaz renkli madde, akü plakalarının sülfatlanması sonucu oluşan kristallerin göstergesidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-012",
+      "section": "arac_teknigi",
+      "stem": "Lastik basıncı kontrolü ne sıklıkla yapılmalıdır?",
+      "options": [
+        "A) Yılda bir kez",
+        "B) Ayda bir kez",
+        "C) Haftada bir kez veya uzun yolculuklardan önce",
+        "D) Her 10.000 km'de bir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lastik basıncı, yakıt verimliliği ve güvenlik için düzenli olarak, idealde haftada bir veya uzun yolculuklardan önce kontrol edilmelidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-013",
+      "section": "arac_teknigi",
+      "stem": "Motor yağı değişimi ne zaman yapılmalıdır?",
+      "options": [
+        "A) Motorun rengi koyulaştığında",
+        "B) Belirli kilometre veya süre aralıklarında (üretici önerilerine göre)",
+        "C) Motorun sesi değiştiğinde",
+        "D) Yakıt filtresi değiştiğinde"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor yağı, üreticinin önerdiği kilometre veya süre aralıklarında değiştirilmelidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-014",
+      "section": "arac_teknigi",
+      "stem": "Hangi güvenlik sistemi, aracın önündeki mesafeyi otomatik olarak ayarlayarak olası çarpışmaları engellemeye yardımcı olur?",
+      "options": [
+        "A) ABS",
+        "B) ESP",
+        "C) ACC (Adaptif Hız Sabitleyici)",
+        "D) TCS (Çekiş Kontrol Sistemi)"
+      ],
+      "correctIndex": 2,
+      "explanation": "ACC, aracın hızı ve önündeki araçla olan mesafesi otomatik olarak ayarlanarak çarpışma riskini azaltır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-015",
+      "section": "arac_teknigi",
+      "stem": "Araç farlarının ayarı neden önemlidir?",
+      "options": [
+        "A) Sadece estetik görünüm için",
+        "B) Karşıdan gelen sürücüleri rahatsız etmemek ve görüş açısını doğru sağlamak için",
+        "C) Farları daha parlak yapmak için",
+        "D) Farları daha uzun ömürlü yapmak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Far ayarı, doğru görüş açısı sağlamak ve karşı yönden gelen sürücüleri rahatsız etmemek için kritik öneme sahiptir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-016",
+      "section": "arac_teknigi",
+      "stem": "Hangi parça, motorun çalışması için gerekli olan elektrik enerjisini depolamakla görevlidir?",
+      "options": [
+        "A) Alternatör",
+        "B) Marş motoru",
+        "C) Akü",
+        "D) Jeneratör"
+      ],
+      "correctIndex": 2,
+      "explanation": "Akü, elektrik enerjisini kimyasal reaksiyonlarla depolayarak motorun çalışması için güç sağlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-017",
+      "section": "arac_teknigi",
+      "stem": "Benzinli motorlarda ateşleme zamanlaması, motorun performansını doğrudan etkiler. Ateşleme zamanlaması ne zaman ayarlanmalıdır?",
+      "options": [
+        "A) Motorun ısınmasını bekledikten sonra her 1000 km'de bir",
+        "B) Motorun soğukken, ilk çalıştırmada",
+        "C) Motorun çalışma sıcaklığındayken, dinamometre üzerinde test edilirken",
+        "D) Her bakımda, yetkili servis tarafından kontrol edilmelidir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ateşleme zamanlaması, motorun çalışma sıcaklığındayken dinamometre üzerinde test edilerek en iyi performansı sağlayacak şekilde ayarlanır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-018",
+      "section": "arac_teknigi",
+      "stem": "ABS (Anti-Blokaj Sistemi) fren sisteminin temel görevi nedir?",
+      "options": [
+        "A) Fren mesafesini her zaman kısaltmak",
+        "B) Frenleme sırasında tekerleklerin kilitlenmesini önlemek ve direksiyon kontrolünü sağlamak",
+        "C) Fren hidroliğinin donmasını engellemek",
+        "D) Fren balatalarının ömrünü uzatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "ABS, frenleme sırasında tekerleklerin kilitlenmesini engelleyerek aracın direksiyon kontrolünü korur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-019",
+      "section": "arac_teknigi",
+      "stem": "Bir otomobil aküsünün voltajı kaç volt olmalıdır (normal çalışma koşullarında)?",
+      "options": [
+        "A) 6V",
+        "B) 9V",
+        "C) 12V",
+        "D) 24V"
+      ],
+      "correctIndex": 2,
+      "explanation": "Otomobil akülerinin normal çalışma voltajı genellikle 12V'tur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-020",
+      "section": "arac_teknigi",
+      "stem": "Lastiklerin yanak etiketlerinde yer alan bilgilerden hangisi lastiğin taşıma kapasitesini gösterir?",
+      "options": [
+        "A) DOT numarası",
+        "B) Üretim tarihi",
+        "C) Yük endeksi (LI)",
+        "D) Lastik boyutu (örneğin 205/55R16)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yük endeksi, lastiğin taşıyabileceği maksimum yük miktarını belirtir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-021",
+      "section": "arac_teknigi",
+      "stem": "Motor yağı değişimi sırasında dikkat edilmesi gereken en önemli husus nedir?",
+      "options": [
+        "A) Yağın markasının en pahalı olması",
+        "B) Motorun modeline uygun yağın kullanılması ve üreticinin önerdiği aralıklarla değiştirilmesi",
+        "C) Her zaman sentetik yağ kullanılması",
+        "D) Yağın renginin siyah olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motorun modeline uygun yağ kullanmak ve üreticinin önerdiği aralıklarla değiştirmek, motorun ömrü için kritiktir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-022",
+      "section": "arac_teknigi",
+      "stem": "Hava yastığı (airbag) sisteminin temel çalışma prensibi nedir?",
+      "options": [
+        "A) Sürekli olarak havayı basınçlı tutmak",
+        "B) Ani bir çarpışma durumunda sensörler tarafından algılanan darbe ile hızla hava ile şişmek",
+        "C) Frenleme sırasında otomatik olarak açılmak",
+        "D) Motorun sıcaklığı yükseldiğinde otomatik olarak kapanmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hava yastığı sistemi, çarpışma anında sensörler tarafından algılanan darbe ile hızla şişerek yolcu güvenliğini sağlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-023",
+      "section": "arac_teknigi",
+      "stem": "Araç farlarının ayarlanması neden önemlidir?",
+      "options": [
+        "A) Sadece estetik görünüm için",
+        "B) Karşıdan gelen sürücüleri veya yaya ları rahatsız etmek için",
+        "C) Doğru aydınlatma sağlayarak görüş mesafesini artırmak ve kaza riskini azaltmak",
+        "D) Farları daha parlak hale getirmek için"
+      ],
+      "correctIndex": 2,
+      "explanation": "Farların doğru ayarlanması, görüş mesafesini artırır ve kaza riskini azaltır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-arac_teknigi-024",
+      "section": "arac_teknigi",
+      "stem": "Motor soğutma sisteminin görevi nedir?",
+      "options": [
+        "A) Motorun daha hızlı ısınmasını sağlamak",
+        "B) Motorun çalışma sıcaklığını kontrol altında tutarak aşırı ısınmasını önlemek",
+        "C) Motorun daha fazla güç üretmesini sağlamak",
+        "D) Motorun daha sessiz çalışmasını sağlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor soğutma sistemi, motorun çalışma sıcaklığını kontrol ederek aşırı ısınmayı engeller.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_adabi-001",
       "section": "trafik_adabi",
-      "stem": "Sürücü, trafik akışında diğer sürücülerin haklarını ihlal etmeden, güvenli ve düzenli bir şekilde hareket etme sorumluluğuna ne ad verilir?",
+      "stem": "Trafikte öfke kontrolünü sağlamak için aşağıdakilerden hangisi en etkili yöntemdir?",
       "options": [
-        "A) Hızlı Sürüş",
-        "B) Trafik Adabı",
-        "C) Şerit Değiştirme",
-        "D) Korna Kullanımı"
+        "A) Korna ile diğer sürücüleri uyarmak",
+        "B) Hızlı ve agresif sürüş yaparak öncelik hakkını almak",
+        "C) Derin nefes almak ve sakin kalmaya çalışmak",
+        "D) Rakip sürücüleri küçümsemek ve geçmek"
       ],
-      "correctIndex": 1,
-      "explanation": "Trafik adabı, sürücülerin birbirlerine ve diğer yol kullanıcılarına karşı saygılı ve nazik davranarak güvenli bir trafik ortamı yaratmasını ifade eder.",
+      "correctIndex": 2,
+      "explanation": "Derin nefes almak ve sakin kalmak, stres ve öfke durumlarında kontrolü sağlamaya yardımcı olur.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_adabi-002",
       "section": "trafik_adabi",
-      "stem": "Aşağıdakilerden hangisi sürücüde öfke kontrolünün sağlanamaması durumunda trafik kazası riskini artırır?",
+      "stem": "Yaya geçidinde bekleyen yayalara karşı nelere dikkat göstermelisiniz?",
       "options": [
-        "A) Daha dikkatli sürüş",
-        "B) Daha yavaş hızlanma",
-        "C) Ani fren yapma ve şerit değiştirmeler",
-        "D) Daha fazla sinyal kullanma"
+        "A) Yayalar geçiş yapana kadar beklemeye gerek yoktur, hızla geçilebilir.",
+        "B) Yayalar geçiş yapmaya başladıysa, geçişlerine izin vermek ve durmak gerekir.",
+        "C) Yayaların geçişini hızlandırmak için kornaya basılabilir.",
+        "D) Yayalar geçiş yapana kadar beklemek zorunda değilsiniz, ancak dikkatli olun."
       ],
-      "correctIndex": 2,
-      "explanation": "Öfke kontrolü kaybı, sürücünün karar verme yeteneğini olumsuz etkileyerek ani ve tehlikeli manevralar yapmasına neden olabilir.",
+      "correctIndex": 1,
+      "explanation": "Yaya geçidinde yayaların geçişine izin vermek, trafik kurallarına uygun ve insani bir davranıştır.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_adabi-003",
       "section": "trafik_adabi",
-      "stem": "Yaya geçidinde bekleyen yayaya, araç sürücüsünün hangi davranış sergilemesi beklenir?",
+      "stem": "Aşağıdakilerden hangisi trafik nezaketinin bir göstergesi DEĞİLDİR?",
       "options": [
-        "A) Hızlanarak geçmesini sağlamak",
-        "B) Korna çalarak dikkatini çekmek",
-        "C) Durarak geçişine izin vermek",
-        "D) Geçiş önceliğini gasp etmek"
+        "A) Diğer sürücüleri geçmek için uygun bir fırsat yaratmak",
+        "B) Park yeri için diğer sürücülere yol vermek",
+        "C) Kaza sonrası yardım teklif etmek",
+        "D) Trafikte agresif ve pervasız davranmak"
       ],
-      "correctIndex": 2,
-      "explanation": "Yaya geçidinde bekleyen yayaya geçiş önceliği vermek, sürücünün yasal ve ahlaki sorumluluğudur.",
+      "correctIndex": 3,
+      "explanation": "Agresif ve pervasız davranış, trafik nezaketinin tam tersidir ve diğer sürücüleri tehlikeye atabilir.",
       "category": "ai"
     },
     {
       "id": "ai-trafik_adabi-004",
       "section": "trafik_adabi",
-      "stem": "Aşağıdakilerden hangisi, trafik nezaketinin bir göstergesi değildir?",
+      "stem": "Trafikte öncelikli araçlar arasında aşağıdakilerden hangisi yer almaz?",
       "options": [
-        "A) Diğer sürücülere yol vermek",
-        "B) Kendi hızlanma isteğini ön planda tutmak",
-        "C) Park yeri için diğer sürücülerle yarışmamak",
-        "D) Sinyalizasyon kurallarına uymak"
+        "A) İtfaiye aracı",
+        "B) Ambulans",
+        "C) Polis aracı",
+        "D) Özel araç"
+      ],
+      "correctIndex": 3,
+      "explanation": "Özel araçlar, diğer öncelikli araçlar kadar öncelikli değildir ve trafik kurallarına uymak zorundadır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-005",
+      "section": "trafik_adabi",
+      "stem": "Trafikte bir sürücünün hatalı davrandığını gördüğünüzde nasıl bir tepki göstermelisiniz?",
+      "options": [
+        "A) Hatalı sürücüyü küfürle suçlamak",
+        "B) Hatalı sürücüyü geçmek ve onu geçersiz kılmak",
+        "C) Sakin kalarak durumu gözlemlemek ve güvenli bir şekilde yolunuza devam etmek",
+        "D) Hatalı sürücüyü takip ederek onu cezalandırmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sakin kalmak ve güvenli bir şekilde yolunuza devam etmek, trafik güvenliğini sağlamak için en doğru tepkidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-006",
+      "section": "trafik_adabi",
+      "stem": "Trafikte yavaşlayan veya duran bir araca yaklaşırken nelere dikkat etmelisiniz?",
+      "options": [
+        "A) Hızınızı artırarak geçebilirsiniz.",
+        "B) Güvenli bir mesafe bırakarak ve dikkatli bir şekilde yaklaşmalısınız.",
+        "C) Kornaya basarak diğer sürücüleri uyarmalısınız.",
+        "D) Ani fren yaparak araca yaklaşabilirsiniz."
       ],
       "correctIndex": 1,
-      "explanation": "Trafik nezaketi, diğer sürücülerin haklarına saygı göstermeyi ve iş birliği içinde olmayı gerektirir, kendi hızlanma isteğini ön planda tutmak bunun tam tersidir.",
+      "explanation": "Güvenli mesafe bırakmak, olası bir durma durumunda çarpışmayı önlemeye yardımcı olur.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-007",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki davranışlarınızla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": [
+        "A) Sadece kendi güvenliğinizden sorumlusunuz.",
+        "B) Sadece trafik kurallarına uyarak yeterlidir.",
+        "C) Hem kendi güvenliğinizden hem de diğerlerinin güvenliğinden sorumlusunuz.",
+        "D) Trafikteki diğer sürücülerin hatalarını düzeltmek sizin görevinizdir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Trafikte herkesin güvenliği, sürücülerin sorumluluğundadır ve karşılıklı saygı gerektirir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-008",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki yayaların geçiş hakkı hangi durumlarda önceliklidir?",
+      "options": [
+        "A) Yayalar trafik ışıklarını dikkate almazlarsa.",
+        "B) Yayalar yaya geçidini kullanmıyorlarsa.",
+        "C) Yayalar yaya geçidinde veya uygun bir yerden geçiş yapıyorsa.",
+        "D) Yayalar aceleyle karşıya geçmeye çalışıyorlarsa."
+      ],
+      "correctIndex": 2,
+      "explanation": "Yaya geçidinde veya uygun yerden geçiş yapan yayaların geçiş hakkı her zaman önceliklidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-009",
+      "section": "trafik_adabi",
+      "stem": "Trafikte öfke kontrolünü sağlamak için aşağıdakilerden hangisi yapılması *en* uygunudur?",
+      "options": [
+        "A) Korna ile diğer sürücüleri uyarmak",
+        "B) Hızlı ve agresif sürüş yaparak yolu temizlemek",
+        "C) Sakin kalmak, derin nefes almak ve durumu analiz etmek",
+        "D) Diğer sürücüleri küfürle veya hakaretle suçlamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Öfke kontrolü, sakin kalarak ve durumu analiz ederek trafikte daha güvenli ve kontrollü bir sürüş sağlar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-010",
+      "section": "trafik_adabi",
+      "stem": "Yaya geçidinde bekleyen yayalara öncelik verme durumunda aşağıdakilerden hangisi *yanlıştır*?",
+      "options": [
+        "A) Yayanın geçişine izin vermek için durmak",
+        "B) Yayanın geçişi tamamlanana kadar beklemek",
+        "C) Yaya geçidine yaklaşırken hızlanmak",
+        "D) Yaya geçidine yaklaşırken dikkatli olmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yaya geçidine yaklaşırken hızlanmak, yaya güvenliğini tehlikeye atar ve öncelik kuralına aykırıdır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-011",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki nezaket davranışlarından biri aşağıdakilerden hangisidir?",
+      "options": [
+        "A) Sadece kendi hakkını savunmak",
+        "B) Diğer sürücüleri küçümsemek",
+        "C) Kontrollü kavşaklarda diğer sürücülere geçit vermek",
+        "D) Trafik kurallarını umursamamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kontrasyonlu kavşaklarda diğer sürücülere geçit vermek, trafik akışını düzenler ve nezaketi gösterir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-012",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki saygının bir göstergesi aşağıdakilerden hangisidir?",
+      "options": [
+        "A) Diğer sürücüleri sıkıştırmak",
+        "B) Park yeri için diğer araçları zorlamak",
+        "C) Trafik işaretlerine uymak ve diğer sürücüleri dikkate almak",
+        "D) Korna ile sürekli ses çıkarmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trafik işaretlerine uymak ve diğer sürücüleri dikkate almak, trafik güvenliğini sağlamak için saygının bir göstergesidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-013",
+      "section": "trafik_adabi",
+      "stem": "Bir bisiklet sürücüsüne yaklaşırken nelere dikkat etmelisiniz?",
+      "options": [
+        "A) Bisiklet sürücüsünü geçmek için ani bir manevra yapmak",
+        "B) Bisiklet sürücüsüne korna çalarak yol vermek",
+        "C) Güvenli bir mesafeyle geçmek ve ani hareketlerden kaçınmak",
+        "D) Bisiklet sürücüsünü sollarken mümkün olduğunca yaklaşmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bisiklet sürücüsüne güvenli bir mesafeyle geçmek ve ani hareketlerden kaçınmak, onların güvenliğini sağlamak için önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-014",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki bir sürücünün öfke kontrolünü kaybettiğini fark ederseniz, aşağıdakilerden hangisi *yapılmaması* gereken bir davranıştır?",
+      "options": [
+        "A) O sürücüden uzak durmak",
+        "B) O sürücüyü takip etmeye çalışmak",
+        "C) Sakin ve kontrollü bir şekilde sürüşünü sürdürmek",
+        "D) O sürücünün davranışlarını polise bildirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Öfke kontrolünü kaybetmiş bir sürücüyü takip etmek, hem sizin hem de başkalarının güvenliğini tehlikeye atar.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-015",
+      "section": "trafik_adabi",
+      "stem": "Trafikte yavaşlayan veya arıza yapan bir araca yaklaşırken nelere dikkat etmelisiniz?",
+      "options": [
+        "A) Hızınızı artırarak geçmek",
+        "B) Korna ile arıza yapan aracı uyarmak",
+        "C) Güvenli bir mesafeyle yaklaşmak ve gerekirse yavaşlamak",
+        "D) Şerit değiştirerek arıza yapan aracı geçmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Güvenli bir mesafeyle yaklaşmak ve gerekirse yavaşlamak, olası bir kazayı önlemek için önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-016",
+      "section": "trafik_adabi",
+      "stem": "Trafikte öfke kontrolü sağlamak neden önemlidir?",
+      "options": [
+        "A) Daha hızlı gitmeyi sağlar.",
+        "B) Daha güvenli bir sürüş deneyimi sunar ve kazaları önler.",
+        "C) Diğer sürücüleri sindirmenizi sağlar.",
+        "D) Yakıt tasarrufu yapmanıza yardımcı olur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Öfke kontrolü, ani ve hatalı manevraları engelleyerek güvenliği artırır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-017",
+      "section": "trafik_adabi",
+      "stem": "Yaya geçidinde bekleyen bir yayaya yaklaşırken nelere dikkat etmelisiniz?",
+      "options": [
+        "A) Yayanın geçişi bitene kadar hızlanmalısınız.",
+        "B) Yayanın geçişine izin vermek için durmalı ve geçişi tamamlamasını beklemelisiniz.",
+        "C) Yaya geçidini geçmek istediği için yayanın yolunu kesebilirsiniz.",
+        "D) Yaya geçidini görmezden gelerek hızla geçebilirsiniz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Yaya geçidinde yayaların güvenliği önceliklidir ve geçişlerine izin verilmelidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-018",
+      "section": "trafik_adabi",
+      "stem": "Trafikte öncelikli araçları fark etmek ve onlara yol vermek neden önemlidir?",
+      "options": [
+        "A) Daha hızlı ilerlemenizi sağlar.",
+        "B) Trafik akışını düzenler ve kazaları önler.",
+        "C) Diğer sürücüleri küçümsemek için bir fırsattır.",
+        "D) Öncelikli araçların geçişiyle ilgilenmek zorunda değilsiniz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Öncelikli araçlara yol vermek, trafik düzenini sağlamak ve güvenliği artırmak için gereklidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-019",
+      "section": "trafik_adabi",
+      "stem": "Trafikte bir sürücüye hatalı davranışta bulunduğunuzu düşünüyorsanız, nasıl tepki vermelisiniz?",
+      "options": [
+        "A) Hemen korna çalarak tepki göstermelisiniz.",
+        "B) Öfkelenip sürücüye bağırmalısınız.",
+        "C) Sakin kalarak, güvenli bir şekilde manevra yapmalı ve durumu görmezden gelmelisiniz.",
+        "D) Sürücüyü takip ederek cezalandırmalısınız."
+      ],
+      "correctIndex": 2,
+      "explanation": "Öfke ve agresif davranışlar, trafik kazası riskini artırır, sakin kalmak önemlidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-020",
+      "section": "trafik_adabi",
+      "stem": "Trafikte bisiklet sürücülerine yaklaşırken nelere dikkat etmelisiniz?",
+      "options": [
+        "A) Onların yolunu keserek geçebilirsiniz.",
+        "B) Güvenli bir mesafe bırakarak ve dikkatli olmalısınız.",
+        "C) Onları sollarken korna çalmanız yeterlidir.",
+        "D) Onlara geçmek için baskı yapabilirsiniz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Bisiklet sürücüleri de trafikte yer alırlar ve güvenli bir şekilde geçişlerine izin verilmelidir.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-021",
+      "section": "trafik_adabi",
+      "stem": "Aşağıdakilerden hangisi trafik adabı ile ilgili bir davranıştır?",
+      "options": [
+        "A) Hız sınırlarını aşmak.",
+        "B) Kırmızı ışıkta geçmek.",
+        "C) Diğer sürücülere saygılı davranmak ve yol vermek.",
+        "D) Park yasaklarına uymamak."
+      ],
+      "correctIndex": 2,
+      "explanation": "Saygılı ve nazik davranışlar, trafik adabının temel unsurlarıdır.",
+      "category": "ai"
+    },
+    {
+      "id": "ai-trafik_adabi-022",
+      "section": "trafik_adabi",
+      "stem": "Trafikteki diğer sürücülerin hatalarını hoş görmeniz, hangi açıdan önemlidir?",
+      "options": [
+        "A) Sizin mükemmel olduğunuzu göstermenizi sağlar.",
+        "B) Trafikte daha hızlı ilerlemenizi sağlar.",
+        "C) Trafikte daha güvenli ve sakin bir ortam yaratır.",
+        "D) Diğer sürücüleri küçümsemenizi sağlar."
+      ],
+      "correctIndex": 2,
+      "explanation": "Hoşgörü, trafik stresini azaltır ve daha güvenli bir sürüş ortamı oluşturur.",
       "category": "ai"
     }
   ]
