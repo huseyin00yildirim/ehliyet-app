@@ -80,7 +80,8 @@ private sealed interface Screen {
         val questions: List<Question>,
         val title: String,
         val timerMinutes: Int? = null,   // gerçek sınavda 45 dk
-        val passCount: Int? = null       // gerçek sınavda 35 doğru; yoksa %70
+        val passCount: Int? = null,      // gerçek sınavda 35 doğru; yoksa %70
+        val practice: Boolean = true     // hazırlık: anında cevap; gerçek: sonuç en sonda
     ) : Screen
 }
 
@@ -141,6 +142,17 @@ private fun HomeScreen(
         val solved = qs.count { it.id in solvedIds }
         return "${qs.size} soru · $solved çözüldü"
     }
+    // Test seçilince önce mod sorulur (hazırlık / gerçek).
+    var modePick by remember { mutableStateOf<Pair<List<Question>, String>?>(null) }
+    val pick = { qs: List<Question>, title: String -> modePick = qs to title }
+    modePick?.let { (qs, title) ->
+        ModePickDialog(
+            title = title,
+            onDismiss = { modePick = null },
+            onPractice = { modePick = null; onStart(Screen.Quiz(qs, title, practice = true)) },
+            onExam = { modePick = null; onStart(Screen.Quiz(qs, title, practice = false)) }
+        )
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
@@ -163,7 +175,7 @@ private fun HomeScreen(
         Spacer(Modifier.height(4.dp))
         ExamHero(enabled = bank.questions.size >= 10) {
             onStart(Screen.Quiz(QuestionRepo.exam(bank), "Gerçek Sınav",
-                timerMinutes = Exam.MINUTES, passCount = Exam.PASS))
+                timerMinutes = Exam.MINUTES, passCount = Exam.PASS, practice = false))
         }
         DistributionCard()
 
@@ -174,14 +186,14 @@ private fun HomeScreen(
             val qs = bank.questions.filter { it.section == key }
             val emoji = sectionEmoji(key)
             StudyCard(emoji, Sections.label(key), subtitle(qs), Palet.konu(key), enabled = qs.isNotEmpty()) {
-                onStart(Screen.Quiz(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key)))
+                pick(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key))
             }
         }
 
         // Rastgele karışık
         StudyCard("🎲", "Rastgele", "Tüm konulardan karışık 20 soru",
             Color(0xFF8E7BFF), enabled = bank.questions.isNotEmpty()) {
-            onStart(Screen.Quiz(QuestionRepo.random(bank, count = 20), "Rastgele"))
+            pick(QuestionRepo.random(bank, count = 20), "Rastgele")
         }
 
         // KATEGORİLER + kişisel listeler
@@ -195,7 +207,7 @@ private fun HomeScreen(
                 Category.AI -> Triple("🤖", "Yapay Zeka", Color(0xFF3ED6B5))
             }
             StudyCard(emoji, name, subtitle(qs), tint, enabled = qs.isNotEmpty()) {
-                onStart(Screen.Quiz(QuestionRepo.quiz(bank, cat, count = 20), cat.label))
+                pick(QuestionRepo.quiz(bank, cat, count = 20), cat.label)
             }
         }
 
@@ -204,7 +216,7 @@ private fun HomeScreen(
             if (favCount > 0) "$favCount soru kayıtlı"
             else "Soru çözerken ⭐ ile ekle",
             Palet.SeritSari, enabled = favCount > 0) {
-            onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, favoriteIds, count = 50), "Favorilerim"))
+            pick(QuestionRepo.quizFromIds(bank, favoriteIds, count = 50), "Favorilerim")
         }
 
         // Yanlışlarım — son denemede yanlış yapılan sorular
@@ -212,7 +224,7 @@ private fun HomeScreen(
             if (wrongCount > 0) "$wrongCount soru tekrar bekliyor"
             else "Yanlış yaptığın sorular burada birikir",
             Palet.Yanlis, enabled = wrongCount > 0) {
-            onStart(Screen.Quiz(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım"))
+            pick(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım")
         }
 
         // Reklam (şimdilik test reklamı; gerçek birim yayından önce eklenir)
@@ -227,6 +239,31 @@ private fun sectionEmoji(key: String): String = when (key) {
     "arac_teknigi" -> "🔧"
     "trafik_adabi" -> "🤝"
     else -> "📗"
+}
+
+/** Test başlamadan önce mod seçimi: hazırlık (anında cevap) / gerçek (sonda sonuç). */
+@Composable
+private fun ModePickDialog(
+    title: String, onDismiss: () -> Unit, onPractice: () -> Unit, onExam: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title, fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("📖 Hazırlık Modu — her sorudan sonra doğru cevap ve açıklama gösterilir.",
+                    style = MaterialTheme.typography.bodyMedium)
+                Text("📝 Gerçek Sınav Modu — cevaplar gösterilmez, sonuç sınav bitince açıklanır.",
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+        },
+        confirmButton = {
+            Button(onClick = onPractice, shape = RoundedCornerShape(12.dp)) { Text("Hazırlık Modu") }
+        },
+        dismissButton = {
+            TextButton(onClick = onExam) { Text("Gerçek Sınav Modu", color = Palet.SeritSari) }
+        }
+    )
 }
 
 /** Ana ekranın vitrini: ufka uzanan yol ve sınavı başlatan düğme. */
@@ -401,7 +438,9 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
                     if (urgent) Palet.Yanlis else Palet.Metin)
                 Spacer(Modifier.width(8.dp))
             }
-            Pill("✓ $score", Palet.DogruZemin, Palet.Dogru)
+            // Hazırlıkta canlı puan; gerçek modda sadece işaretlenen sayısı (cevap sızdırılmaz).
+            if (quiz.practice) Pill("✓ $score", Palet.DogruZemin, Palet.Dogru)
+            else Pill("${answers.size}/${questions.size}", Palet.Kart, Palet.Metin)
         }
         Spacer(Modifier.height(12.dp))
         Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(Palet.KartUst)) {
@@ -419,6 +458,7 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
             QuestionContent(
                 q = q,
                 selected = answers[i],
+                reveal = quiz.practice,
                 isFavorite = favorites[q.id] == true,
                 onToggleFavorite = {
                     scope.launch { favorites[q.id] = Stats.toggleFavorite(context, q.id) }
@@ -482,6 +522,7 @@ private fun Pill(text: String, container: Color, content: Color) {
 private fun QuestionContent(
     q: Question,
     selected: Int?,
+    reveal: Boolean,
     isFavorite: Boolean,
     onToggleFavorite: () -> Unit,
     onSelect: (Int) -> Unit
@@ -505,12 +546,13 @@ private fun QuestionContent(
         Spacer(Modifier.height(4.dp))
 
         q.options.forEachIndexed { i, opt ->
-            OptionButton(i, opt, optionState(i, selected, q.correctIndex), enabled = selected == null) {
+            OptionButton(i, opt, optionState(i, selected, q.correctIndex, reveal), enabled = selected == null) {
                 onSelect(i)
             }
         }
 
-        AnimatedVisibility(selected != null && q.explanation.isNotBlank(),
+        // Açıklama yalnızca hazırlık modunda gösterilir.
+        AnimatedVisibility(reveal && selected != null && q.explanation.isNotBlank(),
             enter = fadeIn() + expandVertically()) {
             Surface(color = Palet.LevhaKoyu, shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.fillMaxWidth()) {
@@ -521,10 +563,11 @@ private fun QuestionContent(
     }
 }
 
-private enum class OptState { NEUTRAL, CORRECT, WRONG, MUTED }
+private enum class OptState { NEUTRAL, CORRECT, WRONG, MUTED, SELECTED }
 
-private fun optionState(i: Int, selected: Int?, correct: Int): OptState = when {
+private fun optionState(i: Int, selected: Int?, correct: Int, reveal: Boolean): OptState = when {
     selected == null -> OptState.NEUTRAL
+    !reveal -> if (i == selected) OptState.SELECTED else OptState.MUTED  // gerçek mod: doğru gizli
     i == correct -> OptState.CORRECT
     i == selected -> OptState.WRONG
     else -> OptState.MUTED
@@ -538,15 +581,18 @@ private fun OptionButton(index: Int, text: String, state: OptState, enabled: Boo
     val container by animateColorAsState(when (state) {
         OptState.CORRECT -> Palet.DogruZemin
         OptState.WRONG -> Palet.YanlisZemin
+        OptState.SELECTED -> Palet.KartUst
         else -> Palet.Kart
     }, label = "zemin")
     val edge by animateColorAsState(when (state) {
         OptState.CORRECT -> Palet.Dogru
         OptState.WRONG -> Palet.Yanlis
+        OptState.SELECTED -> Palet.Metin
         OptState.NEUTRAL -> Palet.KartUst
         OptState.MUTED -> Palet.Kart
     }, label = "kenar")
     val marked = state == OptState.CORRECT || state == OptState.WRONG
+    val filled = marked || state == OptState.SELECTED
     val badge = when (state) {
         OptState.CORRECT -> "✓"
         OptState.WRONG -> "✗"
@@ -557,10 +603,10 @@ private fun OptionButton(index: Int, text: String, state: OptState, enabled: Boo
         shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(36.dp).background(if (marked) edge else Palet.KartUst, CircleShape),
+            Box(Modifier.size(36.dp).background(if (filled) edge else Palet.KartUst, CircleShape),
                 contentAlignment = Alignment.Center) {
                 Text(badge, fontWeight = FontWeight.Black,
-                    color = if (marked) Palet.Asfalt else Palet.Metin)
+                    color = if (filled) Palet.Asfalt else Palet.Metin)
             }
             Spacer(Modifier.width(12.dp))
             Text(text.replace(optionPrefix, ""), style = MaterialTheme.typography.bodyLarge,
