@@ -1,0 +1,1306 @@
+{
+ "categories": {
+  "tehlike": "Tehlike Uyarı İşaretleri",
+  "tanzim": "Trafik Tanzim İşaretleri",
+  "bilgi": "Bilgi İşaretleri",
+  "diger": "Diğer İşaretler"
+ },
+ "signs": [
+  {
+   "name": "Acilan Kopru",
+   "code": "T-5",
+   "category": "tehlike",
+   "image": "b62c4d4165aa.jpg"
+  },
+  {
+   "name": "Ada Etrafinda Donunuz",
+   "code": "TT-37",
+   "category": "tanzim",
+   "image": "e2c8da88a6bb.jpg"
+  },
+  {
+   "name": "Agac Engeli",
+   "code": "PL-13",
+   "category": "diger",
+   "image": "bb3a18cca3c1.jpg"
+  },
+  {
+   "name": "Akaryakit Istasyonu",
+   "code": "B-26",
+   "category": "bilgi",
+   "image": "28577f7787e6.jpg"
+  },
+  {
+   "name": "Alt Gecit",
+   "code": "B-45A",
+   "category": "bilgi",
+   "image": "b5f369c77026.jpg"
+  },
+  {
+   "name": "Ana Yol &8211; Tali Yol Kavsagi",
+   "code": "T-22D",
+   "category": "tehlike",
+   "image": "9cfa33a89134.jpg"
+  },
+  {
+   "name": "Ana Yol Tali Yol Kavsagi",
+   "code": "T-22A",
+   "category": "tehlike",
+   "image": "fc2e341391fa.jpg"
+  },
+  {
+   "name": "Ana Yol Tali Yol Kavsagi",
+   "code": "T-22E",
+   "category": "tehlike",
+   "image": "127ebcd9040f.jpg"
+  },
+  {
+   "name": "Ana Yol Tali Yol Kavsagi Sag Giris",
+   "code": "T-22B",
+   "category": "tehlike",
+   "image": "8b9c9dd6619c.jpg"
+  },
+  {
+   "name": "Ana Yol Tali Yol Kavsagi Sol Giris",
+   "code": "T-22C",
+   "category": "tehlike",
+   "image": "2d28a24724ff.jpg"
+  },
+  {
+   "name": "Anayol",
+   "code": "B-38",
+   "category": "bilgi",
+   "image": "8855e541d008.jpg"
+  },
+  {
+   "name": "Anayol Sonu",
+   "code": "B-39",
+   "category": "bilgi",
+   "image": "bf14d60c7e62.jpg"
+  },
+  {
+   "name": "Arac Cekilir",
+   "code": "PL-14",
+   "category": "diger",
+   "image": "918446b4c1fa.jpg"
+  },
+  {
+   "name": "Askeri Arac Cikabilir",
+   "code": "PL-16",
+   "category": "diger",
+   "image": "b23fa07502a5.jpg"
+  },
+  {
+   "name": "At Arabasi Giremez",
+   "code": "TT-13",
+   "category": "tanzim",
+   "image": "594e834b1195.jpg"
+  },
+  {
+   "name": "Azami Hiz Sinirlamasi 10",
+   "code": "TT-29",
+   "category": "tanzim",
+   "image": "b78c62f87860.jpg"
+  },
+  {
+   "name": "Azami Hiz Sinirlamasi 20",
+   "code": "TT-29",
+   "category": "tanzim",
+   "image": "048be4e5da84.jpg"
+  },
+  {
+   "name": "Azami Hiz Sinirlamasi 30",
+   "code": "TT-29",
+   "category": "tanzim",
+   "image": "2b5177a8fdbe.jpg"
+  },
+  {
+   "name": "Azami Hiz Sinirlamasi 50 Km",
+   "code": "TT-29",
+   "category": "tanzim",
+   "image": "6ed14051bece.jpg"
+  },
+  {
+   "name": "Bisiklet Gecebilir",
+   "code": "T-13",
+   "category": "tehlike",
+   "image": "473fa716224d.jpg"
+  },
+  {
+   "name": "Bisiklet Giremez",
+   "code": "TT-8",
+   "category": "tanzim",
+   "image": "643007e3fec0.jpg"
+  },
+  {
+   "name": "Butun Yasaklamalar Ve Kisitlamalarin Sonu",
+   "code": "TT-32",
+   "category": "tanzim",
+   "image": "06a164aab591.jpg"
+  },
+  {
+   "name": "Cadirli Ve Karavanli Kamp Yeri",
+   "code": "B-35",
+   "category": "bilgi",
+   "image": "a11db57bc877.jpg"
+  },
+  {
+   "name": "Cayhane Veya Kafeterya",
+   "code": "B-29",
+   "category": "bilgi",
+   "image": "2bc57b2c7b30.jpg"
+  },
+  {
+   "name": "Cesme",
+   "code": "B-30",
+   "category": "bilgi",
+   "image": "3820f411e221.jpg"
+  },
+  {
+   "name": "Cografi Bilgi Levhasi Dag",
+   "code": "B-11C",
+   "category": "bilgi",
+   "image": "2761dd67d0dc.jpg"
+  },
+  {
+   "name": "Cografi Bilgi Levhasi Gol",
+   "code": "B-11D",
+   "category": "bilgi",
+   "image": "d71f35757013.jpg"
+  },
+  {
+   "name": "Cografi Bilgi Levhasi Kopru Nehir",
+   "code": "B-11B",
+   "category": "bilgi",
+   "image": "57a0dd8a5b6d.jpg"
+  },
+  {
+   "name": "Demir Yolu Gecidi Yaklasim Levhalari Sag",
+   "code": "T-30A",
+   "category": "tehlike",
+   "image": "9db94922a707.jpg"
+  },
+  {
+   "name": "Demir Yolu Gecidi Yaklasim Levhalari Sol 25 X 100 Cm",
+   "code": "T-29B",
+   "category": "tehlike",
+   "image": "5ae3d744c370.jpg"
+  },
+  {
+   "name": "Demir Yolu Gecidi Yaklasim Levhalari Sol",
+   "code": "T-28B",
+   "category": "tehlike",
+   "image": "d3264567a87f.jpg"
+  },
+  {
+   "name": "Demiryolu Gecidi Yaklasim Levhalari Sag",
+   "code": "T-28A",
+   "category": "tehlike",
+   "image": "cda334146292.jpg"
+  },
+  {
+   "name": "Demiryolu Gecidi Yaklasim Levhalari Sag",
+   "code": "T-29A",
+   "category": "tehlike",
+   "image": "7add744687c2.jpg"
+  },
+  {
+   "name": "Demiryolu Gecidi Yaklasim Levhalari Sol",
+   "code": "T-30B",
+   "category": "tehlike",
+   "image": "76d7a56b6836.jpg"
+  },
+  {
+   "name": "Deniz Ve Nehir Kiyisinda Biten Yol",
+   "code": "T-6",
+   "category": "tehlike",
+   "image": "eb69c386d81d.jpg"
+  },
+  {
+   "name": "Dikkat Kapan Var Levhasi T K1",
+   "code": "",
+   "category": "diger",
+   "image": "2bf71d322f72.jpg"
+  },
+  {
+   "name": "Dikkat",
+   "code": "T-20",
+   "category": "tehlike",
+   "image": "a3161db5800a.jpg"
+  },
+  {
+   "name": "Dingil Basina &8230; Tondan Fazla Yuk Dusen Tasit Giremez",
+   "code": "TT-23",
+   "category": "tanzim",
+   "image": "d2832641ca56.jpg"
+  },
+  {
+   "name": "Donel Kavsak",
+   "code": "T-24",
+   "category": "tehlike",
+   "image": "5c7f51fa1ecf.jpg"
+  },
+  {
+   "name": "Donus Adasi Ek",
+   "code": "T-35",
+   "category": "tehlike",
+   "image": "e7bf79549034.jpg"
+  },
+  {
+   "name": "Dur",
+   "code": "TT-2",
+   "category": "tanzim",
+   "image": "f10e2c845aa8.jpg"
+  },
+  {
+   "name": "Durak",
+   "code": "B-22",
+   "category": "bilgi",
+   "image": "efc265ba5297.jpg"
+  },
+  {
+   "name": "Duraklamak Ve Park Etmek Yasaktir",
+   "code": "P-2",
+   "category": "diger",
+   "image": "fbe4309ac733.jpg"
+  },
+  {
+   "name": "Dusuk Banket",
+   "code": "T-36",
+   "category": "tehlike",
+   "image": "bcad048c1082.jpg"
+  },
+  {
+   "name": "Ehli Hayvanlar Gecebilir",
+   "code": "T-14A",
+   "category": "tehlike",
+   "image": "d05198fa8522.jpg"
+  },
+  {
+   "name": "El Arabasi Giremez",
+   "code": "TT-14",
+   "category": "tanzim",
+   "image": "169209e3f5ff.jpg"
+  },
+  {
+   "name": "Engel Isareti",
+   "code": "T-32",
+   "category": "tehlike",
+   "image": "b9b5ec517b03.jpg"
+  },
+  {
+   "name": "Gecme Yasagi Sonu",
+   "code": "TT-34A",
+   "category": "tanzim",
+   "image": "bcb63190f74a.jpg"
+  },
+  {
+   "name": "Genclik Kampi",
+   "code": "B-36",
+   "category": "bilgi",
+   "image": "646c49274c00.jpg"
+  },
+  {
+   "name": "Genisligi &8230; Metreden Fazla Olan Tasit Giremez",
+   "code": "TT-20",
+   "category": "tanzim",
+   "image": "df1b9e3c4d16.jpg"
+  },
+  {
+   "name": "Gevsek Malzemeli Zemin",
+   "code": "T-9",
+   "category": "tehlike",
+   "image": "af78990dce5f.jpg"
+  },
+  {
+   "name": "Gevsek Sev",
+   "code": "T-10",
+   "category": "tehlike",
+   "image": "4ef23350a6df.jpg"
+  },
+  {
+   "name": "Girisi Olmayan Yol Kavsagi",
+   "code": "B-2A",
+   "category": "bilgi",
+   "image": "b4dd3e251033.jpg"
+  },
+  {
+   "name": "Girisi Olmayan Yol Kavsagi",
+   "code": "B-2D",
+   "category": "bilgi",
+   "image": "f3ea589a327f.jpg"
+  },
+  {
+   "name": "Girisi Olmayan Yol",
+   "code": "TT-4",
+   "category": "tanzim",
+   "image": "d44345218e99.jpg"
+  },
+  {
+   "name": "Gizli Buzlanma",
+   "code": "T-37",
+   "category": "tehlike",
+   "image": "e10fab21355b.jpg"
+  },
+  {
+   "name": "Gumruk Durmadan Gecmek Yasak",
+   "code": "TT-31",
+   "category": "tanzim",
+   "image": "879d4429bf88.jpg"
+  },
+  {
+   "name": "Hastane",
+   "code": "B-15",
+   "category": "bilgi",
+   "image": "5cd884cb0dac.jpg"
+  },
+  {
+   "name": "Havaalani Havalimani Alcak Ucus",
+   "code": "T-17",
+   "category": "tehlike",
+   "image": "b4cfce3cb3f1.jpg"
+  },
+  {
+   "name": "Her Iki Taraftan Daralan Kaplama",
+   "code": "T-4A",
+   "category": "tehlike",
+   "image": "82726f6f9aa0.jpg"
+  },
+  {
+   "name": "Her Iki Yandan Gidiniz",
+   "code": "TT-36C",
+   "category": "tanzim",
+   "image": "b46a0d4d04b9.jpg"
+  },
+  {
+   "name": "Hiz Siniri Levhasi 1473&215;2964 Mm 110 90 85",
+   "code": "B-56A",
+   "category": "bilgi",
+   "image": "0b1a82a19675.jpg"
+  },
+  {
+   "name": "Hiz Siniri Levhasi 1473&215;2964 Mm 70 60 60",
+   "code": "B-56A",
+   "category": "bilgi",
+   "image": "922263465cdd.jpg"
+  },
+  {
+   "name": "Hiz Siniri Levhasi 1473&215;2964 Mm 80 70 70",
+   "code": "B-56A",
+   "category": "bilgi",
+   "image": "3193924419ae.jpg"
+  },
+  {
+   "name": "Hiz Siniri Levhasi 1473&215;2964 Mm 90 80 80",
+   "code": "B-56A",
+   "category": "bilgi",
+   "image": "4df29a535887.jpg"
+  },
+  {
+   "name": "Hiz Sinirlamasi Sonu",
+   "code": "TT-33",
+   "category": "tanzim",
+   "image": "d41a379dad70.jpg"
+  },
+  {
+   "name": "Iki Yonlu Trafik",
+   "code": "PL-15",
+   "category": "diger",
+   "image": "36237d52fed7.jpg"
+  },
+  {
+   "name": "Iki Yonlu Trafik",
+   "code": "T-19",
+   "category": "tehlike",
+   "image": "c790ea37af89.jpg"
+  },
+  {
+   "name": "Il Siniri",
+   "code": "B-8B",
+   "category": "bilgi",
+   "image": "f21b640c7238.jpg"
+  },
+  {
+   "name": "Ileri Cikmaz Yol",
+   "code": "B-17",
+   "category": "bilgi",
+   "image": "ab0e88c884d5.jpg"
+  },
+  {
+   "name": "Ileri Mecburi Yon",
+   "code": "TT-35C",
+   "category": "tanzim",
+   "image": "e577a0f9fcbf.jpg"
+  },
+  {
+   "name": "Ileri Tek Yonlu Yol",
+   "code": "B-16B",
+   "category": "bilgi",
+   "image": "f25ff82f0362.jpg"
+  },
+  {
+   "name": "Ileri Ve Saga Mecburi Yon",
+   "code": "TT-35D",
+   "category": "tanzim",
+   "image": "c4d9c99fa74f.jpg"
+  },
+  {
+   "name": "Ileri Ve Sola Mecburi Yon",
+   "code": "TT-35E",
+   "category": "tanzim",
+   "image": "acd1d493a162.jpg"
+  },
+  {
+   "name": "Ileriden Saga Mecburi Yon",
+   "code": "TT-35G",
+   "category": "tanzim",
+   "image": "eab43114a352.jpg"
+  },
+  {
+   "name": "Ileriden Sola Mecburi Yon",
+   "code": "TT-35H",
+   "category": "tanzim",
+   "image": "f2b817263470.jpg"
+  },
+  {
+   "name": "Ilk Yardim",
+   "code": "B-23",
+   "category": "bilgi",
+   "image": "6394e0d729dd.jpg"
+  },
+  {
+   "name": "Isikli Isaret Cihazi",
+   "code": "T-16",
+   "category": "tehlike",
+   "image": "a76d0068d98d.jpg"
+  },
+  {
+   "name": "Istasyon",
+   "code": "B-58",
+   "category": "bilgi",
+   "image": "1bb53d153ebb.jpg"
+  },
+  {
+   "name": "Jandarma",
+   "code": "B-40",
+   "category": "bilgi",
+   "image": "30500476d8fc.jpg"
+  },
+  {
+   "name": "Jandarma",
+   "code": "TT-2",
+   "category": "tanzim",
+   "image": "ff69b7ff38fd.jpg"
+  },
+  {
+   "name": "Kamp Yeri",
+   "code": "B-33",
+   "category": "bilgi",
+   "image": "9a9f3e13ef2e.jpg"
+  },
+  {
+   "name": "Kamyon Giremez",
+   "code": "TT-10A",
+   "category": "tanzim",
+   "image": "863e3b32afb7.jpg"
+  },
+  {
+   "name": "Kamyonlar Icin Gecme Yasagi Sonu",
+   "code": "TT-34B",
+   "category": "tanzim",
+   "image": "f4dafc7155bc.jpg"
+  },
+  {
+   "name": "Kamyonlar Icin Ondeki Tasiti Gecmek Yasaktir",
+   "code": "TT-28",
+   "category": "tanzim",
+   "image": "cb329a569d35.jpg"
+  },
+  {
+   "name": "Kapali Park Yeri",
+   "code": "P-3F",
+   "category": "diger",
+   "image": "e39bdc3c387e.jpg"
+  },
+  {
+   "name": "Karavanli Kamp Yeri",
+   "code": "B-34",
+   "category": "bilgi",
+   "image": "59e4721bdbf0.jpg"
+  },
+  {
+   "name": "Karsidan Gelene Yol Ver",
+   "code": "TT-3",
+   "category": "tanzim",
+   "image": "8ada88d8231c.jpg"
+  },
+  {
+   "name": "Kasisli Yol",
+   "code": "T-7",
+   "category": "tehlike",
+   "image": "cedbd8ce1533.jpg"
+  },
+  {
+   "name": "Kavsak Ici Yon",
+   "code": "B-5A",
+   "category": "bilgi",
+   "image": "e0afd915443a.jpg"
+  },
+  {
+   "name": "Kavsak Ici Yon Levhasi Havaalani",
+   "code": "B-6",
+   "category": "bilgi",
+   "image": "9a8f29225d85.jpg"
+  },
+  {
+   "name": "Kavsak Ici Yon Levhasi Kamp Yeri",
+   "code": "B-7",
+   "category": "bilgi",
+   "image": "ab85e94b7a0b.jpg"
+  },
+  {
+   "name": "Kavsak Ici Yon Levhasi Metro",
+   "code": "B-5C",
+   "category": "bilgi",
+   "image": "667666d5a400.jpg"
+  },
+  {
+   "name": "Kavsak Ici Yon Levhasi Turistik Mahal",
+   "code": "B-5B",
+   "category": "bilgi",
+   "image": "3a0621d03005.jpg"
+  },
+  {
+   "name": "Kaygan Yol",
+   "code": "T-8",
+   "category": "tehlike",
+   "image": "82e85b97d1f9.jpg"
+  },
+  {
+   "name": "Kontrollu Demir Yolu Gecidi",
+   "code": "T-25",
+   "category": "tehlike",
+   "image": "31a4e0e6c27b.jpg"
+  },
+  {
+   "name": "Kontrolsuz Demir Yolu Gecidi",
+   "code": "T-26",
+   "category": "tehlike",
+   "image": "cc7df8c4f02e.jpg"
+  },
+  {
+   "name": "Kontrolsuz Demir Yolu Gecidi Tek Hat",
+   "code": "T-27A",
+   "category": "tehlike",
+   "image": "db702a228826.jpg"
+  },
+  {
+   "name": "Kontrolsuz Kavsak",
+   "code": "T-21",
+   "category": "tehlike",
+   "image": "31777e90273f.jpg"
+  },
+  {
+   "name": "Kopru Basi Levhasi Sag",
+   "code": "T-31A",
+   "category": "tehlike",
+   "image": "a05f345e4a02.jpg"
+  },
+  {
+   "name": "Kopru Basi Levhasi Sol",
+   "code": "T-31B",
+   "category": "tehlike",
+   "image": "b35996e30fab.jpg"
+  },
+  {
+   "name": "Koy Mesafe Bilgi",
+   "code": "B-56A",
+   "category": "bilgi",
+   "image": "78e3de9859b3.jpg"
+  },
+  {
+   "name": "Lokanta",
+   "code": "B-28",
+   "category": "bilgi",
+   "image": "8d64c2f73b78.jpg"
+  },
+  {
+   "name": "Mecburi Asgari Hiz",
+   "code": "TT-41A",
+   "category": "tanzim",
+   "image": "695f3f3a3dfa.jpg"
+  },
+  {
+   "name": "Mecburi Asgari Hiz Sonu",
+   "code": "TT-41B",
+   "category": "tanzim",
+   "image": "e8d83ff8d9f3.jpg"
+  },
+  {
+   "name": "Mecburi Atli Yolu",
+   "code": "TT-40A",
+   "category": "tanzim",
+   "image": "c899ca7cb367.jpg"
+  },
+  {
+   "name": "Mecburi Atli Yolu Sonu",
+   "code": "TT-40B",
+   "category": "tanzim",
+   "image": "8a42bbe30cf4.jpg"
+  },
+  {
+   "name": "Mecburi Bisiklet Yolu",
+   "code": "TT-38A",
+   "category": "tanzim",
+   "image": "adf259d0a6f0.jpg"
+  },
+  {
+   "name": "Mecburi Bisiklet Yolu Sonu",
+   "code": "TT-38B",
+   "category": "tanzim",
+   "image": "4632040d40d0.jpg"
+  },
+  {
+   "name": "Mecburi Yaya Yolu",
+   "code": "TT-39A",
+   "category": "tanzim",
+   "image": "33864f9cd5ff.jpg"
+  },
+  {
+   "name": "Mecburi Yaya Yolu Sonu",
+   "code": "TT-39B",
+   "category": "tanzim",
+   "image": "efb3dae13d40.jpg"
+  },
+  {
+   "name": "Mesken Mahal Levhasi Koy Belde Bucak Merkezi",
+   "code": "B-9A",
+   "category": "bilgi",
+   "image": "543191c33e3d.jpg"
+  },
+  {
+   "name": "Mesken Mahal Sonu Levhasi Il Merkezi",
+   "code": "B-9A",
+   "category": "bilgi",
+   "image": "a0316ff9c476.jpg"
+  },
+  {
+   "name": "Mesken Mahal Sonu Levhasi Ilce Merkezi",
+   "code": "B-9B",
+   "category": "bilgi",
+   "image": "a369070e473f.jpg"
+  },
+  {
+   "name": "Mesken Mahal Sonu Levhasi Koy Belde Bucak Merkezi",
+   "code": "B-9A",
+   "category": "bilgi",
+   "image": "23df4388f5b0.jpg"
+  },
+  {
+   "name": "Mopet Giremez",
+   "code": "TT-9",
+   "category": "tanzim",
+   "image": "2289ccbaaf0b.jpg"
+  },
+  {
+   "name": "Motorlu Tasit Giremez",
+   "code": "TT-18",
+   "category": "tanzim",
+   "image": "340fb6ceb292.jpg"
+  },
+  {
+   "name": "Motorlu Tasit Trafigine Kapali Yol",
+   "code": "TT-6",
+   "category": "tanzim",
+   "image": "1783e1a893e3.jpg"
+  },
+  {
+   "name": "Motorlu Tasit Yolu Baslangici",
+   "code": "B-20",
+   "category": "bilgi",
+   "image": "875c1b4f1a87.jpg"
+  },
+  {
+   "name": "Motorlu Tasit Yolu Sonu",
+   "code": "B-21",
+   "category": "bilgi",
+   "image": "2290d0d0a53c.jpg"
+  },
+  {
+   "name": "Motosiklet Giremez",
+   "code": "TT-7",
+   "category": "tanzim",
+   "image": "824cdbaf8cec.jpg"
+  },
+  {
+   "name": "Okul Bolgesi Azami Hiz Siniri",
+   "code": "TT-29B",
+   "category": "tanzim",
+   "image": "20344533d0ed.jpg"
+  },
+  {
+   "name": "Okul Gecidi",
+   "code": "B-14B",
+   "category": "bilgi",
+   "image": "1f907b033ace.jpg"
+  },
+  {
+   "name": "Okul Gecidi",
+   "code": "T-12",
+   "category": "tehlike",
+   "image": "012d0005d95b.jpg"
+  },
+  {
+   "name": "Onarim Yaklasim Levhasi Sag",
+   "code": "T-33D",
+   "category": "tehlike",
+   "image": "06c7a478cd00.jpg"
+  },
+  {
+   "name": "Onarim Yaklasim Levhasi Sol",
+   "code": "T-33E",
+   "category": "tehlike",
+   "image": "bd079b8e80a0.jpg"
+  },
+  {
+   "name": "Onarim Yaklasim",
+   "code": "T-33F",
+   "category": "tehlike",
+   "image": "b65379bc5c89.jpg"
+  },
+  {
+   "name": "Onceligi Olan Yol",
+   "code": "B-37",
+   "category": "bilgi",
+   "image": "a44ec35e133d.jpg"
+  },
+  {
+   "name": "Ondeki Tasit &8230; Metreden Daha Yakin Takip Edilemez",
+   "code": "TT-25",
+   "category": "tanzim",
+   "image": "0e255c3394d7.jpg"
+  },
+  {
+   "name": "Ondeki Tasiti Gecmek Yasaktir",
+   "code": "TT-27",
+   "category": "tanzim",
+   "image": "de2ea2c557e1.jpg"
+  },
+  {
+   "name": "Otel Veya Motel",
+   "code": "B-27",
+   "category": "bilgi",
+   "image": "0423bc6cae5a.jpg"
+  },
+  {
+   "name": "Otobus Giremez",
+   "code": "TT-10B",
+   "category": "tanzim",
+   "image": "d37ff6d18a3f.jpg"
+  },
+  {
+   "name": "Park Etmek Yasaktir",
+   "code": "P-1",
+   "category": "diger",
+   "image": "680e0df774be.jpg"
+  },
+  {
+   "name": "Park Yeri Levhasi Metrodan Yararlanacaklar Icin",
+   "code": "P-3G",
+   "category": "diger",
+   "image": "904628700d88.jpg"
+  },
+  {
+   "name": "Park Yeri",
+   "code": "P-3A",
+   "category": "diger",
+   "image": "c4e8cf6cc174.jpg"
+  },
+  {
+   "name": "Park Yeri",
+   "code": "P-3B",
+   "category": "diger",
+   "image": "f10fd89fe5f0.jpg"
+  },
+  {
+   "name": "Park Yeri",
+   "code": "P-3C",
+   "category": "diger",
+   "image": "2877997d5b37.jpg"
+  },
+  {
+   "name": "Park Yeri",
+   "code": "P-3D",
+   "category": "diger",
+   "image": "c71cc977bf47.jpg"
+  },
+  {
+   "name": "Park Yeri",
+   "code": "P-3E",
+   "category": "diger",
+   "image": "997455b0d183.jpg"
+  },
+  {
+   "name": "Park Yeri Levhasi Tramvaydan Yararlanacaklar Icin",
+   "code": "P-3H",
+   "category": "diger",
+   "image": "c6a2ea3d26af.jpg"
+  },
+  {
+   "name": "Parlayici Madde Tasiyan Tasit Giremez",
+   "code": "TT-16A",
+   "category": "tanzim",
+   "image": "2f0d0557d23c.jpg"
+  },
+  {
+   "name": "Piknik Yeri",
+   "code": "B-31",
+   "category": "bilgi",
+   "image": "fbb0e32ad676.jpg"
+  },
+  {
+   "name": "Polis",
+   "code": "B-41",
+   "category": "bilgi",
+   "image": "b813236cb46b.jpg"
+  },
+  {
+   "name": "Radyo",
+   "code": "B-43",
+   "category": "bilgi",
+   "image": "81492ca4642b.jpg"
+  },
+  {
+   "name": "Rampali Yaya Ust Geciti",
+   "code": "B-45C",
+   "category": "bilgi",
+   "image": "cf51d2f60840.jpg"
+  },
+  {
+   "name": "Refuj Basi Ek",
+   "code": "T-34A",
+   "category": "tehlike",
+   "image": "4ca16cc1b9b6.jpg"
+  },
+  {
+   "name": "Refuj Basi Ek",
+   "code": "T-34B",
+   "category": "tehlike",
+   "image": "6b0879f23b3c.jpg"
+  },
+  {
+   "name": "Saga Donulmez",
+   "code": "TT-26A",
+   "category": "tanzim",
+   "image": "ec5e944a29a2.jpg"
+  },
+  {
+   "name": "Saga Mecburi Yon",
+   "code": "TT-35A",
+   "category": "tanzim",
+   "image": "1cbb9f2f15b3.jpg"
+  },
+  {
+   "name": "Saga Tehlikeli Devamli Virajlar",
+   "code": "T-2A",
+   "category": "tehlike",
+   "image": "a1a0b75b2dd5.jpg"
+  },
+  {
+   "name": "Saga Tehlikeli Viraj",
+   "code": "T-1A",
+   "category": "tehlike",
+   "image": "47e7c1697964.jpg"
+  },
+  {
+   "name": "Saga Ve Sola Mecburi Yon",
+   "code": "TT-35F",
+   "category": "tanzim",
+   "image": "b3ddc5d1b258.jpg"
+  },
+  {
+   "name": "Sagdan Ana Yola Giris",
+   "code": "T-23A",
+   "category": "tehlike",
+   "image": "6a0c4ad43773.jpg"
+  },
+  {
+   "name": "Sagdan Daralan Kaplama",
+   "code": "T-4B",
+   "category": "tehlike",
+   "image": "9bf78a8f6c54.jpg"
+  },
+  {
+   "name": "Sagdan Gidiniz",
+   "code": "TT-36A",
+   "category": "tanzim",
+   "image": "37cdb0eb41f5.jpg"
+  },
+  {
+   "name": "Sanayi Bolgesi Osb",
+   "code": "B-60",
+   "category": "bilgi",
+   "image": "e5953770f6e2.jpg"
+  },
+  {
+   "name": "Serit Duzenleme Iki Yonlu Yol",
+   "code": "B-52",
+   "category": "bilgi",
+   "image": "8f1baaad683e.jpg"
+  },
+  {
+   "name": "Serit Duzenleme",
+   "code": "B-50A",
+   "category": "bilgi",
+   "image": "0207fff2c193.jpg"
+  },
+  {
+   "name": "Sesli Ikaz Cihazlarinin Kullanilmasi Yasaktir",
+   "code": "TT-30",
+   "category": "tanzim",
+   "image": "35a90d98e8b3.jpg"
+  },
+  {
+   "name": "Sola Donulmez",
+   "code": "TT-26B",
+   "category": "tanzim",
+   "image": "149a6ba95ab3.jpg"
+  },
+  {
+   "name": "Sola Mecburi Yon",
+   "code": "TT-35B",
+   "category": "tanzim",
+   "image": "245f4152cc7c.jpg"
+  },
+  {
+   "name": "Sola Tehlikeli Devamli Virajlar",
+   "code": "T-2B",
+   "category": "tehlike",
+   "image": "4e111ad99117.jpg"
+  },
+  {
+   "name": "Sola Tehlikeli Viraj",
+   "code": "T-1B",
+   "category": "tehlike",
+   "image": "bca012a5ac13.jpg"
+  },
+  {
+   "name": "Soldan Ana Yola Giris",
+   "code": "T-23B",
+   "category": "tehlike",
+   "image": "8d54eab38aa0.jpg"
+  },
+  {
+   "name": "Soldan Daralan Kaplama",
+   "code": "T-4C",
+   "category": "tehlike",
+   "image": "d163f339bab4.jpg"
+  },
+  {
+   "name": "Soldan Gidiniz",
+   "code": "TT-36B",
+   "category": "tanzim",
+   "image": "ba1d48fc1f0f.jpg"
+  },
+  {
+   "name": "Su Kirletici Madde Tasiyan Tasit Giremez",
+   "code": "TT-17",
+   "category": "tanzim",
+   "image": "489f467623d9.jpg"
+  },
+  {
+   "name": "Tamirhane",
+   "code": "B-24",
+   "category": "bilgi",
+   "image": "fb9761c14d15.jpg"
+  },
+  {
+   "name": "Tasit Giremez",
+   "code": "TT-19",
+   "category": "tanzim",
+   "image": "338b432a92ab.jpg"
+  },
+  {
+   "name": "Tasit Trafigine Kapali Yol",
+   "code": "TT-5",
+   "category": "tanzim",
+   "image": "133be3884dbb.jpg"
+  },
+  {
+   "name": "Tehlikeli Egim Cikis",
+   "code": "T-3B",
+   "category": "tehlike",
+   "image": "05c6f0422337.jpg"
+  },
+  {
+   "name": "Tehlikeli Egim Inis",
+   "code": "T-3A",
+   "category": "tehlike",
+   "image": "02bb3286e3a2.jpg"
+  },
+  {
+   "name": "Tehlikeli Madde Tasiyan Tasit Giremez",
+   "code": "TT-16B",
+   "category": "tanzim",
+   "image": "f865150fc793.jpg"
+  },
+  {
+   "name": "Tehlikeli Madde Tasiyan Tasitlarin Izleyecekleri Mecburi Yon",
+   "code": "TT-43A",
+   "category": "tanzim",
+   "image": "04cc684a29b6.jpg"
+  },
+  {
+   "name": "Tehlikeli Madde Tasiyan Tasitlarin Izleyecekleri Mecburi Yon",
+   "code": "TT-43B",
+   "category": "tanzim",
+   "image": "b2e6e927a20f.jpg"
+  },
+  {
+   "name": "Tehlikeli Madde Tasiyan Tasitlarin Izleyecekleri Mecburi Yon",
+   "code": "TT-43C",
+   "category": "tanzim",
+   "image": "b949014aa3ac.jpg"
+  },
+  {
+   "name": "Tehlikeli Viraj",
+   "code": "T-33B",
+   "category": "tehlike",
+   "image": "d3135b9dcfb6.jpg"
+  },
+  {
+   "name": "Tehlikeli Viraj",
+   "code": "T-33C",
+   "category": "tehlike",
+   "image": "ad7488201035.jpg"
+  },
+  {
+   "name": "Tehlikeli Viraj Yon",
+   "code": "T-33A",
+   "category": "tehlike",
+   "image": "68afea730241.jpg"
+  },
+  {
+   "name": "Tek Yonlu Yol",
+   "code": "B-16",
+   "category": "bilgi",
+   "image": "f47f57c957cb.jpg"
+  },
+  {
+   "name": "Telefon",
+   "code": "B-25",
+   "category": "bilgi",
+   "image": "5e55bc672480.jpg"
+  },
+  {
+   "name": "Trafik Elektronik Denetleme",
+   "code": "B-61A",
+   "category": "bilgi",
+   "image": "d7a259ead1e6.jpg"
+  },
+  {
+   "name": "Trafik Elektronik Denetleme",
+   "code": "B-61B",
+   "category": "bilgi",
+   "image": "b99a535b591f.jpg"
+  },
+  {
+   "name": "Trafik Elektronik Denetleme",
+   "code": "B-61C",
+   "category": "bilgi",
+   "image": "714a1ac2e45e.jpg"
+  },
+  {
+   "name": "Trafik Sikisikligi",
+   "code": "T-38",
+   "category": "tehlike",
+   "image": "844c5ca8d95a.jpg"
+  },
+  {
+   "name": "Traktor Giremez",
+   "code": "TT-15",
+   "category": "tanzim",
+   "image": "bf5c6c23fc0f.jpg"
+  },
+  {
+   "name": "Tramvay Duragi",
+   "code": "B-59",
+   "category": "bilgi",
+   "image": "c143d9769f11.jpg"
+  },
+  {
+   "name": "Tramvay Hatti Ile Olusan Kavsak",
+   "code": "T-39",
+   "category": "tehlike",
+   "image": "da678154e27b.jpg"
+  },
+  {
+   "name": "Treyler Giremez",
+   "code": "TT-11",
+   "category": "tanzim",
+   "image": "021a5a473f46.jpg"
+  },
+  {
+   "name": "Tunel",
+   "code": "B-49",
+   "category": "bilgi",
+   "image": "7fe2c34944b3.jpg"
+  },
+  {
+   "name": "Turizm Danisma",
+   "code": "B-44",
+   "category": "bilgi",
+   "image": "0b7c4b447a80.jpg"
+  },
+  {
+   "name": "U Donusu Yapilmaz",
+   "code": "TT-26C",
+   "category": "tanzim",
+   "image": "df94738e632a.jpg"
+  },
+  {
+   "name": "Ust Gecit",
+   "code": "B-45B",
+   "category": "bilgi",
+   "image": "d9a4edfd6c48.jpg"
+  },
+  {
+   "name": "Uzunlugu &8230; Metreden Fazla Olan Tasit Giremez",
+   "code": "TT-22",
+   "category": "tanzim",
+   "image": "b25a58d135d4.jpg"
+  },
+  {
+   "name": "Vahsi Hayvanlar Gecebilir",
+   "code": "T-14B",
+   "category": "tehlike",
+   "image": "0ead801b6ff3.jpg"
+  },
+  {
+   "name": "Yandan Ruzgar",
+   "code": "T-18",
+   "category": "tehlike",
+   "image": "b392d97ac0f5.jpg"
+  },
+  {
+   "name": "Yangin Tehlikesi",
+   "code": "B-42",
+   "category": "bilgi",
+   "image": "22a52a338f0c.jpg"
+  },
+  {
+   "name": "Yavas",
+   "code": "TT-2",
+   "category": "tanzim",
+   "image": "639c0ae5f5c7.jpg"
+  },
+  {
+   "name": "Yaya Gecidi",
+   "code": "B-14A",
+   "category": "bilgi",
+   "image": "9e172c63d0c1.jpg"
+  },
+  {
+   "name": "Yaya Gecidi Yaklasim",
+   "code": "T-11",
+   "category": "tehlike",
+   "image": "5c3d04d635fb.jpg"
+  },
+  {
+   "name": "Yaya Giremez",
+   "code": "TT-12",
+   "category": "tanzim",
+   "image": "45ad3b5e827d.jpg"
+  },
+  {
+   "name": "Yaya Oncelikli Yol",
+   "code": "B-56",
+   "category": "bilgi",
+   "image": "8a9f64f99da3.jpg"
+  },
+  {
+   "name": "Yayalar Ve Bisikletliler Icin Ayri Ayri Kullanilabilen Yol",
+   "code": "TT-45A",
+   "category": "tanzim",
+   "image": "811d7f6bbe16.jpg"
+  },
+  {
+   "name": "Yayalar Ve Bisikletliler Icin Ayri Ayri Kullanilabilen Yolun Sonu",
+   "code": "TT-45B",
+   "category": "tanzim",
+   "image": "946c8b4e3cce.jpg"
+  },
+  {
+   "name": "Yayalar Ve Bisikletliler Tarafindan Kullanilabilen Yol",
+   "code": "TT-44A",
+   "category": "tanzim",
+   "image": "ae057eea0165.jpg"
+  },
+  {
+   "name": "Yayalar Ve Bisikletliler Tarafindan Kullanilabilen Yolun Sonu",
+   "code": "TT-44B",
+   "category": "tanzim",
+   "image": "7401690571ad.jpg"
+  },
+  {
+   "name": "Yol Ver",
+   "code": "TT-1",
+   "category": "tanzim",
+   "image": "b0da1e9aa402.jpg"
+  },
+  {
+   "name": "Yolda Calisma",
+   "code": "T-15",
+   "category": "tehlike",
+   "image": "d0b338b38a5f.jpg"
+  },
+  {
+   "name": "Yuklu Agirligi &8230; Tondan Fazla Olan Tasit Giremez",
+   "code": "TT-24",
+   "category": "tanzim",
+   "image": "0395a6bb0d9f.jpg"
+  },
+  {
+   "name": "Yuksek Gerilim Hatti",
+   "code": "PL-17",
+   "category": "diger",
+   "image": "b66150f309b1.jpg"
+  },
+  {
+   "name": "Yuksekligi &8230; Metreden Fazla Olan Tasit Giremez",
+   "code": "TT-21",
+   "category": "tanzim",
+   "image": "ac19070e1a5b.jpg"
+  },
+  {
+   "name": "Yuruyus Baslangici",
+   "code": "B-32",
+   "category": "bilgi",
+   "image": "dab87d5ca9d5.jpg"
+  },
+  {
+   "name": "Yuzme Yeri",
+   "code": "B-46",
+   "category": "bilgi",
+   "image": "9ba6f0b43694.jpg"
+  },
+  {
+   "name": "Yuzulmez",
+   "code": "B-46",
+   "category": "bilgi",
+   "image": "25a950bae9d2.jpg"
+  },
+  {
+   "name": "Zincir Takma Mecburiyeti Sonu",
+   "code": "TT-42B",
+   "category": "tanzim",
+   "image": "3065f3414273.jpg"
+  },
+  {
+   "name": "Zincir Takmak Mecburidir",
+   "code": "TT-42A",
+   "category": "tanzim",
+   "image": "f8348e223799.jpg"
+  }
+ ]
+}

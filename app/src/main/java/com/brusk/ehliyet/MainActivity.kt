@@ -61,6 +61,7 @@ import com.brusk.ehliyet.ui.Palet
 import com.brusk.ehliyet.ads.Ads
 import com.brusk.ehliyet.ads.AdBanner
 import com.brusk.ehliyet.report.Reports
+import com.brusk.ehliyet.guide.GuideScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -84,6 +85,7 @@ class MainActivity : ComponentActivity() {
 private sealed interface Screen {
     data object Home : Screen
     data object ExamList : Screen   // çıkmış sınavların tarih tarih listesi
+    data object Guide : Screen      // rehber: işaretler, hız, polis, paylaş, hakkında
     data class Quiz(
         val questions: List<Question>,
         val title: String,
@@ -129,6 +131,7 @@ private fun Root() {
         is Screen.ExamList -> ExamListScreen(r.bank, solvedIds,
             onBack = { screen = Screen.Home },
             onStart = { quiz -> screen = quiz })
+        is Screen.Guide -> GuideScreen(onBack = { screen = Screen.Home })
         // key(s): yeni bir teste (ör. 'yanlışlarını çöz') geçince QuizScreen sıfırdan başlar
         is Screen.Quiz -> key(s) {
             QuizScreen(s, onStart = { quiz -> reload++; screen = quiz }) {
@@ -225,6 +228,12 @@ private fun HomeScreen(
                 enabled = true) {
                 onStart(Screen.ExamList)
             }
+        }
+
+        // REHBER — işaretler, hız kuralları, polis işaretleri, sonuç, paylaş, hakkında
+        StudyCard("📖", "Rehber", "Trafik işaretleri • hız • polis • daha fazlası",
+            Color(0xFF3ED6B5), enabled = true) {
+            onStart(Screen.Guide)
         }
 
         // KATEGORİLER + kişisel listeler
