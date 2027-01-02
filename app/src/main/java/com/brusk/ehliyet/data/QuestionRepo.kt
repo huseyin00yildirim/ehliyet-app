@@ -23,6 +23,14 @@ object QuestionRepo {
     private const val CACHE_FILE = "questions_cache.json"
     private const val TIMEOUT_MS = 6000
 
+    // Soru görsellerinin barındığı yer (GitHub raw). Coil indirip önbelleğe alır.
+    private const val IMAGE_BASE =
+        "https://raw.githubusercontent.com/huseyin00yildirim/ehliyet-app/master/content/images/"
+
+    /** Soru görselinin tam URL'i (yoksa null). */
+    fun imageUrl(q: Question): String? =
+        if (q.image.isBlank()) null else IMAGE_BASE + q.image
+
     private val json = Json { ignoreUnknownKeys = true }
 
     enum class Source { REMOTE, CACHE, SEED }

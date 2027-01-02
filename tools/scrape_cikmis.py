@@ -17,6 +17,14 @@ def clean(s):
 def norm(s):
     return re.sub(r"[^a-z0-9ğüşiöç]", "", clean(s).lower())
 
+def img_src(html_fragment):
+    """Gerçek resim URL'i (src). data:/placeholder'ları yok sayar; yoksa ''."""
+    for m in re.findall(r'<img[^>]+>', html_fragment):
+        s = re.search(r'\bsrc=["\']([^"\']+\.(?:png|jpe?g|gif|webp))["\']', m, re.I)
+        if s and not s.group(1).startswith("data:"):
+            return html.unescape(s.group(1))
+    return ""
+
 TR_MONTH = dict(ocak="Ocak", subat="Şubat", mart="Mart", nisan="Nisan", mayis="Mayıs",
                 haziran="Haziran", temmuz="Temmuz", agustos="Ağustos", eylul="Eylül",
                 ekim="Ekim", kasim="Kasım", aralik="Aralık")
@@ -65,15 +73,16 @@ def parse_page(h):
         mb = re.search(r"question-content'>(.*?)</div>", block, re.S)
         if not mb:
             continue
-        # GÖRSELLİ soruları atla (metin-only cevaplanamaz)
         opt_html = re.findall(r"class='cevabim'[^>]*>(.*?)</label>", block, re.S)
-        if "<img" in mb.group(1).lower() or any("<img" in o.lower() for o in opt_html):
-            items.append(None)   # hizalamayı koru ama atla
+        # Şıkları resimli sorular (doğru şekli seç) henüz desteklenmiyor → atla
+        if any("<img" in o.lower() for o in opt_html):
+            items.append(None)
             continue
+        image = img_src(mb.group(1))          # soru görseli (varsa)
         stem = clean(mb.group(1))
         opts = [clean(x) for x in opt_html]
-        if stem and len(opts) >= 2:
-            items.append((stem, opts))
+        if (stem or image) and len(opts) >= 2:
+            items.append((stem, opts, image))
         else:
             items.append(None)
     return quiz, qids, aids, items
@@ -101,17 +110,19 @@ def parse_mtq(h):
             p, re.S)
         if len(choices) < 2:
             continue
-        if "<img" in stem_html.lower() or any("<img" in c[1].lower() for c in choices):
+        # şıkları resimli sorular henüz desteklenmiyor → atla
+        if any("<img" in c[1].lower() for c in choices):
             continue
         ci = next((i for i, c in enumerate(choices) if c[0] == "mtq_correct_marker"), -1)
         if ci < 0:
             continue
+        image = img_src(stem_html)           # soru görseli (varsa)
         stem = clean(stem_html)
         opts = [clean(c[1]) for c in choices]
         me = re.search(r"class='mtq_explanation-text'>(.*?)</div>", p, re.S)
         expl = clean(me.group(1)) if me else ""
-        if stem and all(opts):
-            rows.append((stem, opts, ci, expl))
+        if (stem or image) and all(opts):
+            rows.append((stem, opts, ci, expl, image))
     return rows
 
 def scrape(url):
@@ -119,10 +130,10 @@ def scrape(url):
     if "mtq_question_text" in h:                 # yeni format (statik)
         date = date_label(url)
         out = []
-        for stem, opts, ci, expl in parse_mtq(h):
+        for stem, opts, ci, expl, image in parse_mtq(h):
             out.append({"section": section_of(stem), "stem": stem, "options": opts,
                         "correctIndex": ci, "category": "cikmis", "examDate": date,
-                        "explanation": expl})
+                        "explanation": expl, "image": image})
         return out
     quiz, qids, aids, items = parse_page(h)
     if not items or not quiz:
@@ -134,14 +145,15 @@ def scrape(url):
     date = date_label(url)
     rows = []
     for item, ct in zip(items, corrects):
-        if item is None:          # görselli/geçersiz — atlandı
+        if item is None:          # şık-resimli/geçersiz — atlandı
             continue
-        stem, opts = item
+        stem, opts, image = item
         ci = next((i for i, o in enumerate(opts) if norm(o) == norm(ct)), -1)
         if ci < 0:
             continue
         rows.append({"section": section_of(stem), "stem": stem, "options": opts,
-                     "correctIndex": ci, "category": "cikmis", "examDate": date})
+                     "correctIndex": ci, "category": "cikmis", "examDate": date,
+                     "explanation": "", "image": image})
     return rows
 
 if __name__ == "__main__":

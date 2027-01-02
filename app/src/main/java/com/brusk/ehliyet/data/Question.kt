@@ -16,7 +16,8 @@ data class Question(
     val correctIndex: Int,
     val explanation: String = "",
     val category: String = "cikmis",  // "ai" (yapay zeka) | "cikmis" (çıkmış)
-    val examDate: String = ""  // çıkmış sorunun gerçek sınav tarihi, ör. "8 Ocak 2027"
+    val examDate: String = "",  // çıkmış sorunun gerçek sınav tarihi, ör. "8 Ocak 2027"
+    val image: String = ""      // soru görseli dosya adı (content/images/); boşsa metin soru
 ) {
     val correctLetter: Char get() = ('A' + correctIndex)
 }

@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -708,7 +710,20 @@ private fun QuestionContent(
             Spacer(Modifier.width(4.dp))
             FavoriteButton(isFavorite, onToggleFavorite)
         }
-        Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        if (q.stem.isNotBlank()) {
+            Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        }
+        // Soru görseli (trafik işareti / şekil) — varsa. Coil indirip önbelleğe alır.
+        QuestionRepo.imageUrl(q)?.let { url ->
+            Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()) {
+                AsyncImage(
+                    model = url, contentDescription = "Soru görseli",
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).padding(10.dp),
+                    contentScale = ContentScale.Fit
+                )
+            }
+        }
         Spacer(Modifier.height(4.dp))
 
         q.options.forEachIndexed { i, opt ->
