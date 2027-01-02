@@ -125,7 +125,7 @@ private fun Root() {
 
     when (val s = screen) {
         is Screen.Home -> HomeScreen(r, wrongIds, favoriteIds, solvedIds) { next -> screen = next }
-        is Screen.ExamList -> ExamListScreen(r.bank,
+        is Screen.ExamList -> ExamListScreen(r.bank, solvedIds,
             onBack = { screen = Screen.Home },
             onStart = { quiz -> screen = quiz })
         is Screen.Quiz -> QuizScreen(s) {
@@ -264,6 +264,7 @@ private fun HomeScreen(
 @Composable
 private fun ExamListScreen(
     bank: QuestionBank,
+    solvedIds: Set<String>,
     onBack: () -> Unit,
     onStart: (Screen.Quiz) -> Unit
 ) {
@@ -294,8 +295,15 @@ private fun ExamListScreen(
         ) {
             items(bank.exams) { ex ->
                 val qs = QuestionRepo.examByDate(bank, ex)
-                StudyCard("📋", "${ex.date} Çıkmış Soruları", "${qs.size} soru",
-                    Color(0xFFFFA63D), enabled = qs.isNotEmpty()) {
+                val solved = qs.count { it.id in solvedIds }
+                val done = solved >= qs.size && qs.isNotEmpty()
+                val sub = when {
+                    done -> "✓ Tamamlandı • ${qs.size} soru"
+                    solved > 0 -> "${qs.size} soru • $solved çözüldü"
+                    else -> "${qs.size} soru • çözülmedi"
+                }
+                StudyCard("📋", "${ex.date} Çıkmış Soruları", sub,
+                    if (done) Palet.Dogru else Color(0xFFFFA63D), enabled = qs.isNotEmpty()) {
                     modePick = qs to ex.date
                 }
             }
@@ -727,7 +735,8 @@ private fun QuestionContent(
         Spacer(Modifier.height(4.dp))
 
         q.options.forEachIndexed { i, opt ->
-            OptionButton(i, opt, optionState(i, selected, q.correctIndex, reveal), enabled = selected == null) {
+            OptionButton(i, opt, QuestionRepo.optionImageUrl(q, i),
+                optionState(i, selected, q.correctIndex, reveal), enabled = selected == null) {
                 onSelect(i)
             }
         }
@@ -758,7 +767,9 @@ private fun optionState(i: Int, selected: Int?, correct: Int, reveal: Boolean): 
 private val optionPrefix = Regex("""^[A-Ea-e]\)\s*""")
 
 @Composable
-private fun OptionButton(index: Int, text: String, state: OptState, enabled: Boolean, onClick: () -> Unit) {
+private fun OptionButton(
+    index: Int, text: String, imageUrl: String?, state: OptState, enabled: Boolean, onClick: () -> Unit
+) {
     val container by animateColorAsState(when (state) {
         OptState.CORRECT -> Palet.DogruZemin
         OptState.WRONG -> Palet.YanlisZemin
@@ -790,8 +801,16 @@ private fun OptionButton(index: Int, text: String, state: OptState, enabled: Boo
                     color = if (filled) Palet.Asfalt else Palet.Metin)
             }
             Spacer(Modifier.width(12.dp))
-            Text(text.replace(optionPrefix, ""), style = MaterialTheme.typography.bodyLarge,
-                color = if (state == OptState.MUTED) Palet.MetinSoluk else Palet.Metin)
+            if (imageUrl != null) {                     // resimli şık (doğru levhayı seç)
+                Surface(color = Color.White, shape = RoundedCornerShape(10.dp)) {
+                    AsyncImage(model = imageUrl, contentDescription = "Şık görseli",
+                        modifier = Modifier.heightIn(max = 90.dp).padding(6.dp),
+                        contentScale = ContentScale.Fit)
+                }
+            } else {
+                Text(text.replace(optionPrefix, ""), style = MaterialTheme.typography.bodyLarge,
+                    color = if (state == OptState.MUTED) Palet.MetinSoluk else Palet.Metin)
+            }
         }
     }
 }

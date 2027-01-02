@@ -25,6 +25,10 @@ def img_src(html_fragment):
             return html.unescape(s.group(1))
     return ""
 
+def opt_sig(text, img):
+    """Şık imzası: metin varsa normalize metin, yoksa resim dosya adı (eşleme için)."""
+    return norm(text) if (text or "").strip() else ("img:" + img.split("/")[-1].lower() if img else "")
+
 TR_MONTH = dict(ocak="Ocak", subat="Şubat", mart="Mart", nisan="Nisan", mayis="Mayıs",
                 haziran="Haziran", temmuz="Temmuz", agustos="Ağustos", eylul="Eylül",
                 ekim="Ekim", kasim="Kasım", aralik="Aralık")
@@ -74,28 +78,31 @@ def parse_page(h):
         if not mb:
             continue
         opt_html = re.findall(r"class='cevabim'[^>]*>(.*?)</label>", block, re.S)
-        # Şıkları resimli sorular (doğru şekli seç) henüz desteklenmiyor → atla
-        if any("<img" in o.lower() for o in opt_html):
-            items.append(None)
-            continue
         image = img_src(mb.group(1))          # soru görseli (varsa)
         stem = clean(mb.group(1))
-        opts = [clean(x) for x in opt_html]
-        if (stem or image) and len(opts) >= 2:
-            items.append((stem, opts, image))
+        opt_texts, opt_imgs = [], []
+        for o in opt_html:                    # her şık: metin veya resim
+            im = img_src(o)
+            opt_imgs.append(im)
+            opt_texts.append("" if im else clean(o))
+        if (stem or image) and len(opt_html) >= 2:
+            items.append((stem, opt_texts, opt_imgs, image))
         else:
             items.append(None)
     return quiz, qids, aids, items
 
 def fetch_correct(quiz, qids, aids):
-    """POST → doğru şık metinleri, SORU SIRASINDA (sayfayla birebir)."""
+    """POST → doğru şık İMZALARI (metin veya resim), SORU SIRASINDA (sayfayla birebir)."""
     data = [("action", "watu_submit"), ("do", "show_exam_result"), ("quiz_id", quiz or "")]
     data += [("question_id[]", q) for q in qids]
     data += [("answer_ids[]", a) for a in aids]
     req = urllib.request.Request(AJAX, data=urllib.parse.urlencode(data).encode(),
         headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest"})
     res = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-    return [clean(x) for x in re.findall(r"class='answer correct-answer'>(.*?)</li>", res, re.S)]
+    sigs = []
+    for li in re.findall(r"class='answer correct-answer'>(.*?)</li>", res, re.S):
+        sigs.append(opt_sig(clean(li), img_src(li)))
+    return sigs
 
 def parse_mtq(h):
     """Yeni 'mtq' plugin'i: soru+şık+doğru(correct_marker)+açıklama STATİK. [(stem,opts,ci,expl)]."""
@@ -110,19 +117,20 @@ def parse_mtq(h):
             p, re.S)
         if len(choices) < 2:
             continue
-        # şıkları resimli sorular henüz desteklenmiyor → atla
-        if any("<img" in c[1].lower() for c in choices):
-            continue
         ci = next((i for i, c in enumerate(choices) if c[0] == "mtq_correct_marker"), -1)
         if ci < 0:
             continue
         image = img_src(stem_html)           # soru görseli (varsa)
         stem = clean(stem_html)
-        opts = [clean(c[1]) for c in choices]
+        opt_texts, opt_imgs = [], []
+        for _, inner in choices:             # her şık: metin veya resim
+            im = img_src(inner)
+            opt_imgs.append(im)
+            opt_texts.append("" if im else clean(inner))
         me = re.search(r"class='mtq_explanation-text'>(.*?)</div>", p, re.S)
         expl = clean(me.group(1)) if me else ""
-        if (stem or image) and all(opts):
-            rows.append((stem, opts, ci, expl, image))
+        if (stem or image) and all(opt_texts[i] or opt_imgs[i] for i in range(len(choices))):
+            rows.append((stem, opt_texts, opt_imgs, ci, expl, image))
     return rows
 
 def scrape(url):
@@ -130,10 +138,10 @@ def scrape(url):
     if "mtq_question_text" in h:                 # yeni format (statik)
         date = date_label(url)
         out = []
-        for stem, opts, ci, expl, image in parse_mtq(h):
+        for stem, opts, opt_imgs, ci, expl, image in parse_mtq(h):
             out.append({"section": section_of(stem), "stem": stem, "options": opts,
-                        "correctIndex": ci, "category": "cikmis", "examDate": date,
-                        "explanation": expl, "image": image})
+                        "optionImages": opt_imgs, "correctIndex": ci, "category": "cikmis",
+                        "examDate": date, "explanation": expl, "image": image})
         return out
     quiz, qids, aids, items = parse_page(h)
     if not items or not quiz:
@@ -144,14 +152,16 @@ def scrape(url):
         return []
     date = date_label(url)
     rows = []
-    for item, ct in zip(items, corrects):
-        if item is None:          # şık-resimli/geçersiz — atlandı
+    for item, csig in zip(items, corrects):
+        if item is None:
             continue
-        stem, opts, image = item
-        ci = next((i for i, o in enumerate(opts) if norm(o) == norm(ct)), -1)
+        stem, opt_texts, opt_imgs, image = item
+        ci = next((i for i in range(len(opt_texts))
+                   if opt_sig(opt_texts[i], opt_imgs[i]) == csig), -1)
         if ci < 0:
             continue
-        rows.append({"section": section_of(stem), "stem": stem, "options": opts,
+        rows.append({"section": section_of(stem), "stem": stem, "options": opt_texts,
+                     "optionImages": opt_imgs,
                      "correctIndex": ci, "category": "cikmis", "examDate": date,
                      "explanation": "", "image": image})
     return rows

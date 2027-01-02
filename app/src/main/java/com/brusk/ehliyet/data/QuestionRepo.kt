@@ -31,6 +31,12 @@ object QuestionRepo {
     fun imageUrl(q: Question): String? =
         if (q.image.isBlank()) null else IMAGE_BASE + q.image
 
+    /** Bir şıkkın görsel URL'i (o şık resimliyse; değilse null). */
+    fun optionImageUrl(q: Question, index: Int): String? {
+        val name = q.optionImages.getOrNull(index)
+        return if (name.isNullOrBlank()) null else IMAGE_BASE + name
+    }
+
     private val json = Json { ignoreUnknownKeys = true }
 
     enum class Source { REMOTE, CACHE, SEED }
