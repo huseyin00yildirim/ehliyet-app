@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "updated_at": "2027-01-02",
  "questions": [
   {
@@ -27280,7 +27280,7 @@
     "Y – Y"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Aracın hızı arttıkça fren mesafesi artar, azalmaz; yolun ıslak, buzlu veya karlı olması da fren mesafesini uzatır. Bu nedenle ilk cümle yanlıştır, ikinci cümle doğrudur.",
    "examDate": "4 Ağustos 2018",
    "image": ""
   },
@@ -27296,7 +27296,7 @@
     "Toplanıp işlenerek tekrar kullanılabilir hâle getirilmesi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Atıkların işlenerek tekrar kullanılması, bir zarar değil tam tersine çevreyi koruyan bir fayda sağlar. Bu seçenek, diğerlerinin aksine olumsuz bir etki yaratmaz.",
    "examDate": "4 Ağustos 2018",
    "image": ""
   },
@@ -27312,7 +27312,7 @@
     "Kara yolu güvenliğini ilgilendiren konulardaki projeleri incelemek ve onaylamak"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Otopark izni belediyelerin sorumluluğundadır, Karayolları Genel Müdürlüğü'nün görevi değildir. Karayolları, devlet yollarının planlanması, yapımı ve bakımıyla ilgilenir.",
    "examDate": "21 Nisan 2018",
    "image": ""
   },
@@ -27328,7 +27328,7 @@
     "Her hızda, fren için ne kadar duruş mesafesi olduğunu hesaplamayı öğrenmek"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Viraja girmeden önce hız artırmak, aracın kontrolünü kaybetme riskini yükseltir ve güvenli bir şekilde virajı geçmeyi engeller. Bu durum, kaza riskini artırır.",
    "examDate": "21 Nisan 2018",
    "image": ""
   },
@@ -27344,7 +27344,7 @@
     "Mümkün olduğunca toplu taşıma araçlarının kullanılması"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "İniş eğimli yolda motoru durdurmak çevre kirliliğini önleyici bir tedbir değildir; üstelik direksiyon ve fren desteği devre dışı kalacağı için tehlikelidir. Diğer seçenekler kirliliği azaltan davranışlardır.",
    "examDate": "21 Nisan 2018",
    "image": ""
   },
@@ -27360,7 +27360,7 @@
     "Sürekli şerit değiştirerek araç kullanma"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Heyecan ve zevk arayan sürücüler, kontrolü kaybetme ve farklı deneyimler yaşama isteğiyle sürekli şerit değiştirebilirler. Bu davranış, onlara heyecan verici bir sürüş deneyimi sunar.",
    "examDate": "10 Şubat 2018",
    "image": ""
   },
@@ -27398,7 +27398,7 @@
     "Aracın yük durumu"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Yolun genişliği, aracın fren yapmasıyla durması arasındaki mesafeyi doğrudan etkilemez; diğer seçenekler (hız, iklim, yük) fren mesafesini etkiler.",
    "examDate": "10 Şubat 2018",
    "image": ""
   },
@@ -27414,7 +27414,7 @@
     "Zorunluluk dışında korna çalmaktan uzak durulması"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Korna kullanımı gereksiz ses kirliliğine yol açarak çevreyi olumsuz etkiler, bu nedenle sınırlı kullanmak çevreyi korumaya katkıdır.",
    "examDate": "10 Şubat 2018",
    "image": ""
   },
@@ -27430,7 +27430,7 @@
     "Yakıt tüketimini azaltmak"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Koltuk ve ayna ayarları, sürücünün direksiyonu rahat kontrol etmesini ve görüş açısını iyileştirerek güvenliği artırır. Doğru pozisyonda oturmak, sürüş konforunu da yükseltir.",
    "examDate": "10 Şubat 2018",
    "image": ""
   },
@@ -27462,7 +27462,7 @@
     "Karşı yönden gelen araç sürücülerinin ve kara yolunu kullanan diğer kişilerin gözlerini kamaştıracak bütün hâllerde,uzağı gösteren ışıkların yakılmasI"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Geçme durumunda diğer sürücüyü uyarmak ve geçiş güvenliğini sağlamak için kısa süreliğine farları kullanmak kurallara uygundur. Bu, diğer sürücünün geçişi fark etmesini ve gerekli önlemi almasını sağlar.",
    "examDate": "23 Aralık 2017",
    "image": ""
   },
@@ -27478,7 +27478,7 @@
     "Cam sileceklerinin"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Yağ filtresi, motorun yağlama sisteminde bulunur ve yağın temizlenmesiyle ilgilidir; lastik, silecek ve polen filtresi ise doğrudan motorun çalışmasını etkilemez.",
    "examDate": "23 Aralık 2017",
    "image": ""
   },
@@ -27494,7 +27494,7 @@
     "Sürücü kursunda eğitilenlerin sınavını yapmak"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Araç tescili, bir aracın yasal olarak kime ait olduğunu belirleyen işlemdir ve bu işlem Emniyet Genel Müdürlüğü'nün sorumluluğundadır. Bu, aracın kimin tarafından kullanıldığını ve trafikle ilgili sorumluluklarını belirlemede önemli bir rol oynar.",
    "examDate": "7 Ekim 2017",
    "image": ""
   },
@@ -27510,7 +27510,7 @@
     "Araçlarda kullanılan, yenilen ve içilen maddelerin dışarı atılması"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kapalı ortamda yapılan araç bakımları, zararlı gazların ve atıkların havaya karışmasını engeller, böylece çevrenin kirlenmesi önlenir.",
    "examDate": "7 Ekim 2017",
    "image": ""
   },
@@ -27564,7 +27564,7 @@
     "Saygıyı öncelikle başkalarından beklemek"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Trafikte güvenli ve düzenli bir akış için sürücülerin birbirine saygılı davranması ve yol paylaşımında bulunması gerekir. Bu davranış, hem sürücülerin hem de diğer yol kullanıcılarının güvenliğini sağlar.",
    "examDate": "29 Temmuz 2017",
    "image": ""
   },
@@ -27580,7 +27580,7 @@
     "Gürültü kirliliğine"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu davranışlar, çevrede aşırı ve rahatsız edici seslere yol açarak gürültü kirliliğini artırır. Gürültü kirliliği, ses kaynaklarının kontrolsüz kullanımından doğan bir çevre sorunudur.",
    "examDate": "29 Temmuz 2017",
    "image": ""
   },
@@ -27596,7 +27596,7 @@
     "Koltuk ayarları"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Lastiklerin durumu, aracın güvenli bir şekilde yol tutuşunu doğrudan etkiler ve kaza riskini azaltır. Bu nedenle, yola çıkmadan önce lastiklerin kontrol edilmesi önemlidir.",
    "examDate": "29 Temmuz 2017",
    "image": ""
   },
@@ -27612,7 +27612,7 @@
     "Dar yolda, gelen araçlarla inatlaşmak"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Sürücüler, trafikte diğer bireylerin güvenliğini ve haklarını gözetmekle yükümlüdür. Saygılı davranış, trafik akışını düzenler ve kazaları önler.",
    "examDate": "20 Mayıs 2017",
    "image": ""
   },
@@ -27660,7 +27660,7 @@
     "I, II ve III."
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Ani hızlanmalar motorun daha fazla enerji harcamasına, eski lastikler ise yuvarlanma direncini artırarak yakıt tüketimini yükseltir.",
    "examDate": "20 Mayıs 2017",
    "image": ""
   },
@@ -27698,7 +27698,7 @@
     "Su kirliliğini"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Egzoz emisyon ölçümü, araçlardan çıkan zararlı gazların miktarını kontrol ederek havayı temizlemeyi amaçlar. Bu ölçüm, atmosfere salınan kirleticilerin azaltılmasına yöneliktir.",
    "examDate": "11 Şubat 2017",
    "image": ""
   },
@@ -27714,7 +27714,7 @@
     "Yer işaretlemeleri"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Trafik görevlisi, diğer tüm düzenlemeleri denetleyerek ve gerektiğinde yönlendirerek trafiği doğrudan kontrol eder. Bu nedenle, trafik görevlisinin talimatları diğer işaretlere göre önceliklidir.",
    "examDate": "17 Aralık 2016",
    "image": ""
   },
@@ -27730,7 +27730,7 @@
     "Elinde cep telefonu varken araç kullanmak"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Emniyet kemeri takmak, kaza anında yaralanmayı azaltarak güvenliği artırır; bu nedenle riskli bir davranış değildir. Diğer seçenekler ise dikkat dağıtma veya kontrol kaybına yol açarak tehlike oluşturur.",
    "examDate": "8 Ekim 2016",
    "image": ""
   },
@@ -27762,7 +27762,7 @@
     "Gürültü"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Gürültü, yüksek ses seviyesiyle insan sağlığını olumsuz etkileyen ve çevreyi rahatsız eden bir kirlilik türüdür. Diğer seçenekler (ses, duyuru, konuşma) gürültüye göre daha az olumsuz etkiye sahiptir.",
    "examDate": "27 Ağustos 2016",
    "image": ""
   },
@@ -27778,7 +27778,7 @@
     "Herhangi bir amperde sigorta ile değiştirilir."
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Sigortanın amacı, devreyi korumaktır; aynı amperde yenisiyle değiştirilirse, devrenin güvenliği sağlanır ve aşırı yüklenmeden korunmaya devam eder. Farklı bir amperde sigorta kullanmak, ya devreyi koruyamaz ya da cihazı çalıştıramaz.",
    "examDate": "27 Ağustos 2016",
    "image": ""
   },
@@ -27794,7 +27794,7 @@
     "Motorda yağlamanın olmaması"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Motor rölantide daha yüksek devirde çalıştığında, gereksiz yere daha fazla yakıt tüketir. Bu da yakıt tüketiminin artmasına neden olur.",
    "examDate": "27 Ağustos 2016",
    "image": ""
   },
@@ -27848,7 +27848,7 @@
     "Her ikisi de yanlış"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kazazedeler travma sonrası psikolojik sorunlar yaşayabilir. Olumsuz psikoloji, aile ve toplum için olumlu bir durum olamaz.",
    "examDate": "14 Mayıs 2016",
    "image": ""
   },
@@ -27864,7 +27864,7 @@
     "I, II ve III"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Taşıt cinsine uygun belge kullanmak, resmi görevliler istediğinde ibraz etmek ve sürüş esnasında yanında bulundurmak, ehliyetin geçerliliği ve yasal gereklilikler açısından zorunludur. Bu üç durum da sürücülerin uyması gereken temel yükümlülüklerdir.",
    "examDate": "13 Şubat 2016",
    "image": ""
   },
@@ -27912,7 +27912,7 @@
     "Tavsiye edilmeyen tip ve ebatlarda araç lastiği kullanılması"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Ani hızlanmalar ve yüksek hız, motora daha fazla yük bindirir ve daha fazla yakıt tüketimine yol açar. Bu nedenle, sakin ve dengeli sürüş yakıt tasarrufu sağlar.",
    "examDate": "13 Şubat 2016",
    "image": ""
   },
@@ -27928,7 +27928,7 @@
     "60"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Bacakları 30 cm yükseltmek, omurilik yaralanması riskini azaltarak vücudun dengelenmesini sağlar ve daha güvenli bir taşıma imkanı sunar. Bu yükseklik, stabilite ve güvenliği sağlamak için ideal bir ölçüdür.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -27944,7 +27944,7 @@
     "Burkulma"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Çıkık, kemiklerin normal pozisyonundan yerinden ayrılarak eklemin bozulmasına denir. Bu durum, eklem yüzeylerinin ayrılmasına neden olur.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -27960,7 +27960,7 @@
     "Ayak bileklerinden sürükleme yöntemi"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Rentek manevrası, yaralının ayaklarının sıkışmasını önleyerek, boynu sabitlenmiş halde güvenli bir şekilde araçtan çıkarılmasını sağlar. Bu teknik, özellikle hasarlı araçlarda sıkça kullanılır.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -27976,7 +27976,7 @@
     "Trafik yoğunluğu fazla olan güzergâhların tercih edilmesi"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Yol koşullarına uygun hızda gitmek, aracın kontrolünü sağlamayı ve olası tehlikelere karşı tepki vermeyi kolaylaştırır. Bu da güvenli sürüşün temel bir parçasıdır.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -27992,7 +27992,7 @@
     "Sürücü adaylarının teorik ve uygulamalı sınavlarını yapmak ve başarılı olanlara sertifika verilmesini sağlamak"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu görevi, sürücü sertifikasyonu konusunda yetkili olan bağlı olduğu kurum yürütür, Karayolları Genel Müdürlüğü'nün sorumluluğunda değildir. Karayolları, esas olarak yol yapımı ve bakımıyla ilgilenir.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -28008,7 +28008,7 @@
     "Sakıncalı bir durum olmadığında manevraya başlaması"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Sürücü, diğer sürücüleri ikaz etmek veya yavaşlatmak zorunda değildir; bu, onların dikkatli olmaları ve duruma göre tepki vermeleri gereken bir durumdur. Sürücü, güvenli bir şekilde çıkış yapmakla sorumludur.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -28024,7 +28024,7 @@
     "Kendileri açısından konulan kurallara uyup uymadıklarının denetlenebilmesi için sürücü belgelerine monoküler ibaresi yazılır."
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Monoküler (tek gözü gören) kişilerin derinlik ve mesafe algısı sınırlı olduğundan ticari araç kullanmaları uygun değildir. Bu nedenle \"bu kişiler ticari araç kullanabilir\" ifadesi yanlıştır.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -28040,7 +28040,7 @@
     "Sigara külü ve izmaritlerini veya başka şeyleri yola atıp dökmek"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Aşırı hızdan kaçınmak, sürücülerin dikkatli ve güvenli sürüş davranışını gösterir; bu nedenle tedbirsiz veya saygısız sürüşe örnek değildir.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -28056,7 +28056,7 @@
     "Önemli değildir."
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Sigortanın amacı, devreyi aşırı akımdan korumaktır; daha büyük bir sigorta takmak devreyi zarar verebilir, daha küçük bir sigorta ise gereksiz yere atabilir. Bu nedenle, aynı amper değerindeki sigorta kullanılmalıdır.",
    "examDate": "12 Aralık 2015",
    "image": ""
   },
@@ -28072,7 +28072,7 @@
     "Kullandıkları her araçta geçiş üstünlüğünü kendilerine ait sanmak"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu davranış, sürücünün başkalarının haklarını görmezden gelerek, kendi çıkarını her şeyin üstünde tuttuğunu ve bu durumun ruhsal bir dengesizliğe işaret ettiğini gösterir. Geçiş üstünlüğü gibi kuralları hiçe saymak, kontrolsüz ve bencil bir davranış biçimidir.",
    "examDate": "10 Ekim 2015",
    "image": ""
   },
@@ -28088,7 +28088,7 @@
     "Temiz hava için aracın camları kısa süreliğine açılmışsa"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Alkol, merkezi sinir sistemini baskılayarak beyin fonksiyonlarını yavaşlatır ve reflekslerin zayıflamasına neden olur. Bu durum, tepki süresini uzatarak sürüş güvenliğini olumsuz etkiler.",
    "examDate": "10 Ekim 2015",
    "image": ""
   },
@@ -28120,7 +28120,7 @@
     "Römorkun elektrik sisteminin prize takılması"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Römorkun elektrik sistemi aracın elektrik sistemine bağlanarak, uyarı sinyallerinin (farlar, sinyaller) birlikte çalışmasını sağlar ve güvenliği artırır. Bu bağlantı, römorkun görünürlüğünü sağlayarak diğer sürücülerin römorku fark etmesine yardımcı olur.",
    "examDate": "10 Ekim 2015",
    "image": ""
   },
@@ -28136,7 +28136,7 @@
     "65"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Önündeki araçla güvenli mesafeyi korumak için duruş mesafesi, hızın karesiyle doğru orantılıdır ve 45 metre, 90 km/saat hız için uygun bir değerdir. Bu mesafe, tepki süresi ve fren mesafesi gibi faktörleri hesaba katar.",
    "examDate": "29 Ağustos 2015",
    "image": ""
   },
@@ -28152,7 +28152,7 @@
     "Aracın muayene tarihi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Aracın muayene tarihi, hız ayarını etkilemez; hız, görüş, yol, hava ve trafik gibi değişkenlere göre ayarlanır. Muayene, aracın güvenli olduğunun kontrol edildiği bir işlemdir.",
    "examDate": "29 Ağustos 2015",
    "image": ""
   },
@@ -28168,7 +28168,7 @@
     "Her ikisi de doğrudur."
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "I. Sis ışıklarının amacı görüşü iyileştirmek olduğundan, görüşün iyi olduğu zamanlarda kullanılması gereksiz ve tehlikelidir. II. Uzun farlar, karşı yönden gelen sürücüleri rahatsız edebilir ve kaza riskini artırır, bu yüzden dikkatli kullanılmalıdır.",
    "examDate": "29 Ağustos 2015",
    "image": ""
   },
@@ -28184,7 +28184,7 @@
     "Trafik suçuna verilen para cezalarını"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Yolları bilmek, trafik sıkışıklığını azaltır ve daha kısa, verimli güzergahlarda seyahat etmeyi sağlar. Bu da yakıt tasarrufu ve emisyonların azalması anlamına gelir.",
    "examDate": "29 Ağustos 2015",
    "image": ""
   },
@@ -28200,7 +28200,7 @@
     "Solunum durması"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Konuşma ve nefes alamama, morarma gibi belirtiler soluk yolunun tamamen tıkanmış olduğunu gösterir. Bu durum, havanın akciğerlere giremediği ve oksijenin vücuda yayılamadığı anlamına gelir.",
    "examDate": "27 Haziran 2015",
    "image": ""
   },
@@ -28238,7 +28238,7 @@
     "Trafik ihlallerinin suç teşkil etmediği algısı"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Güvenli sürücü, potansiyel tehlikeleri fark edip onlara karşı önlem alarak riskleri azaltır. Bu davranış, kazaları önlemek ve güvenli sürüş sağlamak için kritik öneme sahiptir.",
    "examDate": "27 Haziran 2015",
    "image": ""
   },
@@ -28270,7 +28270,7 @@
     "Emniyet kemeri"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Emniyet kemeri, kaza anında vücudun ön panelle çarpışmasını önleyerek kafa ve göğüs yaralanmalarını azaltır. Zorunlu takılması, sürücü ve yolcuların güvenliğini sağlamak içindir.",
    "examDate": "27 Haziran 2015",
    "image": ""
   },
