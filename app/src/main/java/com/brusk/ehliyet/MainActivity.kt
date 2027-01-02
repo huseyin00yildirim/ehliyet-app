@@ -1,4 +1,5 @@
 package com.brusk.ehliyet
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -68,8 +69,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Ads.init(this)   // AdMob SDK (şimdilik test reklamları)
-        // Uygulama hep koyu temalı; durum çubuğu simgeleri açık renk kalsın.
-        val bar = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        // Kayıtlı tema tercihini yükle (koyu varsayılan)
+        Palet.dark = getSharedPreferences("ehliyet", MODE_PRIVATE).getBoolean("dark", true)
+        val t = android.graphics.Color.TRANSPARENT
+        val bar = if (Palet.dark) SystemBarStyle.dark(t) else SystemBarStyle.light(t, t)
         enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
         setContent {
             EhliyetTheme {
@@ -175,7 +178,11 @@ private fun HomeScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Ehliyet Sınav", fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Black)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Ehliyet Sınav", fontSize = 32.sp, lineHeight = 38.sp,
+                fontWeight = FontWeight.Black, modifier = Modifier.weight(1f))
+            ThemeToggle()
+        }
         val (dot, srcText) = when (r.source) {
             QuestionRepo.Source.REMOTE -> Palet.Dogru to "Sorular güncel"
             QuestionRepo.Source.CACHE -> Palet.SeritSari to "Çevrimdışı, son indirilen sorular"
@@ -342,6 +349,25 @@ private fun ExamListScreen(
                     modePick = qs to ex.date
                 }
             }
+        }
+    }
+}
+
+/** Sağ üstte koyu/açık tema düğmesi; tercih kaydedilir. */
+@Composable
+private fun ThemeToggle() {
+    val ctx = LocalContext.current
+    Surface(
+        onClick = {
+            Palet.dark = !Palet.dark
+            ctx.getSharedPreferences("ehliyet", Context.MODE_PRIVATE).edit()
+                .putBoolean("dark", Palet.dark).apply()
+        },
+        color = Palet.Kart, shape = CircleShape,
+        modifier = Modifier.size(48.dp).semantics { contentDescription = "Tema değiştir" }
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(if (Palet.dark) "🌙" else "☀️", fontSize = 22.sp)
         }
     }
 }
