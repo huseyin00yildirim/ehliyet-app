@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "updated_at": "2027-01-02",
  "questions": [
   {
@@ -28286,7 +28286,7 @@
     "Araca gereğinden fazla yük yüklenmesi"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Bakımlı araçlar, daha az egzoz gazı salar ve yakıt verimliliğiyle kirliliği azaltır. Zamanında bakım, çevreye verilen zararı en aza indirecek en etkili yöntemdir.",
    "examDate": "27 Haziran 2015",
    "image": ""
   },
@@ -28302,7 +28302,7 @@
     "Motor soğutma suyu"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Motor soğutma suyu, motorun içindeki sıcaklığı düşürerek parçaların ve yağın aşırı ısınmasını engeller. Bu sistem, motorun normal çalışma sıcaklığında kalmasını sağlar.",
    "examDate": "27 Haziran 2015",
    "image": ""
   },
@@ -28318,7 +28318,7 @@
     "Ayak bileklerinden sürükleme yöntemi"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Rentek manevrası, yaralının omuriliğine zarar vermeden, vücudun yan tarafına çevrilerek çıkarılmasını sağlayan özel bir tekniktir. Bu teknik, yaralının boyun ve omurilik bölgesini sabit tutarak güvenli tahliyeyi hedefler.",
    "examDate": "22 Mart 2015",
    "image": ""
   },
@@ -28334,7 +28334,7 @@
     "Kaba ve saldırgan davranılması"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Bencillikten uzak durmak, diğer sürücülerin ve yayaların haklarına saygı göstermeyi gerektirir; bu da trafik akışını düzenler ve kazaları önler. Paylaşımcı bir yaklaşım, güvenli ve düzenli bir trafik ortamı sağlar.",
    "examDate": "22 Mart 2015",
    "image": ""
   },
@@ -28350,7 +28350,7 @@
     "Merkezi sinir sistemi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Alkol, beyin gibi merkezi sinir sistemi organlarını doğrudan etkileyerek düşünme ve tepki verme süreçlerini yavaşlatır. Bu durum, karar verme ve frenleme gibi işlevlerin bozulmasına yol açar.",
    "examDate": "22 Mart 2015",
    "image": ""
   },
@@ -28366,7 +28366,7 @@
     "Güney"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Haritalar genellikle batıdan doğuya doğru sıralanır, bu nedenle sol kenar batıyı gösterir. Bu, coğrafi bilgilerin düzenli sunulmasını sağlar.",
    "examDate": "22 Mart 2015",
    "image": ""
   },
@@ -28382,7 +28382,7 @@
     "Park yerleri ve benzeri tesisleri yapmak"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Emniyet Genel Müdürlüğü, sürücülerin ehliyet gibi belgelerini düzenleme ve dağıtma sorumluluğuna sahiptir. Bu, güvenli sürüş ve trafik düzenini sağlamak için yapılan temel bir görevdir.",
    "examDate": "10 Ocak 2015",
    "image": ""
   },
@@ -28430,7 +28430,7 @@
     "Açılabilir tavan"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Emniyet kemeri, kaza anında ani hızlanma ve yavaşlamalarda vücudun araç içindeki güvenliğini sağlayarak yaralanma riskini azaltır. Bu sayede ölüm ve yaralanma olasılığı en aza iner.",
    "examDate": "10 Ocak 2015",
    "image": ""
   },
@@ -28446,7 +28446,7 @@
     "Çevre eğitimine ağırlık verilmesi"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Özel araç kullanımı, daha fazla egzoz dumanı ve dolayısıyla hava kirliliği demektir; bu nedenle önleme çalışmalarına dahil olmaz. Diğer seçenekler kirliliği azaltmaya yönelik adımlardır.",
    "examDate": "10 Ocak 2015",
    "image": ""
   },
@@ -28478,7 +28478,7 @@
     "Olumsuz kişilik özellikleri kazandırmak"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Trafik psikolojisi, sürücü davranışlarını ve trafik ortamını inceleyerek kazaları ve olumsuz etkileri en aza indirmeyi amaçlar. Bu nedenle, zararı azaltmak trafik psikolojisinin temel hedeflerindendir.",
    "examDate": "13 Aralık 2014",
    "image": ""
   },
@@ -28494,7 +28494,7 @@
     "Burkulma"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kemik bütünlüğünün bozulması, kemiğin parçalanması veya çatlaması anlamına gelir ve bu durum kırık olarak tanımlanır. Bu nedenle çarpma veya düşme sonucu oluşan hasar kırık olarak adlandırılır.",
    "examDate": "13 Aralık 2014",
    "image": ""
   },
@@ -28510,7 +28510,7 @@
     "Aniden acıkma"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kan şekeri düştüğünde vücut enerji eksikliği yaşadığı için zindelik hissi yerine yorgunluk, titreme ve acıkma gibi belirtiler ortaya çıkar. Zindelik, kan şekerinin yükselmesiyle ilişkili bir durumdur.",
    "examDate": "13 Aralık 2014",
    "image": ""
   },
@@ -28542,7 +28542,7 @@
     "I, II ve III"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Reflektör ve flasörlü uyarı lambası, traktörün gece veya kötü hava koşullarında görünürlüğünü artırarak güvenliği sağlar. İlk yardım çantası zorunlu değildir.",
    "examDate": "13 Aralık 2014",
    "image": ""
   },
@@ -28574,7 +28574,7 @@
     "Aracın arka tarafının kalkık olmasına"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Motor yağı seviyesi, düz zeminde doğru ölçülebilir çünkü bu durumda yağ çubuğu gerçek yağ seviyesini gösterir. Eğimli bir zeminde ölçüm hatalı sonuç verebilir.",
    "examDate": "13 Aralık 2014",
    "image": ""
   },
@@ -28590,7 +28590,7 @@
     "Hoşgörü"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Bencillik, kendi çıkarlarını düşünerek başkalarının haklarını ve güvenliğini göz ardı etme anlamına gelir ve bu durum trafik düzenini bozar. Bu davranış, diğer sürücülerin hareketlerini tahmin etmeyi zorlaştırır ve kazalara yol açabilir.",
    "examDate": "18 Ekim 2014",
    "image": ""
   },
@@ -28660,7 +28660,7 @@
     "Kazazedenin bilincini kaybetmesi"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kalp durduğunda kan dolaşımı kesilir, bu nedenle nabız alınamaz. Nabız olmaması, kalp fonksiyonunun durduğunu kesin olarak gösterir.",
    "examDate": "6 Eylül 2014",
    "image": ""
   },
@@ -28676,7 +28676,7 @@
     "Yorgun ve dalgın olmak"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Trafik levhalarını önemsemek sürücünün güvenliğini artırır, bu nedenle sürücülük yeteneğini olumsuz etkilemez. Diğer seçenekler ise dikkat ve tepki süresini azaltarak hatalara yol açabilir.",
    "examDate": "6 Eylül 2014",
    "image": ""
   },
@@ -28692,7 +28692,7 @@
     "I, II ve III"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Uyuşturucu etkisi ve karar verme bozukluğu alkolün beyin üzerindeki doğrudan etkilerinden kaynaklanır. Duyarlılık ise alkolün etkisiyle azalır, artmaz.",
    "examDate": "6 Eylül 2014",
    "image": ""
   },
@@ -28708,7 +28708,7 @@
     "Güney"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Haritalarda genellikle batıdan doğuya doğru ilerleme yönü çizildiği için sağ kenar doğuyu gösterir. Bu, coğrafi konumları doğru bir şekilde ifade etmeyi sağlar.",
    "examDate": "6 Eylül 2014",
    "image": ""
   },
@@ -28724,7 +28724,7 @@
     "Hoş görülü"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Hoşgörülü kişiler, başkalarının hatalarını anlayışla karşılayarak ani tepkilerden kaçınır ve daha sakin bir şekilde yolculuk yapar. Bu da trafik ortamında riskli davranışları azaltır.",
    "examDate": "9 Ağustos 2014",
    "image": ""
   },
@@ -28740,7 +28740,7 @@
     "90"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Aksine işaret yoksa yerleşim yeri dışındaki bölünmüş yollarda otomobiller için azami hız saatte 110 km/sa'tir.",
    "examDate": "9 Ağustos 2014",
    "image": ""
   },
@@ -28756,7 +28756,7 @@
     "Sesli ilan"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Gürültü, rahatsız edici ve olumsuz etkilere yol açan yüksek seslerdir. Bu tanım, sorudaki \"huzuru ve sağlığı bozan\" ifadesiyle örtüşmektedir.",
    "examDate": "9 Ağustos 2014",
    "image": ""
   },
@@ -28772,7 +28772,7 @@
     "I, II ve III"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kalp atışlarıyla birlikte kanın fışkırması, atardamar kanamalarına özgü bir durumdur çünkü atardamarlar yüksek basınçlıdır. Diğer belirtiler genellikle toplardamar kanamalarına aittir.",
    "examDate": "12 Temmuz 2014",
    "image": ""
   },
@@ -28788,7 +28788,7 @@
     "Aracında ucuz ve kalitesiz yakıt kullanması"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Bakımlı araç, daha az egzoz gazı salarak ve yakıt tüketimini azaltarak çevreyi daha az kirletir. Bu da hava kirliliğini ve kaynak israfını önler.",
    "examDate": "12 Temmuz 2014",
    "image": ""
   },
@@ -28804,7 +28804,7 @@
     "Solunum sistemi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Oksijenin alınıp karbondioksitin verilmesi, solunum sisteminin temel işidir. Bu gaz alışverişi akciğerler ve kan arasında gerçekleşir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28820,7 +28820,7 @@
     "Kan şekeri"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Nabız, atardamar duvarındaki basıncın hissedilebilir ritmik atışlarıdır ve kalp atışlarını doğrudan gösterir. Bu basınç, parmakla kontrol edildiğinde nabız olarak algılanır.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28836,7 +28836,7 @@
     "Kaza yapmış araçların cins ve modelinin tespit edilmesi"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Olay yerini değerlendirmenin amacı, gerekli güvenlik önlemlerini alarak aynı yerde ikinci (tekrar) bir kazanın olma riskini ortadan kaldırmaktır.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28852,7 +28852,7 @@
     "Solunum yolunun tıkanması"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Birinci derece yanıklar, solunum sistemini doğrudan etkilemez ve solunumun durmasına yol açmaz; diğer seçenekler ise solunum fonksiyonunu olumsuz etkileyebilir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28868,7 +28868,7 @@
     "Rentek manevrası"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kalp masajı, dolaşım ve solunumun durduğu durumlarda kan akışını sağlayarak bu sistemleri yeniden başlatır. Bu nedenle, sistemleri canlandırmak için uygulanan temel yöntemdir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28884,7 +28884,7 @@
     "30-40 dakika"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kan akışının yeniden sağlanması ve doku hasarını önlemek için turnike 15-20 dakikada bir gevşetilmelidir. Bu gevşeme, kanayan bölgedeki dolaşımın kısa süreliğine açılmasına yardımcı olur.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28900,7 +28900,7 @@
     "Yaralı bölgeyi kalp seviyesinden aşağıda tutmak"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kan kaybı şoka neden olabilir, bu nedenle kanamayı kontrol altına almak ve şoku önlemek hayati önem taşır. Şok, vücudun hayati fonksiyonlarını olumsuz etkileyebilir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28916,7 +28916,7 @@
     "Bedensel aktivitede artma"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Omurilik zedelenmesi, vücudun hareket ve duyularla ilgili kontrol merkezlerinin işlevini bozarak felce neden olabilir. Yanlış taşıma ve hareketler bu zedelenmeyi şiddetlendirebilir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28932,7 +28932,7 @@
     "Kırık kemik uçlarının dokulara zarar vermesini engellemek"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Kırık kemik uçları keskin olduğu için, sabitlenmeleri bu uçların çevredeki yumuşak dokulara zarar vermesini önler. Bu sayede iyileşme süreci daha rahat ilerler.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28948,7 +28948,7 @@
     "Burkulma"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Çıkıkta kemik, eklem yerinden tamamen ayrılarak normal konumunu kaybeder ve kendiliğinden yerine gelmez. Bu durum, eklem yüzeylerinin kalıcı ayrılması anlamına gelir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28964,7 +28964,7 @@
     "Hareketsiz eklem bölgelerinde"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Burkulmalar, esnek ve hareketli eklemlerde bağların aşırı gerilmesinden kaynaklanır. Bu bölgelerdeki hareketlilik, bağların daha kolay zarar görmesine neden olur.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28980,7 +28980,7 @@
     "Halsizlik"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Koma, refleks ve uyarılara tepkinin azaldığı ya da kaybolduğu uzun süreli bilinç kaybıdır. Sara, bayılma ve halsizlik ise farklı ve daha kısa süreli durumlardır.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -28996,7 +28996,7 @@
     "Merkezi sinir sistemi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Alkol, düşünme, tepki verme gibi beyin fonksiyonlarını etkilediği için merkezi sinir sistemini etkiler. Merkezi sinir sistemi, beyni ve omuriliği kapsar.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -29028,7 +29028,7 @@
     "Güney"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Haritalar genellikle kuzeyi yukarıya doğru olacak şekilde hazırlanır; bu, yönlendirme ve koordinat belirleme açısından standart bir uygulamadır. Bu nedenle üst kenar çizgisi kuzeyi gösterir.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -29060,7 +29060,7 @@
     "Enjektör"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Sigortalar, elektrik akımının belirli bir değeri aşması durumunda devreyi otomatik olarak keserek, hasarı engeller. Bu sayede kısa devre ve aşırı yüklenmeyi önler.",
    "examDate": "14 Haziran 2014",
    "image": ""
   },
@@ -29092,7 +29092,7 @@
     "İlk yardımcı"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Trafik psikolojisi, insanların trafikle ilgili davranışlarını, düşüncelerini ve duygularını bilimsel olarak ele alır. Bu nedenle, yaya ve sürücülerin davranışlarının psikolojik nedenlerini anlamak için trafik psikolojisi incelenir.",
    "examDate": "8 Mart 2014",
    "image": ""
   },
@@ -29146,7 +29146,7 @@
     "Fren hidroliği ile yıkamak"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Sülfürik asit, tahriş ve hasarı gidermek için seyreltilmelidir; bol su, asidi en etkili şekilde seyreltir ve nötr hale getirir. Diğer seçenekler asidi nötr hale getirmez ve durumu daha da kötüleştirebilir.",
    "examDate": "8 Mart 2014",
    "image": ""
   },
@@ -29162,7 +29162,7 @@
     "Solunumu"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Yaralının bilincini kontrol etmek için konuşarak tepkisini ölçülür, omuz dokunuşuyla da hareket olup olmadığını anlamaya çalışılır. Bu, kişinin uyanık olup olmadığını ve çevreye tepki verip vermediğini gösterir.",
    "examDate": "8 Şubat 2014",
    "image": ""
   },
@@ -29178,7 +29178,7 @@
     "Sürüş yeteneğinin artması"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Alkol, beyin fonksiyonlarını bozarak düşünme ve davranışları kontrol etme becerisini zayıflatır. Bu durum, kişinin mantıklı kararlar almasını ve kendini kontrol etmesini engeller.",
    "examDate": "8 Şubat 2014",
    "image": ""
   },
@@ -29194,7 +29194,7 @@
     "Motorlu araç trafik belgesi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Muayene zamanı, motorlu araç trafik belgesinde belirtilir; bu belge aracın trafiğe kayıtlı olduğunu gösterir. Diğer belgelerde ise bu bilgi bulunmaz.",
    "examDate": "8 Şubat 2014",
    "image": ""
   },
@@ -29210,7 +29210,7 @@
     "Araç hızına uygun viteste seyretmeleri"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Motorun çalışması, gereksiz yere çevreye zararlı gazlar salınmasına neden olur. Bu durum, diğer seçeneklerin aksine kirliliği artırır.",
    "examDate": "8 Şubat 2014",
    "image": ""
   },
@@ -29242,7 +29242,7 @@
     "Kurallara uymayan sürücüleri cezalandırmak"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Trafik psikolojisi, cezalandırmadan çok insan davranışlarını anlamayı ve güvenliği artırmayı hedefler; cezalandırma, hukuki bir düzenlemedir. Bu nedenle, cezalandırma trafik psikolojisinin bir hedefi değildir.",
    "examDate": "12 Ocak 2014",
    "image": ""
   },
@@ -29258,7 +29258,7 @@
     "Yolcu ve yük"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Harita ve kroki sayesinde en kısa ve uygun rotayı seçebilir, gereksiz yollarda ilerlemeyi engelleyerek hem yakıt hem de zamandan tasarruf edersiniz.",
    "examDate": "12 Ocak 2014",
    "image": ""
   },
@@ -29274,7 +29274,7 @@
     "Şişlik ve ağrıyı azaltmak için öncelikle soğuk uygulama yapılması"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Soğuk uygulama, burkulma bölgesindeki şişliği ve ağrıyı azaltarak iyileşme sürecini hızlandırır. Bu, ilk yardımın temel prensiplerindendir.",
    "examDate": "8 Aralık 2013",
    "image": ""
   },
@@ -29290,7 +29290,7 @@
     "Ağız içinde yabancı cisim olup olmadığının kontrolü"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Koma halindeki bir kişiye yiyecek veya içecek vermek, yanlış yutkunmaya ve boğulmaya yol açabilir. Bu durum, zaten kritik durumda olan kişinin hayatını tehlikeye atar.",
    "examDate": "8 Aralık 2013",
    "image": ""
   },
@@ -29306,7 +29306,7 @@
     "Trafik psikolojisi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Trafik psikolojisi, insan davranışlarını ve bu davranışların trafikle ilişkisini inceleyerek kazaların nedenlerini ve çözüm yollarını araştırır. İnsan faktörünün rolünü anlamak ve önlem almak bu alanın temel konusudur.",
    "examDate": "8 Aralık 2013",
    "image": ""
   },
@@ -29354,7 +29354,7 @@
     "Kol ve köprücük kemiğinde kırık olanlar"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kalça kemiği kırıklarında, pozisyon değişikliği kemik parçalarını yerinden oynatabilir ve hasarı artırabilir. Bu nedenle, bu tür kırıklarda hastanın pozisyonunu değiştirmek risklidir.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29370,7 +29370,7 @@
     "I, II ve III"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Trafik psikolojisi, sürücü davranışlarını ve trafik ortamını inceleyerek hem sürücülerin bilinç düzeyini artırmayı, hem kazaları azaltmayı hem de sonuçlarını en aza indirmeyi amaçlar. Bu nedenle tüm hedefler trafik psikolojisinin kapsamındadır.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29430,7 +29430,7 @@
     "kusuru paylaştırma"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Karşı şeride geçmek, diğer sürücülerin güvenliğini ihlal ettiğinden ve kazaya doğrudan sebep olduğundan asli kusur olarak kabul edilir. Asli kusur, kazanın başlıca nedenidir.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29446,7 +29446,7 @@
     "Başkasına devir etme şartı"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Araçta yapılan değişiklikler yasal olarak bildirilmezse, aracın güvenliği tehlikeye girebilir ve bu nedenle trafiğe el konulur. Trafikten men, aracın güvenli olduğundan emin olunana kadar kullanımını engellemek için yapılan bir uygulamadır.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29462,7 +29462,7 @@
     "Lastik tekerlekli traktör"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Lastik tekerlekli traktörler, diğer taşıtlar gibi aynı güvenlik teçhizatını taşımak zorunda değildir; çünkü farklı bir kullanım amacına ve daha sınırlı bir alanda faaliyet gösterirler. Bu taşıtlar genellikle tarım veya orman gibi özel alanlarda kullanılır.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29494,7 +29494,7 @@
     "Aracın hızlı sürülmesi"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Farklı hava basıncı, tekerleklerin farklı hızlarda dönmesine ve aracın bir yöne çekmesine neden olur. Bu durum, aracın dengesini bozar ve sürüş yönünü etkiler.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29510,7 +29510,7 @@
     "Lamba bağlantısında oksitlenme vardır."
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Oksitlenme, elektrik bağlantısını zayıflatarak bir lambanın daha az ışık vermesine neden olur. Bu durum, geri vites lambalarının farklı parlaklıkta yanmasına yol açar.",
    "examDate": "2 Kasım 2013",
    "image": ""
   },
@@ -29526,7 +29526,7 @@
     "Aşırı dozda alkol alımı"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Yüzün kızarması, bilinç kaybına yol açan bir durum değildir; genellikle vücudun tepkisiyle ortaya çıkan geçici bir reaksiyondur. Beyin kanaması, bayılma ve aşırı alkol alımı ise bilinç kaybına neden olabilir.",
    "examDate": "24 Ağustos 2013",
    "image": ""
   },
@@ -29542,7 +29542,7 @@
     "Boyun bölgesine masaj yapılıp, oturur şekilde"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Boyunluk, yaralının boyun bölgesini sabitler ve omurilik hasarını önler. Bu nedenle, güvenli bir şekilde araçtan çıkarmadan önce boyunluk takılması gerekir.",
    "examDate": "24 Ağustos 2013",
    "image": ""
   },
@@ -29558,7 +29558,7 @@
     "Bencil olmayan"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Asabi sürücüler, ani tepkiler vererek ve kurallara uymayarak daha riskli davranışlar sergileyebilirler. Sinir ve öfke, dikkat dağınıklığına ve kontrol kaybına yol açabilir.",
    "examDate": "24 Ağustos 2013",
    "image": ""
   },
@@ -29596,7 +29596,7 @@
     "Kuzey"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Haritalarda genellikle en alt kısım güneyi temsil eder, çünkü dünya haritaları kuzeyden güneye doğru çizilir. Bu nedenle alt kenar çizgisi güneyi gösterir.",
    "examDate": "24 Ağustos 2013",
    "image": ""
   },
@@ -29612,7 +29612,7 @@
     "Kompresyon freni"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "El freni, aracı hareketsiz tutarak bulunduğu yerde sabitler ve kaymasını önler. Bu nedenle, aracı güvenli bir şekilde tespit etmek için kullanılır.",
    "examDate": "24 Ağustos 2013",
    "image": ""
   },
@@ -29688,7 +29688,7 @@
     "I, II ve III"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Ağız-burun çevresindeki kanama, solunumu engelliyor olabilir; bu durumda ağız yolu tıkanabileceğinden ağızdan buruna yöntem uygulanmaz, göğüs ve sırt baskısı yöntemleri kullanılabilir. Silvester ve Holger-Nielsen yöntemleri bu baskıyı sağlar.",
    "examDate": "16 Mart 2013",
    "image": ""
   },
@@ -29726,7 +29726,7 @@
     "50"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Takip mesafesi, hızın karesiyle doğru orantılıdır; daha yüksek hızda durmak için daha fazla mesafeye ihtiyaç vardır. 110 km/saat hız için takip mesafesi 55 metredir.",
    "examDate": "16 Mart 2013",
    "image": ""
   },
@@ -29758,7 +29758,7 @@
     "I, II ve III"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu parçalar motorun soğutma sisteminin önemli bileşenleridir ve arızalanmaları motorun yeterince soğutulmamasına, dolayısıyla hararet yapmasına neden olur. Her birinin işlevsizliği, soğutma devresinin verimsiz çalışmasına yol açar.",
    "examDate": "16 Mart 2013",
    "image": ""
   },
@@ -29774,7 +29774,7 @@
     "Lastik hava basıncı fazladır."
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "El freni çekiliyse tekerlekler sabitlenir, bu da aracın hareket etmesini zorlaştırır. Frenler serbest bırakılmadığı için araç ilerleyemez.",
    "examDate": "16 Mart 2013",
    "image": ""
   },
@@ -29790,7 +29790,7 @@
     "Oksijenli su ile yıkayıp, sarmak"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kimyasal maddeler deride kalırsa daha fazla zarar verebilir. Bol suyla yıkamak, maddeleri deriden uzaklaştırarak yanığın etkisini azaltır.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -29806,7 +29806,7 @@
     "B sınıfı (hususi araç)"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "B sınıfı ehliyet, işitme cihazı kullanan ve gerekli duyma yeterliliğini sağlayan sürücülerin özel amaçlı araç kullanabilmesi için yeterlidir. Diğer sınıflar farklı araç türleri veya taşıma kapasiteleri için geçerlidir.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -29968,7 +29968,7 @@
     "Devamlı çizgi tarafındaki aracın kendi şeridinde seyretmesi gerektiğini"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kesik çizgi, araçların geçişine izin verir; sadece ağır taşıtlar için ayrılan yolu belirtmez. Bu tür bir ayrım için farklı bir çizgi türü kullanılır.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -30080,7 +30080,7 @@
     "5"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Çeken araç ile çekilen araç arasındaki mesafe, güvenli bir şekilde fren yapılabilmesi ve manevra yapılabilmesi için 5 metre ile sınırlandırılmıştır. Bu mesafe, olası bir durumda reaksiyon süresi ve fren mesafesi için yeterli alanı sağlar.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -30096,7 +30096,7 @@
     "Okul geçidi görevlisinin talimatlarına uymaları"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Yayaları ikaz etmek, onların geçiş hakkını gasp etmek anlamına gelir; yayalar zaten geçiş hakkına sahiptir ve sürücülerin onlara öncelik vermesi gerekir. Bu nedenle bu davranış yanlıştır.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -30128,7 +30128,7 @@
     "Tescil belgesi araçta bulundurulmadığında"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Teknik değişiklikler, aracın ilk tescil bilgilerini değiştirir ve belgenin doğruluğunu ortadan kaldırır. Bu nedenle belgenin geçersiz sayılması gerekir.",
    "examDate": "2 Şubat 2013",
    "image": ""
   },
@@ -30160,7 +30160,7 @@
     "Kazazedenin alevli yanması durumunda hava ile temasının kesilmesi"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kabarcıklar, derinin altında bir bariyer görevi görür ve enfeksiyon riskini azaltır; patlatmak bu koruyucu bariyeri ortadan kaldırır. Bu nedenle kabarcıklar bozulmamalıdır.",
    "examDate": "15 Aralık 2012",
    "image": ""
   },
@@ -30198,7 +30198,7 @@
     "Kavrama-Vites kutusu-Şaft-Diferansiyel-Aks"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Motor gücü önce kavrama ile alınıp, vites kutusuna aktarılır; sonra şaft, diferansiyel ve son olarak da akslar aracılığıyla tekerleklere ulaşır. Bu sıralama, güç aktarımının doğru dizilimiyle uyumludur.",
    "examDate": "15 Aralık 2012",
    "image": ""
   },
@@ -30230,7 +30230,7 @@
     "Yaralı sayısı"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Tıbbi yardım ekiplerinin önceliği yaralıların sağlık durumunu değerlendirmek ve tedavi uygulamaktır, eğitim durumu bu acil müdahaleye doğrudan katkı sağlamaz.",
    "examDate": "20 Ekim 2012",
    "image": ""
   },
@@ -30246,7 +30246,7 @@
     "Belli bir hızdan fazla seyretmeme şartı ile"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "İşitme cihazı sayesinde belirli bir duyma seviyesine ulaşılması, sürücünün güvenli bir şekilde araç kullanabilmesi için gereklidir. Bu, olası tehlikeleri fark etme ve tepki verme yeteneğini sağlar.",
    "examDate": "20 Ekim 2012",
    "image": ""
   },
@@ -30262,7 +30262,7 @@
     "Emniyet kemeri"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kaza anında baş yaralanmalarını önlemek için koruma başlığı kullanılması zorunludur. Bu, sürücülerin güvenliği açısından en önemli ekipmandır.",
    "examDate": "20 Ekim 2012",
    "image": ""
   },
@@ -30278,7 +30278,7 @@
     "Yakıt filtresi"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Yağ filtresi, yağın içindeki kir ve partikülleri tutarak motoru korur. Bu sayede temiz yağ dolaşımı sağlanır.",
    "examDate": "20 Ekim 2012",
    "image": ""
   },
@@ -30294,7 +30294,7 @@
     "Aracın uygun vites ve devirde kullanılmaması"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Yanlış vites ve devir kullanımı, motorun aşırı ısınmasına ve hararetin yükselmesine neden olabilir. Çünkü motor daha fazla zorlanarak gereğinden fazla ısı üretir.",
    "examDate": "20 Ekim 2012",
    "image": ""
   },
@@ -30310,7 +30310,7 @@
     "Sarımsaklı yoğurt yedirmek"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Yutulan asit/baz gibi kimyasalın etkisini azaltmak için bilinci yerinde kişiye bol su içirilerek madde seyreltilir; kusturulmaz.",
    "examDate": "30 Haziran 2012",
    "image": ""
   },
@@ -30326,7 +30326,7 @@
     "Hava ve benzin soğutmalı"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Motorlar, ısıyı uzaklaştırmak için kullandıkları ortam türüne göre su veya hava soğutmalı olarak sınıflandırılır. Bu iki yöntem, motorun aşırı ısınmasını önlemek için yaygın olarak kullanılır.",
    "examDate": "30 Haziran 2012",
    "image": ""
   },
@@ -30374,7 +30374,7 @@
     "Marş motoru arızalanır."
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Vantilatör kayışı kopunca, motoru soğutma görevini yapan vantilatör çalışmaz ve motor aşırı ısınarak hararet yapar. Bu durum, motorun normal çalışma sıcaklığının aşılmasına neden olur.",
    "examDate": "30 Haziran 2012",
    "image": ""
   },
