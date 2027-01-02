@@ -80,5 +80,6 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.play.services.ads)
     implementation(libs.coil.compose)
+    implementation(libs.work.runtime.ktx)
     debugImplementation(libs.androidx.ui.tooling)
 }

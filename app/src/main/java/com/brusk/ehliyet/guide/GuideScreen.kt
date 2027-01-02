@@ -1,10 +1,17 @@
 package com.brusk.ehliyet.guide
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.brusk.ehliyet.notify.Notifications
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -134,6 +141,7 @@ private fun MenuPage(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
         .padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TopBar("📖 Rehber", onBack)
+        NotifSwitch()
         RehberCard("🚸", "Trafik İşaretleri", "Tehlike, tanzim, bilgi işaretleri", Color(0xFFFFA63D), onSigns)
         RehberCard("🚗", "Hız Kuralları", "Yola ve araca göre azami hızlar", Color(0xFF4FA3FF), onSpeed)
         RehberCard("👮", "Polis İşaretleri", "Trafik polisinin el işaretleri", Color(0xFF3ED6B5), onPolice)
@@ -141,6 +149,40 @@ private fun MenuPage(
         RehberCard("📤", "Uygulamayı Paylaş", "Arkadaşlarına öner", Color(0xFF4FA3FF), onShare)
         RehberCard("⭐", "Uygulamayı Puanla", "Play Store'da değerlendir", Palet.SeritSari, onRate)
         RehberCard("ℹ️", "Uygulama Hakkında", "Sürüm ve bilgi", Palet.MetinSoluk, onAbout)
+    }
+}
+
+@Composable
+private fun NotifSwitch() {
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(Notifications.isEnabled(ctx)) }
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) { Notifications.setEnabled(ctx, true); on = true }
+    }
+    fun toggle(want: Boolean) {
+        if (want) {
+            val need33 = Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            if (need33) launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else { Notifications.setEnabled(ctx, true); on = true }
+        } else { Notifications.setEnabled(ctx, false); on = false }
+    }
+    Surface(color = Palet.Kart, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).background(Color(0xFFFFC043).copy(alpha = 0.18f), RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center) { Text("🔔", fontSize = 22.sp) }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Günlük Soru Bildirimi", style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold)
+                Text("Her gün rastgele bir soru hatırlatması", style = MaterialTheme.typography.bodyMedium,
+                    color = Palet.MetinSoluk)
+            }
+            Switch(checked = on, onCheckedChange = { toggle(it) })
+        }
     }
 }
 
