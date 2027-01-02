@@ -129,9 +129,12 @@ private fun Root() {
         is Screen.ExamList -> ExamListScreen(r.bank, solvedIds,
             onBack = { screen = Screen.Home },
             onStart = { quiz -> screen = quiz })
-        is Screen.Quiz -> QuizScreen(s) {
-            reload++                    // dönüşte yanlış/favori/çözüldü sayıları tazelensin
-            screen = Screen.Home
+        // key(s): yeni bir teste (ör. 'yanlışlarını çöz') geçince QuizScreen sıfırdan başlar
+        is Screen.Quiz -> key(s) {
+            QuizScreen(s, onStart = { quiz -> reload++; screen = quiz }) {
+                reload++                // dönüşte yanlış/favori/çözüldü sayıları tazelensin
+                screen = Screen.Home
+            }
         }
     }
 }
@@ -509,7 +512,7 @@ private fun StudyCard(
 }
 
 @Composable
-private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
+private fun QuizScreen(quiz: Screen.Quiz, onStart: (Screen.Quiz) -> Unit, onHome: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val questions = quiz.questions
@@ -557,7 +560,17 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
     }
 
     if (finished) {
-        ResultScreen(quiz.title, score, questions.size, quiz.passCount, onHome); return
+        // Bu testte yanlış yapılan VEYA boş bırakılan sorular
+        val wrongQuestions = questions.filterIndexed { i, q -> answers[i] != q.correctIndex }
+        ResultScreen(
+            title = quiz.title, score = score, total = questions.size, passCount = quiz.passCount,
+            wrongCount = wrongQuestions.size,
+            onRetryWrong = {
+                onStart(Screen.Quiz(wrongQuestions, "${quiz.title} — Yanlışların", practice = true))
+            },
+            onHome = onHome
+        )
+        return
     }
 
     // Süreli sınav yarıda kalırsa kaybolur, önce sor; konu çalışmasında cevaplar zaten kayıtlı.
@@ -839,7 +852,10 @@ private fun OptionButton(
 }
 
 @Composable
-private fun ResultScreen(title: String, score: Int, total: Int, passCount: Int?, onHome: () -> Unit) {
+private fun ResultScreen(
+    title: String, score: Int, total: Int, passCount: Int?,
+    wrongCount: Int, onRetryWrong: () -> Unit, onHome: () -> Unit
+) {
     val pct = if (total == 0) 0 else score * 100 / total
     val pass = if (passCount != null) score >= passCount else pct >= 70
     val baraj = if (passCount != null) "Baraj: $passCount doğru." else "Baraj %70."
@@ -872,7 +888,20 @@ private fun ResultScreen(title: String, score: Int, total: Int, passCount: Int?,
         Text(if (pass) "$baraj Tebrikler!" else "$baraj Yanlışlarını tekrar çöz!",
             style = MaterialTheme.typography.bodyLarge, color = Palet.MetinSoluk, textAlign = TextAlign.Center)
         Spacer(Modifier.height(32.dp))
+        // Yanlışları (ve boş bırakılanları) hemen tekrar çöz — sadece bu testtekiler
+        if (wrongCount > 0) {
+            Button(onClick = onRetryWrong, shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Palet.Yanlis),
+                modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                Text("🎯 Yanlışlarını Çöz ($wrongCount)",
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(12.dp))
+        }
         Button(onClick = onHome, shape = RoundedCornerShape(16.dp),
+            colors = if (wrongCount > 0)
+                ButtonDefaults.buttonColors(containerColor = Palet.Kart, contentColor = Palet.Metin)
+            else ButtonDefaults.buttonColors(),
             modifier = Modifier.fillMaxWidth().height(54.dp)) {
             Text("Ana Ekran", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         }
