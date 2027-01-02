@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "updated_at": "2027-01-02",
  "questions": [
   {
@@ -27376,7 +27376,7 @@
     ""
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Köprü yaklaşımı levhaları, köprü başına yaklaşıldığını ve kenarı gösteren, üzerinde eğik şeritler bulunan işaretlerdir. Doğru seçenek bu levhayı gösterir.",
    "examDate": "10 Şubat 2018",
    "image": "",
    "optionImages": [
@@ -27446,7 +27446,7 @@
     "2 ve 3"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Levha, araçların yola paralel park edeceğini bildirir. 1 ve 2 numaralı araçlar paralel park etmiş, 3 numaralı araç ise levhaya aykırı (dik) park ettiği için yalnızca 3 yanlıştır.",
    "examDate": "23 Aralık 2017",
    "image": "405dc4cf7dda.png"
   },
@@ -27526,7 +27526,7 @@
     "ABS sisteminin devre dışı kaldığını"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Bu ikaz ışığı el freninin çekili olduğunu bildirir; araç hareket ettirilmeden önce el freni indirilmelidir.",
    "examDate": "7 Ekim 2017",
    "image": "95b38f9c8481.png"
   },
@@ -27542,7 +27542,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Kırmızı renkli ikaz ışıkları (yağ basıncı, hararet, fren vb.) derhal durmayı gerektirir. Doğru seçenekteki ışık acil bir arıza bildirmediğinden derhal durmayı gerektirmez.",
    "examDate": "7 Ekim 2017",
    "image": "",
    "optionImages": [
@@ -27628,7 +27628,7 @@
     "Konya"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Haritada gösterilen iller içinde Konya, diğerine göre daha güneyde yer alır.",
    "examDate": "20 Mayıs 2017",
    "image": "4ed88d42c39f.gif"
   },
@@ -27644,7 +27644,7 @@
     "Fren balatalarının görevini tam yapmadığını"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Bu uyarı lambası lastiklerden birinin hava basıncının düşük olduğunu bildirir; en kısa sürede kontrol edilmelidir.",
    "examDate": "20 Mayıs 2017",
    "image": "3fcb0b5f9c80.gif"
   },
@@ -27676,7 +27676,7 @@
     ""
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Trafik görevlisinin kolunu kaldırması ya da avucunu gösteren işareti sürücüler için 'dur' anlamına gelir. Doğru seçenek zorunlu durmayı gerektiren hareketi gösterir.",
    "examDate": "11 Şubat 2017",
    "image": "",
    "optionImages": [
@@ -27746,7 +27746,7 @@
     "Öndeki araca 50 m´den fazla yaklaşılmamasını"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Taşıt yolu üzerine yazılan rakam, o yol için izin verilen azami (en yüksek) hız sınırını bildirir.",
    "examDate": "27 Ağustos 2016",
    "image": "a4f371a1e70e.gif"
   },
@@ -27810,7 +27810,7 @@
     ""
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Genişlik gabarisi sınırlaması, kırmızı kenarlı ve aralarında metre değeri yazan işaretle bildirilir; bu değerden geniş taşıtlar giremez. Doğru seçenek bu işareti gösterir.",
    "examDate": "14 Mayıs 2016",
    "image": "",
    "optionImages": [
@@ -27832,7 +27832,7 @@
     "Otoyol"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yeşil zemin üzerine 'E' harfi ve numara taşıyan işaret, uluslararası yola verilen yol numarasını gösterir.",
    "examDate": "14 Mayıs 2016",
    "image": "614739fd23d3.gif"
   },
@@ -27880,7 +27880,7 @@
     "Uluslararası yol"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Şekildeki işaret, devlet yoluna verilen yol numarasını gösterir.",
    "examDate": "13 Şubat 2016",
    "image": "c0312f6fdf85.jpg"
   },
@@ -27896,7 +27896,7 @@
     "Emniyet kemeri takılı değil ikaz ışığı"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yağ bidonu şeklindeki bu ikaz ışığı motor yağ basıncı ikaz ışığıdır; yandığında yağlama sisteminde sorun olabileceğini gösterir.",
    "examDate": "13 Şubat 2016",
    "image": "380d1cdf5dae.jpg"
   },
@@ -28104,7 +28104,7 @@
     "Karşı şeride geçilebileceğini"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yolu bölen devamlı (kesiksiz) çizgi, öndeki araçların geçilemeyeceğini ve çizginin soluna geçilemeyeceğini bildirir.",
    "examDate": "10 Ekim 2015",
    "image": "f5771b849514.jpg"
   },
@@ -28216,7 +28216,7 @@
     ""
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Şok pozisyonunda kazazede sırtüstü yatırılır ve ayakları 30 cm kadar yukarı kaldırılır; doğru seçenek bu pozisyonu gösterir.",
    "examDate": "27 Haziran 2015",
    "image": "",
    "optionImages": [
@@ -28254,7 +28254,7 @@
     "Arkadaki aracın öndeki aracı geçmesi"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Sürücü aracını bir şerit içinde sürmeli, şeritler arasında gereksiz yere gidip gelmemelidir. Şekle göre doğru olan, araçların kendi (aynı) şeritlerinde seyretmesidir.",
    "examDate": "27 Haziran 2015",
    "image": "d3190ebb0093.jpg"
   },
@@ -28398,7 +28398,7 @@
     "Sağdan gelen araçların geçmesini beklemeli"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yeşil ışık yolun açık olduğunu bildirir; sürücü yol boşsa durmadan, dikkatli biçimde geçer.",
    "examDate": "10 Ocak 2015",
    "image": "b7b8e70cdd2f.jpg"
   },
@@ -28414,7 +28414,7 @@
     "3 numaralı şeridi"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Dönel kavşakta geriye dönüş (U dönüşü) yapacak sürücü, adaya en yakın en soldaki şeridi (1 numaralı şerit) izlemelidir.",
    "examDate": "10 Ocak 2015",
    "image": "be06b8faefd7.jpg"
   },
@@ -28462,7 +28462,7 @@
     "Motor soğutma suyu"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Şekilde gösterilen kapak yağ dolum kapağıdır; buradan motora motor yağı konulur.",
    "examDate": "10 Ocak 2015",
    "image": "1b5640672b66.jpg"
   },
@@ -28526,7 +28526,7 @@
     "Bölünmüş yol"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Şekildeki taşıtın üzerinde bulunduğu, ana yola bağlanan daha düşük önemli yol 'tali yol' olarak adlandırılır.",
    "examDate": "13 Aralık 2014",
    "image": "166fd05fab26.jpg"
   },
@@ -28558,7 +28558,7 @@
     "Radyatördeki su seviyesini"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Bu gösterge motor soğutma suyunun sıcaklığını gösterir; ibre kırmızı bölgeye yaklaşırsa motor aşırı ısınıyor demektir.",
    "examDate": "13 Aralık 2014",
    "image": "4fe26e3e8062.jpg"
   },
@@ -28606,7 +28606,7 @@
     "10"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Güvenli takip mesafesi, hızın yarısı kadar metre olarak alınır; 60 km/saat için en az 30 metre mesafe bırakılmalıdır.",
    "examDate": "18 Ekim 2014",
    "image": "c48b36851d48.jpg"
   },
@@ -28622,7 +28622,7 @@
     "Para cezası ve ceza puanı"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "En soldaki şerit sürekli işgal edilemez; bu şeridi gereksiz yere sürekli kullanan sürücüye para cezası ve ceza puanı uygulanır.",
    "examDate": "18 Ekim 2014",
    "image": "a14d21f055cd.jpg"
   },
@@ -28638,7 +28638,7 @@
     ""
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Akü/şarj ikaz ışığı (akü şeklindeki kırmızı lamba) yandığında şarj sisteminin çalışmadığını gösterir; doğru seçenek bu ışığı gösterir.",
    "examDate": "18 Ekim 2014",
    "image": "",
    "optionImages": [
@@ -29012,7 +29012,7 @@
     "Yolun trafiğe kapanmak üzere olduğunu"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kırmızı ile sarı ışığın birlikte yanması, yolun birazdan trafiğe açılacağını (yeşile döneceğini) bildirir; sürücü harekete hazırlanır ama henüz geçemez.",
    "examDate": "14 Haziran 2014",
    "image": "8e1420c52544.jpg"
   },
@@ -29044,7 +29044,7 @@
     "Soğutma suyu sıcaklığının aşırı yükseldiğini"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu ikaz ışığı soğutma suyu sıcaklığının aşırı yükseldiğini (motorun hararet yaptığını) bildirir; araç durdurulup motor soğutulmalıdır.",
    "examDate": "14 Haziran 2014",
    "image": "590f35e03e5f.jpg"
   },
@@ -29076,7 +29076,7 @@
     "Köprücük kemiğinin iç kısmına"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Omuz ve koldaki ağır kanamalarda, köprücük kemiğinin iç kısmındaki basınç noktasına bastırılarak kanama azaltılır.",
    "examDate": "8 Mart 2014",
    "image": "1e47b7e2f02f.jpg"
   },
@@ -29108,7 +29108,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Gizli buzlanma işareti, yolda gözle görülmeyen buzlanma olabileceğini bildiren tehlike uyarı levhasıdır; doğru seçenek bu işareti gösterir.",
    "examDate": "8 Mart 2014",
    "image": "",
    "optionImages": [
@@ -29130,7 +29130,7 @@
     "I, II ve III"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Şeritteki işaret ve yol düzeni izin verdiğinden sürücü sağa dönüş, sola dönüş ve aynı yönde ilerlemenin üçünü de yapabilir.",
    "examDate": "8 Mart 2014",
    "image": "a6e5f4fc0355.jpg"
   },
@@ -29226,7 +29226,7 @@
     "Motor devir sayısını"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Bu gösterge (devir saati/takometre) motorun dakikadaki devir sayısını gösterir.",
    "examDate": "8 Şubat 2014",
    "image": "c015413b3fd9.jpg"
   },
@@ -29322,7 +29322,7 @@
     "Ön ve arkasına 50 metre mesafede"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Park etmiş aracın yol (trafik) tarafındaki yanında duraklama yapılamaz; çünkü bu, geçen trafiği tehlikeye atar.",
    "examDate": "8 Aralık 2013",
    "image": "ae2e1f6e97ec.jpg"
   },
@@ -29338,7 +29338,7 @@
     "Trabzon"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Haritada gösterilen iller içinde Trabzon, diğerlerine göre daha doğuda yer alır.",
    "examDate": "8 Aralık 2013",
    "image": "efb1c97eeda7.jpg"
   },
@@ -29386,7 +29386,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Düşük banket işareti, yol kenarındaki banketin kaplamadan alçak olduğunu bildiren tehlike levhasıdır; doğru seçenek bu işareti gösterir.",
    "examDate": "2 Kasım 2013",
    "image": "",
    "optionImages": [
@@ -29408,7 +29408,7 @@
     ""
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Aralıklı yanıp sönen kırmızı ışık, 'DUR' işaret levhası ile aynı anlamı taşır; sürücü durup yol açık olunca geçer.",
    "examDate": "2 Kasım 2013",
    "image": "",
    "optionImages": [
@@ -29478,7 +29478,7 @@
     "Kuzeybatı-Güneydoğu"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Osmaniye'den Malatya'ya gidiş kuzeydoğu, Malatya'dan Ankara'ya gidiş ise kuzeybatı yönündedir.",
    "examDate": "2 Kasım 2013",
    "image": "b17bca3e4410.jpg"
   },
@@ -29574,7 +29574,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yol ver işareti, tepe noktası aşağıda olan, kenarları kırmızı üçgen levhadır; doğru seçenek bu işareti gösterir.",
    "examDate": "24 Ağustos 2013",
    "image": "",
    "optionImages": [
@@ -29628,7 +29628,7 @@
     ""
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Şok pozisyonunda kazazede sırtüstü yatırılır ve ayakları 30 cm kadar yukarı kaldırılır; doğru seçenek bu pozisyonu gösterir.",
    "examDate": "29 Haziran 2013",
    "image": "",
    "optionImages": [
@@ -29650,7 +29650,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Bütün yasaklama ve kısıtlamaların sonu, üzerinde eğik çizgiler bulunan gri-beyaz işaretle bildirilir; doğru seçenek bu levhadır.",
    "examDate": "13 Nisan 2013",
    "image": "",
    "optionImages": [
@@ -29672,7 +29672,7 @@
     "Araç durdurulur ve motor stop edilir."
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Yağlama sistemi arıza ikazında motor yağsız kalıp ağır zarar görebilir; bu yüzden araç hemen durdurulup motor stop edilmelidir.",
    "examDate": "13 Nisan 2013",
    "image": "da3a52a19725.png"
   },
@@ -29704,7 +29704,7 @@
     ""
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Kontrollü (bariyerli) demir yolu geçidi, üzerinde bariyer/kapı simgesi bulunan tehlike levhasıyla bildirilir; doğru seçenek bu işarettir.",
    "examDate": "16 Mart 2013",
    "image": "",
    "optionImages": [
@@ -29742,7 +29742,7 @@
     "1 numaralı aracın durmadan kavşağa girmesi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "1 numaralı aracın bulunduğu kolda 'dur/yol ver' yükümlülüğü vardır; bu nedenle durmadan kavşağa girmesi yasaktır.",
    "examDate": "16 Mart 2013",
    "image": "d1e5495bbdda.png"
   },
@@ -29822,7 +29822,7 @@
     "Bölünmüş kara yolu"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Şekildeki, trafiğin iki zıt yönde aktığı yol 'iki yönlü kara yolu' olarak adlandırılır.",
    "examDate": "2 Şubat 2013",
    "image": "9f5e64e9275a.png"
   },
@@ -29838,7 +29838,7 @@
     "Yolun tüm yönlere açık olduğunu"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kırmızı ışıkla birlikte yanan yeşil ok, yalnızca okun gösterdiği yöne (sağa) dönülebileceğini bildirir; diğer yönlere geçilemez.",
    "examDate": "2 Şubat 2013",
    "image": "90ddd30456ef.png"
   },
@@ -29854,7 +29854,7 @@
     "Sağa yanaş ve dur"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Görevlinin yaptığı bu işaret sürücülere 'sağa yanaş ve dur' talimatını verir; trafik görevlisinin işaretleri tüm işaret ve ışıklardan önceliklidir.",
    "examDate": "2 Şubat 2013",
    "image": "312b28e677c9.png"
   },
@@ -29870,7 +29870,7 @@
     "Hız sabit tutulur."
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Şekildeki tehlike işareti görülünce hız azaltılır ve varsa geçme yasağına uyulur.",
    "examDate": "2 Şubat 2013",
    "image": "268024709338.png"
   },
@@ -29886,7 +29886,7 @@
     ""
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Köprü yaklaşımı (sağ/sol) levhaları, köprü başına yaklaşıldığını ve kenarı gösteren eğik şeritli işaretlerdir; doğru seçenek bu levhadır.",
    "examDate": "2 Şubat 2013",
    "image": "",
    "optionImages": [
@@ -29908,7 +29908,7 @@
     "Otobüslere hız sınırlamasının olduğunu"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Kırmızı çember içinde otobüs resmi bulunan bu işaret, otobüslerin o yola giremeyeceğini bildirir.",
    "examDate": "2 Şubat 2013",
    "image": "b359c387a939.png"
   },
@@ -29924,7 +29924,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Tali yoldan kavşağa gelindiğini bildiren işaret, ana yol-tali yol kavşağını gösteren tehlike levhasıdır; doğru seçenek bu işarettir.",
    "examDate": "2 Şubat 2013",
    "image": "",
    "optionImages": [
@@ -29946,7 +29946,7 @@
     ""
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Taşıt trafiğine kapalı yol işareti, yolun her iki yönden de taşıt trafiğine kapalı olduğunu bildirir; doğru seçenek bu işarettir.",
    "examDate": "2 Şubat 2013",
    "image": "",
    "optionImages": [
@@ -29984,7 +29984,7 @@
     "120"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Aksine işaret yoksa yerleşim yeri dışındaki bölünmüş yollarda otomobiller için azami hız saatte 110 km'dir.",
    "examDate": "2 Şubat 2013",
    "image": "b658153bd99d.png"
   },
@@ -30000,7 +30000,7 @@
     "Önündeki aracı ikaz ederek hızlanmasını istemesi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Öndeki aracı ikaz ederek hızlanmasını istemek (sıkıştırmak) yanlıştır; sürücü öndeki aracı zorlayamaz.",
    "examDate": "2 Şubat 2013",
    "image": "86ab36e4c5ea.png"
   },
@@ -30016,7 +30016,7 @@
     "2 numaralı aracın şerit değiştirmesini"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "3 numaralı araç sola şerit değiştirmek istiyor; geçeceği şeritte arkadan gelen 5 numaralı aracın önce geçmesini beklemelidir.",
    "examDate": "2 Şubat 2013",
    "image": "6bb4d4f25c6d.png"
   },
@@ -30032,7 +30032,7 @@
     "Bulundukları şeritte en sağa yaklaşmaları"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Sağa dönüş, en sağdaki şeritten ve dar bir kavisle yapılır; dönüşü en sol şeritte tamamlamak yanlıştır.",
    "examDate": "2 Şubat 2013",
    "image": "ec09418b8da7.png"
   },
@@ -30048,7 +30048,7 @@
     "1 numaralı aracın 2 ve 3 numaralı araçların geçmesini beklemesi"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "1 numaralı araç sola dönmek için hem karşı yönden gelen 2 hem de ana yoldaki 3 numaralı aracın geçişini beklemek zorundadır (yol verme yükümlülüğü).",
    "examDate": "2 Şubat 2013",
    "image": "983a399d98c3.png"
   },
@@ -30064,7 +30064,7 @@
     "Kamyonet"
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Kontrolsüz kavşakta geçiş hakkı araç cinsine göre belirlenir; iş makinesi ve lastik tekerlekli traktörün önceliği en düşüktür. Bu kavşakta ilk geçiş hakkı otomobilindir.",
    "examDate": "2 Şubat 2013",
    "image": "626b4f8b550e.png"
   },
@@ -30112,7 +30112,7 @@
     "Az miktarda alınan alkolün sürücünün refleksini güçlendirdiği"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Tabloya göre kandaki alkol miktarı arttıkça kaza yapma riski de artmaktadır; kesin olarak söylenebilecek olan budur.",
    "examDate": "2 Şubat 2013",
    "image": "00639da25c35.png"
   },
@@ -30144,7 +30144,7 @@
     "Fren hidrolik seviyesinin çok düşük olduğunu"
    ],
    "correctIndex": 2,
-   "explanation": "",
+   "explanation": "Yağ bidonu şeklindeki bu ikaz ışığı, motor yağ basıncının çok düştüğünü bildirir; araç hemen durdurulmalıdır.",
    "examDate": "2 Şubat 2013",
    "image": "2cdb6242f281.png"
   },
@@ -30176,7 +30176,7 @@
     ""
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Trafik görevlisinin avuç içini aşağı doğru indirip kaldırması 'trafiği yavaşlatma' işaretidir; doğru seçenek bu hareketi gösterir.",
    "examDate": "15 Aralık 2012",
    "image": "",
    "optionImages": [
@@ -30214,7 +30214,7 @@
     "Yakıt pompası"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Benzinli motorun ateşleme sistemine elektrik enerjisini akü sağlar; bu nedenle soru işareti yerine 'akü' gelir.",
    "examDate": "15 Aralık 2012",
    "image": "ead8220a589e.png"
   },
@@ -30342,7 +30342,7 @@
     "Karter"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Yanma sonucu oluşan gazları silindirlerden toplayıp egzoza ileten parça egzoz manifoldudur.",
    "examDate": "30 Haziran 2012",
    "image": "35f90b68e835.jpg"
   },
@@ -30358,7 +30358,7 @@
     "Şarj dinamosu"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Motorun çalışması için ilk (başlangıç) hareketini veren parça marş motorudur.",
    "examDate": "30 Haziran 2012",
    "image": "11dccc150184.jpg"
   },
@@ -30390,7 +30390,7 @@
     ""
    ],
    "correctIndex": 1,
-   "explanation": "",
+   "explanation": "Arka cam rezistansı (buğu/buz çözücü) ikaz ışığı, ısıtmalı arka camın çalıştığını gösterir; doğru seçenek bu ışığı gösterir.",
    "examDate": "30 Haziran 2012",
    "image": "",
    "optionImages": [
@@ -30412,7 +30412,7 @@
     "Çizginin yolda ayırıcı görev yaptığı"
    ],
    "correctIndex": 0,
-   "explanation": "",
+   "explanation": "Devamlı (kesiksiz) çizgi bulunan yolda öndeki araç geçilemez; bu yüzden 'öndeki aracın geçilebileceği' söylenemez.",
    "examDate": "30 Haziran 2012",
    "image": "c7af9433adf4.jpg"
   },
@@ -30428,7 +30428,7 @@
     "I, II ve III"
    ],
    "correctIndex": 3,
-   "explanation": "",
+   "explanation": "Sağa dönecek sürücü sağa dönüş lambasını yakmalı, hızını azaltmalı ve dar bir kavisle dönmelidir; üçü de doğrudur.",
    "examDate": "30 Haziran 2012",
    "image": "13a8352b02ad.jpg"
   },
