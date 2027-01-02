@@ -47,6 +47,8 @@ private sealed interface Page {
     data class SignGrid(val category: String) : Page
     data object Speed : Page
     data object Police : Page
+    data object Lights : Page
+    data object Priority : Page
     data object About : Page
 }
 
@@ -91,6 +93,8 @@ fun GuideScreen(onBack: () -> Unit) {
             onSigns = { page = Page.SignCats },
             onSpeed = { page = Page.Speed },
             onPolice = { page = Page.Police },
+            onLights = { page = Page.Lights },
+            onPriority = { page = Page.Priority },
             onResult = { openUrl(ctx, RESULT_URL) },
             onShare = { shareApp(ctx) },
             onRate = { rateApp(ctx) },
@@ -101,6 +105,8 @@ fun GuideScreen(onBack: () -> Unit) {
         is Page.SignGrid -> SignGridPage(book, p.category, onBack = { page = Page.SignCats })
         is Page.Speed -> InfoPage("🚗 Hız Kuralları", onBack = { page = Page.Menu }) { SpeedContent() }
         is Page.Police -> InfoPage("👮 Polis İşaretleri", onBack = { page = Page.Menu }) { PoliceContent() }
+        is Page.Lights -> InfoPage("🚦 Işıklı İşaretler", onBack = { page = Page.Menu }) { LightsContent() }
+        is Page.Priority -> InfoPage("🔀 Geçiş Hakkı", onBack = { page = Page.Menu }) { PriorityContent() }
         is Page.About -> InfoPage("ℹ️ Uygulama Hakkında", onBack = { page = Page.Menu }) { AboutContent() }
     }
 }
@@ -137,6 +143,7 @@ private fun RehberCard(emoji: String, title: String, subtitle: String, tint: Col
 @Composable
 private fun MenuPage(
     onBack: () -> Unit, onSigns: () -> Unit, onSpeed: () -> Unit, onPolice: () -> Unit,
+    onLights: () -> Unit, onPriority: () -> Unit,
     onResult: () -> Unit, onShare: () -> Unit, onRate: () -> Unit, onAbout: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
@@ -144,6 +151,8 @@ private fun MenuPage(
         TopBar("📖 Rehber", onBack)
         NotifSwitch()
         RehberCard("🚸", "Trafik İşaretleri", "Tehlike, tanzim, bilgi işaretleri", Color(0xFFFFA63D), onSigns)
+        RehberCard("🚦", "Işıklı İşaretler", "Trafik ışıklarının anlamları", Color(0xFFFF7A85), onLights)
+        RehberCard("🔀", "Geçiş Hakkı", "Kim önce geçer? Kavşak kuralları", Color(0xFFFFC043), onPriority)
         RehberCard("🚗", "Hız Kuralları", "Yola ve araca göre azami hızlar", Color(0xFF4FA3FF), onSpeed)
         RehberCard("👮", "Polis İşaretleri", "Trafik polisinin el işaretleri", Color(0xFF3ED6B5), onPolice)
         RehberCard("📄", "Sınav Sonucu Öğren", "e-Devlet sonuç sorgulama", Color(0xFF8E7BFF), onResult)
@@ -348,6 +357,122 @@ private fun PoliceContent() {
                 }
             }
         }
+    }
+}
+
+// ---- Işıklı işaretler (çizim) ----
+@Composable
+private fun Dot(c: Color) { Box(Modifier.size(18.dp).background(c, CircleShape)) }
+
+@Composable
+private fun SignalLight(red: Boolean, yellow: Boolean, green: Boolean) {
+    Column(Modifier.background(Color(0xFF15171C), RoundedCornerShape(8.dp)).padding(5.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Dot(if (red) Color(0xFFFF4136) else Color(0xFF3A1D1D))
+        Dot(if (yellow) Color(0xFFFFC400) else Color(0xFF3A341A))
+        Dot(if (green) Color(0xFF2ECC40) else Color(0xFF16361F))
+    }
+}
+
+private data class LightItem(val r: Boolean, val y: Boolean, val g: Boolean,
+    val label: String, val desc: String)
+
+private val LIGHTS = listOf(
+    LightItem(true, false, false, "Kırmızı — DUR", "Yol kapalıdır; dur çizgisinde durulur."),
+    LightItem(true, true, false, "Kırmızı + Sarı — Hazırlan",
+        "Yol birazdan açılacak (yeşile dönecek). Harekete hazırlan ama henüz geçme."),
+    LightItem(false, false, true, "Yeşil — GEÇ", "Yol açıktır; dikkatli biçimde geçilir."),
+    LightItem(false, true, false, "Sarı — Dur / Hazırlan",
+        "Yeşilden sonra yanar; dur çizgisinde durulur. Kavşağa girmişsen geçişini tamamla."),
+    LightItem(false, false, true, "Yeşil Ok", "Yalnızca okun gösterdiği yöne (ör. sağa) dönülebilir."),
+    LightItem(false, true, false, "Yanıp sönen sarı", "Kontrolsüz kavşak uyarısı; yavaşla ve dikkatli geç."),
+    LightItem(true, false, false, "Yanıp sönen kırmızı", "DUR levhası ile aynı; dur, yol açıksa geç."),
+)
+
+@Composable
+private fun LightsContent() {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        InfoBlock("Işıklı trafik işaretleri",
+            "Işıklı işaretler sürücüye yolun açık/kapalı olduğunu bildirir. Trafik görevlisi varsa " +
+                "onun işareti ışıktan önceliklidir.")
+        LIGHTS.forEach { l ->
+            Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SignalLight(l.r, l.y, l.g)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(l.label, style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold, color = Palet.Metin)
+                        Spacer(Modifier.height(2.dp))
+                        Text(l.desc, style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---- Geçiş hakkı ----
+private data class PriorityRule(val emoji: String, val title: String, val desc: String)
+
+private val PRIORITY_RULES = listOf(
+    PriorityRule("🚨", "Geçiş üstünlüğü olan araçlar",
+        "Görev hâlindeki itfaiye, ambulans, polis gibi araçlara herkes yol verir."),
+    PriorityRule("🧭", "Öncelik sırası",
+        "Çelişki olursa: trafik görevlisi > ışıklı işaret > işaret levhası > yer işaretlemeleri."),
+    PriorityRule("🚋", "Raylı taşıtlar",
+        "Tramvay gibi raylı taşıtlar her zaman önceliklidir."),
+    PriorityRule("🛣️", "Ana yol – tali yol",
+        "Ana yoldaki araç, tali yoldan gelen araca göre önceliklidir."),
+    PriorityRule("➡️", "Sağdaki araç",
+        "Kontrolsüz kavşakta durum eşitse sağdaki araç önce geçer. İş makinesi ve lastik tekerlekli " +
+            "traktörün önceliği en düşüktür."),
+    PriorityRule("🔄", "Dönel (ada) kavşak",
+        "Ada etrafında dönmekte olan araç önceliklidir; kavşağa girecek olan ona yol verir."),
+    PriorityRule("↩️", "Dönüş yapan araç",
+        "Dönüş yapan araç, karşıdan gelip düz devam eden araca yol verir."),
+)
+
+@Composable
+private fun DiagramCard(img: String, caption: String) {
+    Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Surface(color = Color.White, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+                AsyncImage(model = QuestionRepo.IMAGE_BASE + img, contentDescription = caption,
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).padding(8.dp))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(caption, style = MaterialTheme.typography.bodyMedium, color = Palet.Metin)
+        }
+    }
+}
+
+@Composable
+private fun PriorityContent() {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        InfoBlock("Geçiş hakkı nedir?",
+            "Geçiş hakkı, bir aracın diğerlerinden önce geçme hakkıdır. Aşağıdaki sıra, kimin önce " +
+                "geçeceğini belirler.")
+        PRIORITY_RULES.forEach { r ->
+            Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(14.dp)) {
+                    Text(r.emoji, fontSize = 24.sp)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(r.title, style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold, color = Palet.Metin)
+                        Spacer(Modifier.height(2.dp))
+                        Text(r.desc, style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+                    }
+                }
+            }
+        }
+        Text("Örnekler", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+            color = Palet.Metin)
+        DiagramCard("d1e5495bbdda.png",
+            "DUR / yol ver levhası olan koldaki 1 numaralı araç, durmadan kavşağa giremez; diğerlerine yol verir.")
+        DiagramCard("626b4f8b550e.png",
+            "Kontrolsüz kavşak: iş makinesi ve lastik tekerlekli traktörün önceliği en düşüktür; burada ilk geçiş hakkı otomobilindir.")
     }
 }
 
