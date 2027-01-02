@@ -206,6 +206,29 @@ private fun HomeScreen(
             pick(QuestionRepo.random(bank, count = 20), "Rastgele")
         }
 
+        // ÇIKMIŞ SINAVLAR — tarih tarih, basınca açılır (akordeon)
+        if (bank.exams.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            var cikmisOpen by remember { mutableStateOf(false) }
+            ExpandHeader("📅", "Çıkmış Sınavlar",
+                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D), cikmisOpen) {
+                cikmisOpen = !cikmisOpen
+            }
+            AnimatedVisibility(cikmisOpen,
+                enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for (ex in bank.exams) {
+                        val qs = QuestionRepo.examByDate(bank, ex)
+                        StudyCard("📋", "${ex.date} Çıkmış Soruları",
+                            "${qs.size} soru • ${subtitle(qs).substringAfter("· ")}",
+                            Color(0xFFFFA63D), enabled = qs.isNotEmpty()) {
+                            pick(qs, ex.date)
+                        }
+                    }
+                }
+            }
+        }
+
         // KATEGORİLER + kişisel listeler
         Spacer(Modifier.height(8.dp))
         Text("Kategoriler", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

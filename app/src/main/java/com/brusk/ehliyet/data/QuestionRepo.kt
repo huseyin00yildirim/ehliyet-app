@@ -83,6 +83,12 @@ object QuestionRepo {
     fun random(bank: QuestionBank, count: Int = 20): List<Question> =
         bank.questions.shuffled().take(count)
 
+    /** Belirli bir çıkmış sınavın (tarih) sorularını, o günün sırasıyla getirir. */
+    fun examByDate(bank: QuestionBank, exam: ExamSet): List<Question> {
+        val byId = bank.questions.associateBy { it.id }
+        return exam.ids.mapNotNull { byId[it] }
+    }
+
     /**
      * GERÇEK SINAV: resmi MEB dağılımına göre (trafik 23 / ilk yardım 12 / motor 9 /
      * adap 6) 50 soru seçer. Bir konuda soru yetmezse kalan havuzdan tamamlar.

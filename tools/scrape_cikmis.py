@@ -88,8 +88,42 @@ def fetch_correct(quiz, qids, aids):
     res = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
     return [clean(x) for x in re.findall(r"class='answer correct-answer'>(.*?)</li>", res, re.S)]
 
+def parse_mtq(h):
+    """Yeni 'mtq' plugin'i: soru+şık+doğru(correct_marker)+açıklama STATİK. [(stem,opts,ci,expl)]."""
+    rows = []
+    for p in re.split(r"class='mtq_question_text'>", h)[1:]:
+        ms = re.match(r"(.*?)</div>", p, re.S)
+        if not ms:
+            continue
+        stem_html = ms.group(1)
+        choices = re.findall(
+            r"mtq_marker (mtq_correct_marker|mtq_wrong_marker).*?mtq_answer_text[^>]*>(.*?)</div>",
+            p, re.S)
+        if len(choices) < 2:
+            continue
+        if "<img" in stem_html.lower() or any("<img" in c[1].lower() for c in choices):
+            continue
+        ci = next((i for i, c in enumerate(choices) if c[0] == "mtq_correct_marker"), -1)
+        if ci < 0:
+            continue
+        stem = clean(stem_html)
+        opts = [clean(c[1]) for c in choices]
+        me = re.search(r"class='mtq_explanation-text'>(.*?)</div>", p, re.S)
+        expl = clean(me.group(1)) if me else ""
+        if stem and all(opts):
+            rows.append((stem, opts, ci, expl))
+    return rows
+
 def scrape(url):
     h = get(url)
+    if "mtq_question_text" in h:                 # yeni format (statik)
+        date = date_label(url)
+        out = []
+        for stem, opts, ci, expl in parse_mtq(h):
+            out.append({"section": section_of(stem), "stem": stem, "options": opts,
+                        "correctIndex": ci, "category": "cikmis", "examDate": date,
+                        "explanation": expl})
+        return out
     quiz, qids, aids, items = parse_page(h)
     if not items or not quiz:
         return []
@@ -112,19 +146,16 @@ def scrape(url):
 
 if __name__ == "__main__":
     urls = [u.strip() for u in open(sys.argv[1]) if u.strip()][: int(sys.argv[3])]
-    allq, seen = [], set()
+    grouped = []   # [{date, questions:[...]}]  — sayfa bazlı, ÇAPRAZ DEDUP YOK
     for i, u in enumerate(urls):
         try:
             rows = scrape(u)
-            added = 0
-            for r in rows:
-                k = norm(r["stem"])
-                if k and k not in seen:
-                    seen.add(k); allq.append(r); added += 1
-            print(f"[{i+1}/{len(urls)}] {date_label(u)}: {len(rows)} çekildi, {added} yeni", flush=True)
+            if rows:
+                grouped.append({"date": date_label(u), "questions": rows})
+            print(f"[{i+1}/{len(urls)}] {date_label(u)}: {len(rows)} soru", flush=True)
         except Exception as e:
             print(f"[{i+1}] HATA {u}: {e}", flush=True)
         time.sleep(1.2)  # saygılı gecikme
-    json.dump(allq, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    from collections import Counter
-    print("TOPLAM", len(allq), "soru ·", dict(Counter(q["section"] for q in allq)))
+    json.dump(grouped, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    tot = sum(len(g["questions"]) for g in grouped)
+    print("SINAV", len(grouped), "· toplam soru (dedupsuz)", tot)

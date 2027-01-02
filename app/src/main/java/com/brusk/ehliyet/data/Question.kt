@@ -16,17 +16,25 @@ data class Question(
     val correctIndex: Int,
     val explanation: String = "",
     val category: String = "cikmis",  // "ai" (yapay zeka) | "cikmis" (çıkmış)
-    @SerialName("exam_date") val examDate: String = ""  // çıkmış sorunun gerçek sınav tarihi, ör. "2023 Temmuz"
+    val examDate: String = ""  // çıkmış sorunun gerçek sınav tarihi, ör. "8 Ocak 2027"
 ) {
     val correctLetter: Char get() = ('A' + correctIndex)
 }
+
+/** Belirli bir tarihte çıkmış sınav: o günün soru id'lerine referans (içerik havuzda bir kez tutulur). */
+@Serializable
+data class ExamSet(
+    val date: String,
+    val ids: List<String> = emptyList()
+)
 
 /** Sürümlü soru bankası: uzaktan güncelleme için updatedAt/version taşır. */
 @Serializable
 data class QuestionBank(
     val version: Int = 1,
     @SerialName("updated_at") val updatedAt: String = "",
-    val questions: List<Question> = emptyList()
+    val questions: List<Question> = emptyList(),
+    val exams: List<ExamSet> = emptyList()  // tarih tarih çıkmış sınavlar (yeni->eski)
 )
 
 object Sections {
