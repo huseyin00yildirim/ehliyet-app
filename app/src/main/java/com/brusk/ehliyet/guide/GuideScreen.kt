@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.brusk.ehliyet.data.QuestionRepo
 import com.brusk.ehliyet.data.Sign
 import com.brusk.ehliyet.data.SignBook
 import com.brusk.ehliyet.data.SignsRepo
@@ -255,25 +256,73 @@ private fun InfoBlock(title: String, body: String) {
     }
 }
 
+private data class SpeedRow(val emoji: String, val name: String,
+    val ici: String, val disi: String, val bol: String, val oto: String)
+
+private val SPEED_ROWS = listOf(
+    SpeedRow("🚗", "Otomobil", "50", "90", "110", "120"),
+    SpeedRow("🚐", "Minibüs", "50", "80", "90", "100"),
+    SpeedRow("🚌", "Otobüs", "50", "80", "90", "100"),
+    SpeedRow("🚛", "Kamyon", "50", "80", "85", "90"),
+    SpeedRow("🏍️", "Motosiklet", "50", "80", "90", "100"),
+)
+
 @Composable
 private fun SpeedContent() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         InfoBlock("Genel kural",
-            "Yerleşim yeri içinde tüm araçlar için genel azami hız 50 km/saattir. " +
-                "Hız, yola ve araç cinsine göre değişir. Trafik işaretiyle farklı hız belirtilmişse o geçerlidir.")
-        InfoBlock("Otomobil (km/s)",
-            "• Yerleşim içi: 50\n• Yerleşim dışı: 90\n• Bölünmüş yol: 110\n• Otoyol: 120")
-        InfoBlock("Minibüs / Otobüs (km/s)",
-            "• Yerleşim içi: 50\n• Yerleşim dışı: 80\n• Bölünmüş yol: 90\n• Otoyol: 100")
-        InfoBlock("Kamyon / Çekici (km/s)",
-            "• Yerleşim içi: 50\n• Yerleşim dışı: 80\n• Bölünmüş yol: 85\n• Otoyol: 90")
-        InfoBlock("Motosiklet (km/s)",
-            "• Yerleşim içi: 50\n• Yerleşim dışı: 80\n• Bölünmüş yol: 90\n• Otoyol: 100")
+            "Yerleşim yeri içinde genel azami hız 50 km/saattir. Hız yola ve araç cinsine göre " +
+                "değişir; trafik işaretiyle farklı hız belirtilmişse o geçerlidir. (Değerler km/saat)")
+        Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(vertical = 6.dp)) {
+                // Başlık satırı
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
+                    Text("Araç", Modifier.weight(1.5f), fontWeight = FontWeight.Bold,
+                        color = Palet.MetinSoluk, fontSize = 13.sp)
+                    listOf("İçi", "Dışı", "Böl.", "Oto").forEach {
+                        Text(it, Modifier.weight(1f), fontWeight = FontWeight.Bold,
+                            color = Palet.MetinSoluk, fontSize = 13.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
+                }
+                SPEED_ROWS.forEachIndexed { i, r ->
+                    val bg = if (i % 2 == 0) Palet.KartUst.copy(alpha = 0.35f) else Color.Transparent
+                    Row(Modifier.fillMaxWidth().background(bg)
+                        .padding(horizontal = 10.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1.5f), verticalAlignment = Alignment.CenterVertically) {
+                            Text(r.emoji, fontSize = 22.sp)
+                            Spacer(Modifier.width(8.dp))
+                            Text(r.name, fontWeight = FontWeight.Bold, color = Palet.Metin, fontSize = 14.sp)
+                        }
+                        listOf(r.ici, r.disi, r.bol, r.oto).forEach {
+                            Text(it, Modifier.weight(1f), color = Palet.Metin, fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        }
+                    }
+                }
+            }
+        }
+        Text("İçi: yerleşim içi · Dışı: yerleşim dışı · Böl.: bölünmüş yol · Oto: otoyol",
+            style = MaterialTheme.typography.bodySmall, color = Palet.MetinSoluk)
         InfoBlock("Unutma",
-            "Okul, hastane, yerleşim bölgelerinde ve kötü hava/yol koşullarında hız daha da düşürülür. " +
+            "Okul, hastane ve yerleşim bölgelerinde, kötü hava/yol koşullarında hız daha da düşürülür. " +
                 "Öndeki araçla güvenli takip mesafesi korunmalıdır.")
     }
 }
+
+private data class PoliceSign(val img: String, val label: String, val desc: String)
+
+// Görseller soru bankasındaki gerçek görevli el-işareti çizimleri (anlamı soru anahtarından kesin).
+private val POLICE_SIGNS = listOf(
+    PoliceSign("da79edd2c90e.gif", "DUR", "Kolun yukarı kaldırılması o yöndeki sürücüler için 'dur' demektir."),
+    PoliceSign("49568e9a7e23.png", "Yavaşlat", "Kolun öne/aşağı, avuç içi yere bakacak şekilde indirilmesi 'yavaşla' işaretidir."),
+    PoliceSign("5f2673e8e7d5.gif", "Sağa yanaş ve dur", "Sürücüye sağa yanaşıp durması için verilen işaret."),
+    PoliceSign("699320eacf56.jpg", "Gece: DUR", "Geceleyin ışıklı çubukla daire çizilmesi / kırmızı ışığın gösterilmesi 'dur' demektir."),
+    PoliceSign("76663ec20a82.jpg", "Gece: GEÇ", "Geceleyin ışıklı çubuğun yana doğru hareketi 'geç' işaretidir."),
+    PoliceSign("8a1e41e7da41.jpg", "Gece: Dönüş", "Geceleyin ışıklı çubukla yapılan 'dönüş' işareti."),
+)
 
 @Composable
 private fun PoliceContent() {
@@ -281,16 +330,24 @@ private fun PoliceContent() {
         InfoBlock("En önemli kural",
             "Trafiği düzenleyen görevlinin (polis) işaretleri, ışıklı ve ışıksız tüm trafik " +
                 "işaretlerinden ÖNCELİKLİDİR. Çelişki olursa görevlinin işaretine uyulur.")
-        InfoBlock("Kol yukarı kaldırılmış",
-            "Bütün yönlerdeki sürücüler için 'dikkat, dur' anlamındadır (sarı ışık gibi). " +
-                "Kavşağa girmek üzere olanlar geçişini tamamlar, diğerleri durur.")
-        InfoBlock("Kollar iki yana açık (veya bir kol yana)",
-            "Kolların ön ve arka yönündeki araçlar için 'DUR'. Kolların uzandığı yöne dik olan " +
-                "(görevlinin yanından geçen) akış devam edebilir.")
-        InfoBlock("Bir kol öne uzatılmış",
-            "Görevlinin arka tarafındaki araçlar için 'DUR' anlamına gelir.")
-        InfoBlock("Gece / ışıklı çubuk",
-            "Kırmızı ışıklı çubuğun gösterilmesi ya da çubukla daire çizilmesi 'DUR' demektir.")
+        POLICE_SIGNS.forEach { p ->
+            Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Surface(color = Color.White, shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.size(84.dp)) {
+                        AsyncImage(model = QuestionRepo.IMAGE_BASE + p.img, contentDescription = p.label,
+                            modifier = Modifier.fillMaxSize().padding(6.dp))
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(p.label, style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold, color = Palet.SeritSari)
+                        Spacer(Modifier.height(2.dp))
+                        Text(p.desc, style = MaterialTheme.typography.bodyMedium, color = Palet.Metin)
+                    }
+                }
+            }
+        }
     }
 }
 

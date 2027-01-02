@@ -24,7 +24,7 @@ object QuestionRepo {
     private const val TIMEOUT_MS = 6000
 
     // Soru görsellerinin barındığı yer (GitHub raw). Coil indirip önbelleğe alır.
-    private const val IMAGE_BASE =
+    const val IMAGE_BASE =
         "https://raw.githubusercontent.com/huseyin00yildirim/ehliyet-app/master/content/images/"
 
     /** Soru görselinin tam URL'i (yoksa null). */
