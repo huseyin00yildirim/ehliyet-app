@@ -215,7 +215,8 @@ private fun HomeScreen(
         // ÇIKMIŞ SINAVLAR — tarih tarih liste ayrı ekranda (alt alta, kaydırmalı)
         if (bank.exams.isNotEmpty()) {
             StudyCard("📅", "Çıkmış Sınavlar",
-                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D)) {
+                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D),
+                enabled = true) {
                 onStart(Screen.ExamList)
             }
         }
