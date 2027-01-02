@@ -13,6 +13,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -29,6 +30,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -179,14 +181,22 @@ private fun HomeScreen(
         }
         DistributionCard()
 
-        // KONU TESTLERİ — her konu ayrı ayrı çalışılır
+        // KONU TESTLERİ — tek kutu, basınca açılır (akordeon)
         Spacer(Modifier.height(8.dp))
-        Text("Konu testleri", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        for (key in Exam.DISTRIBUTION.keys) {
-            val qs = bank.questions.filter { it.section == key }
-            val emoji = sectionEmoji(key)
-            StudyCard(emoji, Sections.label(key), subtitle(qs), Palet.konu(key), enabled = qs.isNotEmpty()) {
-                pick(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key))
+        var konuOpen by remember { mutableStateOf(false) }
+        ExpandHeader("🧭", "Konu testleri", "4 konu • ayrı ayrı çalış", Color(0xFF4FA3FF), konuOpen) {
+            konuOpen = !konuOpen
+        }
+        AnimatedVisibility(konuOpen,
+            enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (key in Exam.DISTRIBUTION.keys) {
+                    val qs = bank.questions.filter { it.section == key }
+                    StudyCard(sectionEmoji(key), Sections.label(key), subtitle(qs),
+                        Palet.konu(key), enabled = qs.isNotEmpty()) {
+                        pick(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key))
+                    }
+                }
             }
         }
 
@@ -241,7 +251,7 @@ private fun sectionEmoji(key: String): String = when (key) {
     else -> "📗"
 }
 
-/** Test başlamadan önce mod seçimi: hazırlık (anında cevap) / gerçek (sonda sonuç). */
+/** Test başlamadan önce mod seçimi: açıklama kartının kendisi butondur. */
 @Composable
 private fun ModePickDialog(
     title: String, onDismiss: () -> Unit, onPractice: () -> Unit, onExam: () -> Unit
@@ -250,20 +260,36 @@ private fun ModePickDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, fontWeight = FontWeight.Bold) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("📖 Hazırlık Modu — her sorudan sonra doğru cevap ve açıklama gösterilir.",
-                    style = MaterialTheme.typography.bodyMedium)
-                Text("📝 Gerçek Sınav Modu — cevaplar gösterilmez, sonuç sınav bitince açıklanır.",
-                    style = MaterialTheme.typography.bodyMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ModeOption("📖", "Hazırlık Modu",
+                    "Her sorudan sonra doğru cevap ve açıklama gösterilir.",
+                    Palet.Dogru, onPractice)
+                ModeOption("📝", "Gerçek Sınav Modu",
+                    "Cevaplar gösterilmez; sonuç sınav bitince açıklanır.",
+                    Palet.SeritSari, onExam)
             }
         },
         confirmButton = {
-            Button(onClick = onPractice, shape = RoundedCornerShape(12.dp)) { Text("Hazırlık Modu") }
-        },
-        dismissButton = {
-            TextButton(onClick = onExam) { Text("Gerçek Sınav Modu", color = Palet.SeritSari) }
+            TextButton(onClick = onDismiss) { Text("Vazgeç", color = Palet.MetinSoluk) }
         }
     )
+}
+
+/** Mod seçim kartı — tüm metin tıklanabilir buton. */
+@Composable
+private fun ModeOption(emoji: String, title: String, desc: String, tint: Color, onClick: () -> Unit) {
+    Surface(onClick = onClick, color = Palet.KartUst, shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.5.dp, tint.copy(alpha = 0.6f)), modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(emoji, fontSize = 24.sp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, color = tint)
+                Text(desc, style = MaterialTheme.typography.bodyMedium, color = Palet.Metin)
+            }
+        }
+    }
 }
 
 /** Ana ekranın vitrini: ufka uzanan yol ve sınavı başlatan düğme. */
@@ -338,6 +364,29 @@ private fun DistributionCard() {
                     Text("$n soru", style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
                 }
             }
+        }
+    }
+}
+
+/** Açılır-kapanır bölüm başlığı (akordeon). */
+@Composable
+private fun ExpandHeader(
+    emoji: String, title: String, subtitle: String, tint: Color,
+    open: Boolean, onClick: () -> Unit
+) {
+    val rot by animateFloatAsState(if (open) 90f else 0f, label = "ok")
+    Surface(onClick = onClick, color = Palet.Kart, shape = RoundedCornerShape(20.dp),
+        modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(52.dp).background(tint, RoundedCornerShape(16.dp)),
+                contentAlignment = Alignment.Center) { Text(emoji, fontSize = 26.sp) }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+            }
+            Text("›", fontSize = 28.sp, color = tint,
+                modifier = Modifier.padding(horizontal = 6.dp).rotate(rot))
         }
     }
 }
