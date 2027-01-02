@@ -149,16 +149,12 @@ private fun MenuPage(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
         .padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TopBar("📖 Rehber", onBack)
-        NotifSwitch()
         RehberCard("🚸", "Trafik İşaretleri", "Tehlike, tanzim, bilgi işaretleri", Color(0xFFFFA63D), onSigns)
         RehberCard("🚦", "Işıklı İşaretler", "Trafik ışıklarının anlamları", Color(0xFFFF7A85), onLights)
         RehberCard("🔀", "Geçiş Hakkı", "Kim önce geçer? Kavşak kuralları", Color(0xFFFFC043), onPriority)
         RehberCard("🚗", "Hız Kuralları", "Yola ve araca göre azami hızlar", Color(0xFF4FA3FF), onSpeed)
         RehberCard("👮", "Polis İşaretleri", "Trafik polisinin el işaretleri", Color(0xFF3ED6B5), onPolice)
         RehberCard("📄", "Sınav Sonucu Öğren", "e-Devlet sonuç sorgulama", Color(0xFF8E7BFF), onResult)
-        RehberCard("📤", "Uygulamayı Paylaş", "Arkadaşlarına öner", Color(0xFF4FA3FF), onShare)
-        RehberCard("⭐", "Uygulamayı Puanla", "Play Store'da değerlendir", Palet.SeritSari, onRate)
-        RehberCard("ℹ️", "Uygulama Hakkında", "Sürüm ve bilgi", Palet.MetinSoluk, onAbout)
     }
 }
 

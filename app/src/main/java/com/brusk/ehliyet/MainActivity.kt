@@ -1,10 +1,20 @@
 package com.brusk.ehliyet
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.core.content.ContextCompat
+import com.brusk.ehliyet.notify.Notifications
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -177,13 +187,33 @@ private fun HomeScreen(
             onExam = { modePick = null; onStart(Screen.Quiz(qs, title, practice = false)) }
         )
     }
+    val ctx = LocalContext.current
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    var aboutOpen by remember { mutableStateOf(false) }
+    if (aboutOpen) AboutDialog(bank.questions.size) { aboutOpen = false }
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            AppDrawer(
+                onShare = { scope.launch { drawerState.close() }; shareApp(ctx) },
+                onRate = { scope.launch { drawerState.close() }; rateApp(ctx) },
+                onAbout = { scope.launch { drawerState.close() }; aboutOpen = true }
+            )
+        }
+    ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Ehliyet Sınav", fontSize = 32.sp, lineHeight = 38.sp,
+            Surface(onClick = { scope.launch { drawerState.open() } }, color = Palet.Kart,
+                shape = CircleShape, modifier = Modifier.size(44.dp)) {
+                Box(contentAlignment = Alignment.Center) { Text("☰", fontSize = 20.sp) }
+            }
+            Spacer(Modifier.width(10.dp))
+            Text("Ehliyet Sınav", fontSize = 28.sp, lineHeight = 34.sp,
                 fontWeight = FontWeight.Black, modifier = Modifier.weight(1f))
             ThemeToggle()
         }
@@ -225,41 +255,145 @@ private fun HomeScreen(
                 Color(0xFF3ED6B5), enabled = true) { onStart(Screen.Guide) }
         }
 
-        // KATEGORİLER + kişisel listeler
+        // KATEGORİLER — 3'lü kompakt satır (soru kaynağı filtreleri)
         Spacer(Modifier.height(8.dp))
         Text("Kategoriler", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        for (cat in Category.entries) {
-            val qs = bank.questions.filter { cat.matches(it) }
-            val (emoji, name, tint) = when (cat) {
-                Category.ALL -> Triple("📚", "Tüm Sorular", Color(0xFF4FA3FF))
-                Category.CIKMIS -> Triple("📋", "Çıkmış Sorular", Color(0xFFFFA63D))
-                Category.AI -> Triple("🤖", "Yapay Zeka", Color(0xFF3ED6B5))
+        val allQs = bank.questions.filter { Category.ALL.matches(it) }
+        val cikmisQs = bank.questions.filter { Category.CIKMIS.matches(it) }
+        val aiQs = bank.questions.filter { Category.AI.matches(it) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            CompactTile(Modifier.weight(1f), "📚", "Tümü", allQs.size, Color(0xFF4FA3FF),
+                enabled = allQs.isNotEmpty()) {
+                pick(QuestionRepo.quiz(bank, Category.ALL, count = 20), Category.ALL.label)
             }
-            StudyCard(emoji, name, subtitle(qs), tint, enabled = qs.isNotEmpty()) {
-                pick(QuestionRepo.quiz(bank, cat, count = 20), cat.label)
+            CompactTile(Modifier.weight(1f), "📋", "Çıkmış", cikmisQs.size, Color(0xFFFFA63D),
+                enabled = cikmisQs.isNotEmpty()) {
+                pick(QuestionRepo.quiz(bank, Category.CIKMIS, count = 20), Category.CIKMIS.label)
+            }
+            CompactTile(Modifier.weight(1f), "🤖", "Yapay Zeka", aiQs.size, Color(0xFF3ED6B5),
+                enabled = aiQs.isNotEmpty()) {
+                pick(QuestionRepo.quiz(bank, Category.AI, count = 20), Category.AI.label)
             }
         }
 
-        // Favorilerim — yıldızladığın sorular
-        StudyCard("⭐", "Favorilerim",
-            if (favCount > 0) "$favCount soru kayıtlı"
-            else "Soru çözerken ⭐ ile ekle",
-            Palet.SeritSari, enabled = favCount > 0) {
-            pick(QuestionRepo.quizFromIds(bank, favoriteIds, count = 50), "Favorilerim")
-        }
-
-        // Yanlışlarım — son denemede yanlış yapılan sorular
-        StudyCard("🎯", "Yanlışlarım",
-            if (wrongCount > 0) "$wrongCount soru tekrar bekliyor"
-            else "Yanlış yaptığın sorular burada birikir",
-            Palet.Yanlis, enabled = wrongCount > 0) {
-            pick(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım")
+        // İLERLEMEM — Favorilerim / Yanlışlarım ızgara
+        Spacer(Modifier.height(8.dp))
+        Text("İlerlemem", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            GridTile(Modifier.weight(1f), "⭐", "Favorilerim",
+                if (favCount > 0) "$favCount soru kayıtlı" else "⭐ ile ekle",
+                Palet.SeritSari, enabled = favCount > 0) {
+                pick(QuestionRepo.quizFromIds(bank, favoriteIds, count = 50), "Favorilerim")
+            }
+            GridTile(Modifier.weight(1f), "🎯", "Yanlışlarım",
+                if (wrongCount > 0) "$wrongCount tekrar bekliyor" else "Burada birikir",
+                Palet.Yanlis, enabled = wrongCount > 0) {
+                pick(QuestionRepo.quizFromIds(bank, wrongIds, count = 50), "Yanlışlarım")
+            }
         }
 
         // Reklam (şimdilik test reklamı; gerçek birim yayından önce eklenir)
         Spacer(Modifier.height(4.dp))
         AdBanner()
     }
+    }   // ModalNavigationDrawer içeriği
+}
+
+// --- Sol çekmece (drawer): paylaş, puanla, hakkında, günlük bildirim ---
+private const val PLAY_PKG = "com.brusk.ehliyet"
+
+private fun shareApp(ctx: Context) {
+    val i = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, "Ehliyet Sınav Uygulaması")
+        putExtra(Intent.EXTRA_TEXT,
+            "Ehliyet sınavına hazırlan! Çıkmış sorular, gerçek sınav modu ve trafik işaretleri:\n" +
+                "https://play.google.com/store/apps/details?id=$PLAY_PKG")
+    }
+    runCatching { ctx.startActivity(Intent.createChooser(i, "Paylaş")) }
+}
+
+private fun rateApp(ctx: Context) {
+    try {
+        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$PLAY_PKG")))
+    } catch (e: ActivityNotFoundException) {
+        runCatching {
+            ctx.startActivity(Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://play.google.com/store/apps/details?id=$PLAY_PKG")))
+        }
+    }
+}
+
+@Composable
+private fun AppDrawer(onShare: () -> Unit, onRate: () -> Unit, onAbout: () -> Unit) {
+    ModalDrawerSheet(drawerContainerColor = Palet.Asfalt) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Ehliyet Sınav", style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Black, color = Palet.Metin,
+                modifier = Modifier.padding(vertical = 12.dp))
+            NotifDrawerSwitch()
+            DrawerRow("📤", "Uygulamayı Paylaş", onShare)
+            DrawerRow("⭐", "Uygulamayı Puanla", onRate)
+            DrawerRow("ℹ️", "Uygulama Hakkında", onAbout)
+        }
+    }
+}
+
+@Composable
+private fun DrawerRow(emoji: String, title: String, onClick: () -> Unit) {
+    Surface(onClick = onClick, color = Palet.Kart, shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(emoji, fontSize = 20.sp)
+            Spacer(Modifier.width(14.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, color = Palet.Metin)
+        }
+    }
+}
+
+@Composable
+private fun NotifDrawerSwitch() {
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(Notifications.isEnabled(ctx)) }
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> if (granted) { Notifications.setEnabled(ctx, true); on = true } }
+    Surface(color = Palet.Kart, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("🔔", fontSize = 20.sp)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Günlük Soru Bildirimi", style = MaterialTheme.typography.titleMedium, color = Palet.Metin)
+                Text("Her gün rastgele bir soru", style = MaterialTheme.typography.bodySmall,
+                    color = Palet.MetinSoluk)
+            }
+            Switch(checked = on, onCheckedChange = { want ->
+                if (want) {
+                    val need = Build.VERSION.SDK_INT >= 33 &&
+                        ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) !=
+                        PackageManager.PERMISSION_GRANTED
+                    if (need) launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    else { Notifications.setEnabled(ctx, true); on = true }
+                } else { Notifications.setEnabled(ctx, false); on = false }
+            })
+        }
+    }
+}
+
+@Composable
+private fun AboutDialog(total: Int, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Kapat") } },
+        title = { Text("Ehliyet Sınav", fontWeight = FontWeight.Black) },
+        text = {
+            Text("Ehliyet (MTSK) e-sınavına hazırlık uygulaması. Çıkmış sorular, gerçek sınav modu, " +
+                "konu testleri, trafik işaretleri ve daha fazlası. Tamamen çevrimdışı çalışır.\n\n" +
+                "Toplam $total soru · Sürüm 1.0.0\n\n" +
+                "Sorular kamuya açık çıkmış sınav verilerinden derlenmiştir. Hatalı gördüğün soruları " +
+                "soru ekranındaki 🚩 ile bildirebilirsin.")
+        }
+    )
 }
 
 /** Konu testleri — 4 konu ayrı ayrı, ayrı ekran. Basınca hazırlık/gerçek mod sorar. */
@@ -568,6 +702,34 @@ private fun GridTile(
     }
 }
 
+/** 3'lü satır için kompakt kare (kategori filtreleri). */
+@Composable
+private fun CompactTile(
+    modifier: Modifier, emoji: String, title: String, count: Int, tint: Color,
+    enabled: Boolean, onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick, enabled = enabled, color = Palet.Kart,
+        shape = RoundedCornerShape(18.dp), modifier = modifier.height(108.dp)
+    ) {
+        Column(
+            Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                Modifier.size(38.dp).background(
+                    if (enabled) tint else Palet.KartUst, RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center
+            ) { Text(emoji, fontSize = 20.sp) }
+            Spacer(Modifier.weight(1f))
+            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold,
+                color = if (enabled) Palet.Metin else Palet.MetinSoluk, maxLines = 1)
+            Text("$count soru", style = MaterialTheme.typography.labelSmall,
+                color = Palet.MetinSoluk, maxLines = 1)
+        }
+    }
+}
+
 @Composable
 private fun StudyCard(
     emoji: String, title: String, subtitle: String, tint: Color,
@@ -643,10 +805,20 @@ private fun QuizScreen(quiz: Screen.Quiz, onStart: (Screen.Quiz) -> Unit, onHome
     }
 
     if (finished) {
+        // Skor her zaman son cevaplardan hesaplanır (gerçek sınavda cevap değişebildiği için)
+        val finalScore = questions.indices.count { answers[it] == questions[it].correctIndex }
         // Bu testte yanlış yapılan VEYA boş bırakılan sorular
         val wrongQuestions = questions.filterIndexed { i, q -> answers[i] != q.correctIndex }
+        // Gerçek sınavda ilerleme kaydı bitişte yapılır (cevaplar değiştirilebildiği için)
+        if (!quiz.practice) {
+            LaunchedEffect(Unit) {
+                questions.forEachIndexed { i, q ->
+                    if (i in answers) Stats.record(context, q.id, answers[i] == q.correctIndex)
+                }
+            }
+        }
         ResultScreen(
-            title = quiz.title, score = score, total = questions.size, passCount = quiz.passCount,
+            title = quiz.title, score = finalScore, total = questions.size, passCount = quiz.passCount,
             wrongCount = wrongQuestions.size,
             onRetryWrong = {
                 onStart(Screen.Quiz(wrongQuestions, "${quiz.title} — Yanlışların", practice = true))
@@ -679,10 +851,14 @@ private fun QuizScreen(quiz: Screen.Quiz, onStart: (Screen.Quiz) -> Unit, onHome
             Text("Soru ${index + 1}/${questions.size}", Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             if (quiz.timerMinutes != null) {
-                val urgent = remaining <= 60
-                Pill("⏱ %02d:%02d".format(remaining / 60, remaining % 60),
-                    if (urgent) Palet.YanlisZemin else Palet.Kart,
-                    if (urgent) Palet.Yanlis else Palet.Metin)
+                val total = quiz.timerMinutes * 60
+                val frac = if (total > 0) remaining.toFloat() / total else 0f
+                val (zemin, renk) = when {
+                    remaining <= 60 -> Palet.YanlisZemin to Palet.Yanlis      // son 1 dk: kırmızı
+                    frac <= 0.25f -> Palet.SariUstu to Palet.SeritSari         // son %25: sarı
+                    else -> Palet.DogruZemin to Palet.Dogru                    // bol süre: yeşil
+                }
+                Pill("⏱ %02d:%02d".format(remaining / 60, remaining % 60), zemin, renk)
                 Spacer(Modifier.width(8.dp))
             }
             // Hazırlıkta canlı puan; gerçek modda sadece işaretlenen sayısı (cevap sızdırılmaz).
@@ -712,22 +888,43 @@ private fun QuizScreen(quiz: Screen.Quiz, onStart: (Screen.Quiz) -> Unit, onHome
                 },
                 onReport = { reportTarget = q }
             ) { choice ->
-                if (i == index && i !in answers) {
+                if (i != index) return@QuestionContent
+                if (quiz.practice) {
+                    // Hazırlık: cevap bir kez işaretlenir, kilitlenir (anında doğru/yanlış gösterilir)
+                    if (i !in answers) {
+                        answers[i] = choice
+                        val correct = choice == q.correctIndex
+                        if (correct) score++
+                        scope.launch { Stats.record(context, q.id, correct) }  // ilerleme kaydı
+                    }
+                } else {
+                    // Gerçek sınav: cevap serbestçe değiştirilebilir (kayıt bitişte)
                     answers[i] = choice
-                    val correct = choice == q.correctIndex
-                    if (correct) score++
-                    scope.launch { Stats.record(context, q.id, correct) }  // ilerleme kaydı
                 }
             }
         }
 
-        Button(
-            onClick = { if (index + 1 < questions.size) index++ else finished = true },
-            enabled = index in answers, shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth().height(54.dp)
-        ) {
-            Text(if (index + 1 < questions.size) "Sonraki" else "Bitir",
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Önceki — soruya geri dönüp (gerçek sınavda) cevabı değiştirmek için
+            if (index > 0) {
+                OutlinedButton(
+                    onClick = { index-- }, shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.weight(1f).height(54.dp)
+                ) {
+                    Text("‹ Önceki", style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold)
+                }
+            }
+            // Hazırlıkta ilerlemek için cevap şart; gerçek sınavda soru atlanabilir/gezilebilir.
+            val canNext = if (quiz.practice) index in answers else true
+            Button(
+                onClick = { if (index + 1 < questions.size) index++ else finished = true },
+                enabled = canNext, shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.weight(1f).height(54.dp)
+            ) {
+                Text(if (index + 1 < questions.size) "Sonraki" else "Bitir",
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
@@ -854,8 +1051,9 @@ private fun QuestionContent(
         Spacer(Modifier.height(4.dp))
 
         q.options.forEachIndexed { i, opt ->
+            // Hazırlıkta (reveal) cevap kilitlenir; gerçek sınavda şıklar açık kalır (değiştirilebilir).
             OptionButton(i, opt, QuestionRepo.optionImageUrl(q, i),
-                optionState(i, selected, q.correctIndex, reveal), enabled = selected == null) {
+                optionState(i, selected, q.correctIndex, reveal), enabled = selected == null || !reveal) {
                 onSelect(i)
             }
         }
