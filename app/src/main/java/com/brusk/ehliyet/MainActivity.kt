@@ -21,6 +21,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -279,6 +280,15 @@ private fun ExamListScreen(
             onExam = { modePick = null; onStart(Screen.Quiz(qs, title, practice = false)) }
         )
     }
+    // Yıl filtresi: "Hepsi" + veride gerçekten olan yıllar (yeni→eski)
+    fun yearOf(date: String) = date.trim().substringAfterLast(' ')
+    val years = remember(bank) {
+        listOf("Hepsi") + bank.exams.map { yearOf(it.date) }.distinct().sortedDescending()
+    }
+    var selectedYear by remember { mutableStateOf("Hepsi") }
+    val shown = if (selectedYear == "Hepsi") bank.exams
+                else bank.exams.filter { yearOf(it.date) == selectedYear }
+
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             BackButton(onBack)
@@ -286,14 +296,27 @@ private fun ExamListScreen(
             Text("📅 Çıkmış Sınavlar", style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black)
         }
-        Text("${bank.exams.size} sınav • en yeni üstte",
-            Modifier.padding(top = 6.dp, bottom = 10.dp),
+        // Yıl sekmeleri (yatay kaydırmalı)
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(vertical = 10.dp)
+        ) {
+            items(years) { y ->
+                FilterChip(
+                    selected = selectedYear == y,
+                    onClick = { selectedYear = y },
+                    label = { Text(y, fontWeight = FontWeight.Bold) }
+                )
+            }
+        }
+        Text("${shown.size} sınav • en yeni üstte",
+            Modifier.padding(bottom = 10.dp),
             style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
-            items(bank.exams) { ex ->
+            items(shown) { ex ->
                 val qs = QuestionRepo.examByDate(bank, ex)
                 val solved = qs.count { it.id in solvedIds }
                 val done = solved >= qs.size && qs.isNotEmpty()
