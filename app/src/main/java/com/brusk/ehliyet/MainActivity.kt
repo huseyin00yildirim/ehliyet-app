@@ -89,6 +89,7 @@ private sealed interface Screen {
     data object Home : Screen
     data object ExamList : Screen   // çıkmış sınavların tarih tarih listesi
     data object Guide : Screen      // rehber: işaretler, hız, polis, paylaş, hakkında
+    data object Topics : Screen     // konu testleri (4 konu) ayrı ekran
     data class Quiz(
         val questions: List<Question>,
         val title: String,
@@ -135,6 +136,9 @@ private fun Root() {
             onBack = { screen = Screen.Home },
             onStart = { quiz -> screen = quiz })
         is Screen.Guide -> GuideScreen(onBack = { screen = Screen.Home })
+        is Screen.Topics -> TopicsScreen(r.bank, solvedIds,
+            onBack = { screen = Screen.Home },
+            onStart = { quiz -> screen = quiz })
         // key(s): yeni bir teste (ör. 'yanlışlarını çöz') geçince QuizScreen sıfırdan başlar
         is Screen.Quiz -> key(s) {
             QuizScreen(s, onStart = { quiz -> reload++; screen = quiz }) {
@@ -203,44 +207,22 @@ private fun HomeScreen(
         }
         DistributionCard()
 
-        // KONU TESTLERİ — tek kutu, basınca açılır (akordeon)
+        // ÇALIŞMA — 2x2 ızgara: Konu Testleri / Rastgele (üst) · Çıkmış / Rehber (alt)
         Spacer(Modifier.height(8.dp))
-        var konuOpen by remember { mutableStateOf(false) }
-        ExpandHeader("🧭", "Konu testleri", "4 konu • ayrı ayrı çalış", Color(0xFF4FA3FF), konuOpen) {
-            konuOpen = !konuOpen
-        }
-        AnimatedVisibility(konuOpen,
-            enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                for (key in Exam.DISTRIBUTION.keys) {
-                    val qs = bank.questions.filter { it.section == key }
-                    StudyCard(sectionEmoji(key), Sections.label(key), subtitle(qs),
-                        Palet.konu(key), enabled = qs.isNotEmpty()) {
-                        pick(QuestionRepo.bySection(bank, key, count = 20), Sections.label(key))
-                    }
-                }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            GridTile(Modifier.weight(1f), "🧭", "Konu Testleri", "4 konu ayrı ayrı",
+                Color(0xFF4FA3FF), enabled = bank.questions.isNotEmpty()) { onStart(Screen.Topics) }
+            GridTile(Modifier.weight(1f), "🎲", "Rastgele", "Karışık 20 soru",
+                Color(0xFF8E7BFF), enabled = bank.questions.isNotEmpty()) {
+                pick(QuestionRepo.random(bank, count = 20), "Rastgele")
             }
         }
-
-        // Rastgele karışık
-        StudyCard("🎲", "Rastgele", "Tüm konulardan karışık 20 soru",
-            Color(0xFF8E7BFF), enabled = bank.questions.isNotEmpty()) {
-            pick(QuestionRepo.random(bank, count = 20), "Rastgele")
-        }
-
-        // ÇIKMIŞ SINAVLAR — tarih tarih liste ayrı ekranda (alt alta, kaydırmalı)
-        if (bank.exams.isNotEmpty()) {
-            StudyCard("📅", "Çıkmış Sınavlar",
-                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D),
-                enabled = true) {
-                onStart(Screen.ExamList)
-            }
-        }
-
-        // REHBER — işaretler, hız kuralları, polis işaretleri, sonuç, paylaş, hakkında
-        StudyCard("📖", "Rehber", "Trafik işaretleri • hız • polis • daha fazlası",
-            Color(0xFF3ED6B5), enabled = true) {
-            onStart(Screen.Guide)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            GridTile(Modifier.weight(1f), "📅", "Çıkmış Sınavlar",
+                if (bank.exams.isNotEmpty()) "${bank.exams.size} sınav" else "Yakında",
+                Color(0xFFFFA63D), enabled = bank.exams.isNotEmpty()) { onStart(Screen.ExamList) }
+            GridTile(Modifier.weight(1f), "📖", "Rehber", "İşaretler • hız • polis",
+                Color(0xFF3ED6B5), enabled = true) { onStart(Screen.Guide) }
         }
 
         // KATEGORİLER + kişisel listeler
@@ -277,6 +259,48 @@ private fun HomeScreen(
         // Reklam (şimdilik test reklamı; gerçek birim yayından önce eklenir)
         Spacer(Modifier.height(4.dp))
         AdBanner()
+    }
+}
+
+/** Konu testleri — 4 konu ayrı ayrı, ayrı ekran. Basınca hazırlık/gerçek mod sorar. */
+@Composable
+private fun TopicsScreen(
+    bank: QuestionBank,
+    solvedIds: Set<String>,
+    onBack: () -> Unit,
+    onStart: (Screen.Quiz) -> Unit
+) {
+    BackHandler(onBack = onBack)
+    var modePick by remember { mutableStateOf<Pair<List<Question>, String>?>(null) }
+    modePick?.let { (qs, title) ->
+        ModePickDialog(
+            title = title,
+            onDismiss = { modePick = null },
+            onPractice = { modePick = null; onStart(Screen.Quiz(qs, title, practice = true)) },
+            onExam = { modePick = null; onStart(Screen.Quiz(qs, title, practice = false)) }
+        )
+    }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(onClick = onBack, color = Palet.Kart, shape = CircleShape, modifier = Modifier.size(44.dp)) {
+                Box(contentAlignment = Alignment.Center) { Text("‹", fontSize = 26.sp, fontWeight = FontWeight.Black) }
+            }
+            Spacer(Modifier.width(12.dp))
+            Text("🧭 Konu Testleri", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+        }
+        for (key in Exam.DISTRIBUTION.keys) {
+            val qs = bank.questions.filter { it.section == key }
+            val solved = qs.count { it.id in solvedIds }
+            val sub = if (qs.isEmpty()) "Henüz soru yok" else "${qs.size} soru · $solved çözüldü"
+            StudyCard(sectionEmoji(key), Sections.label(key), sub, Palet.konu(key),
+                enabled = qs.isNotEmpty()) {
+                modePick = QuestionRepo.bySection(bank, key, count = 20) to Sections.label(key)
+            }
+        }
     }
 }
 
@@ -516,6 +540,30 @@ private fun ExpandHeader(
             }
             Text("›", fontSize = 28.sp, color = tint,
                 modifier = Modifier.padding(horizontal = 6.dp).rotate(rot))
+        }
+    }
+}
+
+/** 2x2 ızgara karesi: büyük ikon üstte, başlık+alt metin altta. */
+@Composable
+private fun GridTile(
+    modifier: Modifier, emoji: String, title: String, subtitle: String, tint: Color,
+    enabled: Boolean, onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick, enabled = enabled, color = Palet.Kart,
+        shape = RoundedCornerShape(20.dp), modifier = modifier.height(140.dp)
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Box(
+                Modifier.size(48.dp).background(
+                    if (enabled) tint else Palet.KartUst, RoundedCornerShape(14.dp)),
+                contentAlignment = Alignment.Center
+            ) { Text(emoji, fontSize = 26.sp) }
+            Spacer(Modifier.weight(1f))
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                color = if (enabled) Palet.Metin else Palet.MetinSoluk, maxLines = 1)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Palet.MetinSoluk, maxLines = 1)
         }
     }
 }

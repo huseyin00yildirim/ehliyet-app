@@ -282,42 +282,42 @@ private fun SpeedContent() {
         InfoBlock("Genel kural",
             "Yerleşim yeri içinde genel azami hız 50 km/saattir. Hız yola ve araç cinsine göre " +
                 "değişir; trafik işaretiyle farklı hız belirtilmişse o geçerlidir. (Değerler km/saat)")
-        Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(vertical = 6.dp)) {
-                // Başlık satırı
-                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    Text("Araç", Modifier.weight(1.5f), fontWeight = FontWeight.Bold,
-                        color = Palet.MetinSoluk, fontSize = 13.sp)
-                    listOf("İçi", "Dışı", "Böl.", "Oto").forEach {
-                        Text(it, Modifier.weight(1f), fontWeight = FontWeight.Bold,
-                            color = Palet.MetinSoluk, fontSize = 13.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        SPEED_ROWS.forEach { r ->
+            Surface(color = Palet.Kart, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(r.emoji, fontSize = 34.sp)
+                        Spacer(Modifier.width(12.dp))
+                        Text(r.name, style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Black, color = Palet.Metin)
                     }
-                }
-                SPEED_ROWS.forEachIndexed { i, r ->
-                    val bg = if (i % 2 == 0) Palet.KartUst.copy(alpha = 0.35f) else Color.Transparent
-                    Row(Modifier.fillMaxWidth().background(bg)
-                        .padding(horizontal = 10.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Row(Modifier.weight(1.5f), verticalAlignment = Alignment.CenterVertically) {
-                            Text(r.emoji, fontSize = 22.sp)
-                            Spacer(Modifier.width(8.dp))
-                            Text(r.name, fontWeight = FontWeight.Bold, color = Palet.Metin, fontSize = 14.sp)
-                        }
-                        listOf(r.ici, r.disi, r.bol, r.oto).forEach {
-                            Text(it, Modifier.weight(1f), color = Palet.Metin, fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        }
+                    Spacer(Modifier.height(12.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SpeedCell(Modifier.weight(1f), "Şehir içi", r.ici)
+                        SpeedCell(Modifier.weight(1f), "Şehir dışı", r.disi)
+                        SpeedCell(Modifier.weight(1f), "Bölünmüş", r.bol)
+                        SpeedCell(Modifier.weight(1f), "Otoyol", r.oto)
                     }
                 }
             }
         }
-        Text("İçi: yerleşim içi · Dışı: yerleşim dışı · Böl.: bölünmüş yol · Oto: otoyol",
-            style = MaterialTheme.typography.bodySmall, color = Palet.MetinSoluk)
         InfoBlock("Unutma",
             "Okul, hastane ve yerleşim bölgelerinde, kötü hava/yol koşullarında hız daha da düşürülür. " +
                 "Öndeki araçla güvenli takip mesafesi korunmalıdır.")
+    }
+}
+
+@Composable
+private fun SpeedCell(modifier: Modifier, label: String, value: String) {
+    Column(
+        modifier.background(Palet.KartUst.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+            .padding(vertical = 8.dp, horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(value, fontSize = 20.sp, fontWeight = FontWeight.Black, color = Palet.Metin)
+        Spacer(Modifier.height(2.dp))
+        Text(label, fontSize = 10.sp, color = Palet.MetinSoluk, lineHeight = 12.sp,
+            maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
