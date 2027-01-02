@@ -1,5 +1,4 @@
 package com.brusk.ehliyet
-
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -56,6 +55,7 @@ import com.brusk.ehliyet.ui.EhliyetTheme
 import com.brusk.ehliyet.ui.Palet
 import com.brusk.ehliyet.ads.Ads
 import com.brusk.ehliyet.ads.AdBanner
+import com.brusk.ehliyet.report.Reports
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -442,6 +442,17 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
     // Favoriler: soru id -> favori mi. Başlangıçta Room'dan yüklenir.
     val favorites = remember { mutableStateMapOf<String, Boolean>() }
     LaunchedEffect(Unit) { Stats.favoriteIds(context).forEach { favorites[it] = true } }
+    // Hata bildirimi: açık olan soru (null = kapalı)
+    var reportTarget by remember { mutableStateOf<Question?>(null) }
+    reportTarget?.let { q ->
+        ReportDialog(
+            onDismiss = { reportTarget = null },
+            onSend = { reason, note ->
+                reportTarget = null
+                scope.launch { Reports.submit(context, q, reason, note) }
+            }
+        )
+    }
 
     // Gerçek sınav: 45 dk geri sayım; süre dolunca sınav biter.
     var remaining by remember { mutableIntStateOf((quiz.timerMinutes ?: 0) * 60) }
@@ -511,7 +522,8 @@ private fun QuizScreen(quiz: Screen.Quiz, onHome: () -> Unit) {
                 isFavorite = favorites[q.id] == true,
                 onToggleFavorite = {
                     scope.launch { favorites[q.id] = Stats.toggleFavorite(context, q.id) }
-                }
+                },
+                onReport = { reportTarget = q }
             ) { choice ->
                 if (i == index && i !in answers) {
                     answers[i] = choice
@@ -562,6 +574,50 @@ private fun FavoriteButton(isFavorite: Boolean, onToggle: () -> Unit) {
 }
 
 @Composable
+private fun ReportButton(onClick: () -> Unit) {
+    Surface(
+        onClick = onClick, color = Palet.Kart, shape = CircleShape,
+        modifier = Modifier.size(44.dp).semantics { contentDescription = "Soruyu bildir" }
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text("🚩", fontSize = 18.sp)
+        }
+    }
+}
+
+@Composable
+private fun ReportDialog(onDismiss: () -> Unit, onSend: (String, String) -> Unit) {
+    var reason by remember { mutableStateOf(Reports.REASONS.first()) }
+    var note by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Soruyu bildir", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Bu soruda ne hatalı?", style = MaterialTheme.typography.bodyMedium,
+                    color = Palet.MetinSoluk)
+                Reports.REASONS.forEach { r ->
+                    Surface(onClick = { reason = r }, color = Color.Transparent,
+                        shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(selected = reason == r, onClick = { reason = r })
+                            Text(r, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    value = note, onValueChange = { note = it },
+                    placeholder = { Text("Açıklama (isteğe bağlı)") },
+                    modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSend(reason, note.trim()) }) { Text("Gönder") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Vazgeç") } }
+    )
+}
+
+@Composable
 private fun Pill(text: String, container: Color, content: Color) {
     Text(text, Modifier.background(container, CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = content)
@@ -574,6 +630,7 @@ private fun QuestionContent(
     reveal: Boolean,
     isFavorite: Boolean,
     onToggleFavorite: () -> Unit,
+    onReport: () -> Unit,
     onSelect: (Int) -> Unit
 ) {
     val tint = Palet.konu(q.section)
@@ -589,6 +646,8 @@ private fun QuestionContent(
                 Pill("📅 ${q.examDate}", Palet.Kart, Palet.MetinSoluk)
             }
             Spacer(Modifier.weight(1f))
+            ReportButton(onReport)
+            Spacer(Modifier.width(4.dp))
             FavoriteButton(isFavorite, onToggleFavorite)
         }
         Text(q.stem, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

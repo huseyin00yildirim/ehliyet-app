@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Çıkmış ehliyet sorularını (soru+şık+doğru cevap+tarih) çeker. Watu quiz yapısı."""
+import re, html, json, time, sys, urllib.request, urllib.parse
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (compatible; quiz-content-bot)"
+AJAX = "https://www.mebehliyetsinavsorulari.com/wp-admin/admin-ajax.php"
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+
+def clean(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = html.unescape(s).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+def norm(s):
+    return re.sub(r"[^a-z0-9ğüşiöç]", "", clean(s).lower())
+
+TR_MONTH = dict(ocak="Ocak", subat="Şubat", mart="Mart", nisan="Nisan", mayis="Mayıs",
+                haziran="Haziran", temmuz="Temmuz", agustos="Ağustos", eylul="Eylül",
+                ekim="Ekim", kasim="Kasım", aralik="Aralık")
+
+def date_label(url):
+    slug = url.rstrip("/").split("/")[-1].replace(".html", "")
+    m = re.match(r"(\d+)-([a-z]+)-(20\d{2})", slug)
+    if m:
+        return f"{int(m.group(1))} {TR_MONTH.get(m.group(2), m.group(2))} {m.group(3)}"
+    m = re.match(r"([a-z]+)-(20\d{2})", slug)
+    if m:
+        return f"{TR_MONTH.get(m.group(1), m.group(1))} {m.group(2)}"
+    return slug
+
+KW = {
+    "ilk_yardim": ["kanama", "yara", "kazazede", "solunum", "kalp masaj", "bilinç", "ilk yardım",
+                   "şok", "kırık", "yanık", "turnike", "suni solunum", "nabız", "atardamar",
+                   "temel yaşam", "boğulma", "zehirlenme", "burkulma", "koma", "oksijen", "yaralı",
+                   "kazazed", "damar", "kalp", "bayıl", "sedye", "sargı", "omurga"],
+    "arac_teknigi": ["motor", "yağ", "fren", "akü", "lastik", "radyatör", "debriyaj", "şanzıman",
+                     "far ", "buji", "soğutma", "marş", "devir", "supap", "amortisör", "balata",
+                     "antifriz", "hidrolik", "egzoz", "vites", "rot ", "silecek", "enjeksiyon",
+                     "yakıt", "kayış", "bujiler", "endüksiyon", "triger"],
+    "trafik_adabi": ["öfke", "nezaket", "saygı", "hoşgör", "trafik adab", "teşekkür", "sabır",
+                     "empati", "agresif", "stres", "paylaşma", "değer vermek", "hoşgörü",
+                     "kızgın", "bencil"],
+}
+
+def section_of(stem):
+    s = clean(stem).lower()
+    for sec, kws in KW.items():
+        if any(k in s for k in kws):
+            return sec
+    return "trafik_ve_cevre"
+
+def parse_page(h):
+    """(quiz_id, question_ids, answer_ids, [(stem, [opts])]) — soru sırayla."""
+    quiz = re.search(r"id=['\"]quiz-(\d+)", h)
+    quiz = quiz.group(1) if quiz else None
+    qids = re.search(r"question_ids\s*=\s*['\"]([0-9,]+)", h)
+    qids = qids.group(1).split(",") if qids else []
+    aids = re.findall(r"watu-answer-ids' value='(\d+)'", h)
+    items = []
+    for block in re.split(r"watu-question", h)[1:]:
+        # tüm question-content (önerme + <b>soru</b>); gizli input'lar clean ile atılır
+        mb = re.search(r"question-content'>(.*?)</div>", block, re.S)
+        if not mb:
+            continue
+        # GÖRSELLİ soruları atla (metin-only cevaplanamaz)
+        opt_html = re.findall(r"class='cevabim'[^>]*>(.*?)</label>", block, re.S)
+        if "<img" in mb.group(1).lower() or any("<img" in o.lower() for o in opt_html):
+            items.append(None)   # hizalamayı koru ama atla
+            continue
+        stem = clean(mb.group(1))
+        opts = [clean(x) for x in opt_html]
+        if stem and len(opts) >= 2:
+            items.append((stem, opts))
+        else:
+            items.append(None)
+    return quiz, qids, aids, items
+
+def fetch_correct(quiz, qids, aids):
+    """POST → doğru şık metinleri, SORU SIRASINDA (sayfayla birebir)."""
+    data = [("action", "watu_submit"), ("do", "show_exam_result"), ("quiz_id", quiz or "")]
+    data += [("question_id[]", q) for q in qids]
+    data += [("answer_ids[]", a) for a in aids]
+    req = urllib.request.Request(AJAX, data=urllib.parse.urlencode(data).encode(),
+        headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest"})
+    res = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    return [clean(x) for x in re.findall(r"class='answer correct-answer'>(.*?)</li>", res, re.S)]
+
+def scrape(url):
+    h = get(url)
+    quiz, qids, aids, items = parse_page(h)
+    if not items or not quiz:
+        return []
+    corrects = fetch_correct(quiz, qids, aids)
+    if len(corrects) != len(items):   # hizalama bozuksa bu sayfayı atla (güvenlik)
+        print(f"   ! hizalama uyuşmadı ({len(items)} soru / {len(corrects)} cevap) — atlandı")
+        return []
+    date = date_label(url)
+    rows = []
+    for item, ct in zip(items, corrects):
+        if item is None:          # görselli/geçersiz — atlandı
+            continue
+        stem, opts = item
+        ci = next((i for i, o in enumerate(opts) if norm(o) == norm(ct)), -1)
+        if ci < 0:
+            continue
+        rows.append({"section": section_of(stem), "stem": stem, "options": opts,
+                     "correctIndex": ci, "category": "cikmis", "examDate": date})
+    return rows
+
+if __name__ == "__main__":
+    urls = [u.strip() for u in open(sys.argv[1]) if u.strip()][: int(sys.argv[3])]
+    allq, seen = [], set()
+    for i, u in enumerate(urls):
+        try:
+            rows = scrape(u)
+            added = 0
+            for r in rows:
+                k = norm(r["stem"])
+                if k and k not in seen:
+                    seen.add(k); allq.append(r); added += 1
+            print(f"[{i+1}/{len(urls)}] {date_label(u)}: {len(rows)} çekildi, {added} yeni", flush=True)
+        except Exception as e:
+            print(f"[{i+1}] HATA {u}: {e}", flush=True)
+        time.sleep(1.2)  # saygılı gecikme
+    json.dump(allq, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    from collections import Counter
+    print("TOPLAM", len(allq), "soru ·", dict(Counter(q["section"] for q in allq)))
