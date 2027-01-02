@@ -20,6 +20,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -78,6 +80,7 @@ class MainActivity : ComponentActivity() {
 
 private sealed interface Screen {
     data object Home : Screen
+    data object ExamList : Screen   // çıkmış sınavların tarih tarih listesi
     data class Quiz(
         val questions: List<Question>,
         val title: String,
@@ -119,7 +122,10 @@ private fun Root() {
     }
 
     when (val s = screen) {
-        is Screen.Home -> HomeScreen(r, wrongIds, favoriteIds, solvedIds) { quiz -> screen = quiz }
+        is Screen.Home -> HomeScreen(r, wrongIds, favoriteIds, solvedIds) { next -> screen = next }
+        is Screen.ExamList -> ExamListScreen(r.bank,
+            onBack = { screen = Screen.Home },
+            onStart = { quiz -> screen = quiz })
         is Screen.Quiz -> QuizScreen(s) {
             reload++                    // dönüşte yanlış/favori/çözüldü sayıları tazelensin
             screen = Screen.Home
@@ -133,7 +139,7 @@ private fun HomeScreen(
     wrongIds: Set<String>,
     favoriteIds: Set<String>,
     solvedIds: Set<String>,
-    onStart: (Screen.Quiz) -> Unit
+    onStart: (Screen) -> Unit
 ) {
     val bank = r.bank
     val wrongCount = bank.questions.count { it.id in wrongIds }
@@ -206,26 +212,11 @@ private fun HomeScreen(
             pick(QuestionRepo.random(bank, count = 20), "Rastgele")
         }
 
-        // ÇIKMIŞ SINAVLAR — tarih tarih, basınca açılır (akordeon)
+        // ÇIKMIŞ SINAVLAR — tarih tarih liste ayrı ekranda (alt alta, kaydırmalı)
         if (bank.exams.isNotEmpty()) {
-            Spacer(Modifier.height(8.dp))
-            var cikmisOpen by remember { mutableStateOf(false) }
-            ExpandHeader("📅", "Çıkmış Sınavlar",
-                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D), cikmisOpen) {
-                cikmisOpen = !cikmisOpen
-            }
-            AnimatedVisibility(cikmisOpen,
-                enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    for (ex in bank.exams) {
-                        val qs = QuestionRepo.examByDate(bank, ex)
-                        StudyCard("📋", "${ex.date} Çıkmış Soruları",
-                            "${qs.size} soru • ${subtitle(qs).substringAfter("· ")}",
-                            Color(0xFFFFA63D), enabled = qs.isNotEmpty()) {
-                            pick(qs, ex.date)
-                        }
-                    }
-                }
+            StudyCard("📅", "Çıkmış Sınavlar",
+                "${bank.exams.size} sınav • tarih tarih çöz", Color(0xFFFFA63D)) {
+                onStart(Screen.ExamList)
             }
         }
 
@@ -263,6 +254,49 @@ private fun HomeScreen(
         // Reklam (şimdilik test reklamı; gerçek birim yayından önce eklenir)
         Spacer(Modifier.height(4.dp))
         AdBanner()
+    }
+}
+
+/** Çıkmış sınavların tarih tarih (alt alta) listesi — ayrı ekran, kaydırmalı. */
+@Composable
+private fun ExamListScreen(
+    bank: QuestionBank,
+    onBack: () -> Unit,
+    onStart: (Screen.Quiz) -> Unit
+) {
+    BackHandler(onBack = onBack)
+    // Sınava basınca önce mod sorulur (hazırlık / gerçek).
+    var modePick by remember { mutableStateOf<Pair<List<Question>, String>?>(null) }
+    modePick?.let { (qs, title) ->
+        ModePickDialog(
+            title = title,
+            onDismiss = { modePick = null },
+            onPractice = { modePick = null; onStart(Screen.Quiz(qs, title, practice = true)) },
+            onExam = { modePick = null; onStart(Screen.Quiz(qs, title, practice = false)) }
+        )
+    }
+    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BackButton(onBack)
+            Spacer(Modifier.width(12.dp))
+            Text("📅 Çıkmış Sınavlar", style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Black)
+        }
+        Text("${bank.exams.size} sınav • en yeni üstte",
+            Modifier.padding(top = 6.dp, bottom = 10.dp),
+            style = MaterialTheme.typography.bodyMedium, color = Palet.MetinSoluk)
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(bottom = 16.dp)
+        ) {
+            items(bank.exams) { ex ->
+                val qs = QuestionRepo.examByDate(bank, ex)
+                StudyCard("📋", "${ex.date} Çıkmış Soruları", "${qs.size} soru",
+                    Color(0xFFFFA63D), enabled = qs.isNotEmpty()) {
+                    modePick = qs to ex.date
+                }
+            }
+        }
     }
 }
 
